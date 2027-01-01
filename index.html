@@ -1006,6 +1006,55 @@
       @media (prefers-reduced-motion:reduce){
         .cube-halo{transition:none}
       }
+
+      /* Synthers HR+client fixes 2027-01-01: availability badge,
+         case-end contact/banking block, #work anchor landing */
+      .avail-badge{
+        display:inline-flex;align-items:center;gap:8px;
+        border:1px solid rgb(var(--ink-rgb)/.34);padding:7px 11px;
+        font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--ink);
+        background:rgb(var(--bg-rgb)/.62);backdrop-filter:blur(4px);white-space:nowrap;
+      }
+      .avail-badge i{width:7px;height:7px;border-radius:50%;background:var(--ink);flex:none}
+      .case-end{
+        margin-top:72px;border:1px solid var(--line);background:var(--panel);
+        padding:26px 28px 28px;
+      }
+      .case-end .ce-label{
+        margin:0;font-family:"JetBrains Mono",monospace;font-size:11px;
+        font-weight:700;letter-spacing:.18em;color:var(--accent);
+      }
+      .case-end .ce-links{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+      .case-end .ce-bank-label{
+        margin:26px 0 0;font-family:"JetBrains Mono",monospace;font-size:11px;
+        letter-spacing:.18em;color:var(--muted);
+      }
+      .case-end .ce-bank{margin-top:14px}
+      /* #work: land on the index heading, not in the 110px section
+         padding above it (Synthers client Minor, step 2) */
+      section.block#work{scroll-margin-top:-26px}
+      /* reserve Banking first cover height before lazy load, so the
+         section does not grow mid-scroll and shift the #work target */
+      .fin-card figure.case-fig img{aspect-ratio:16/9}
+      @media (max-width:720px){.fin-card figure.case-fig img{aspect-ratio:4/5}}
+      @media (min-width:900px){
+        .hero-contact{flex-wrap:nowrap;width:max-content}
+      }
+      @media (max-width:760px){
+        section.block#work{scroll-margin-top:2px}
+        .case-end{margin-top:52px;padding:22px 20px 24px}
+        .avail-badge{padding:5px 8px}
+        .hero-signal{margin-top:8px;padding-top:10px}
+        .hero-actions{margin-top:12px}
+        .hero-contact{gap:2px 14px;margin-top:12px}
+        .hero-contact a{padding:5px 2px;min-height:32px}
+      }
+      @media (max-width:760px) and (max-aspect-ratio:3/4){
+        /* badge row added: start copy closer under the cube band */
+        .beat-0{top:calc(var(--header) + 42svh + 2px)}
+        .beat-0 .eyebrow{margin-bottom:6px}
+        .beat-0 p.lead{margin-top:8px}
+      }
     </style>
   </head>
   <body id="top">
@@ -1139,6 +1188,7 @@
               <a class="chip" href="#work">SELECTED WORK ↗</a>
             </div>
             <p class="hero-contact">
+              <span class="avail-badge"><i aria-hidden="true"></i>AVAILABLE FOR WORK</span>
               <span class="hc-label">&gt; CONTACT</span>
               <a href="mailto:mr.cubixxx@gmail.com">mr.cubixxx@gmail.com</a>
               <a href="https://www.linkedin.com/in/vladimir-nesterov" target="_blank" rel="noopener">LINKEDIN ↗</a>
@@ -1543,7 +1593,23 @@
           <figcaption><b>10</b><span><strong>Clear skies.</strong> The page ends with a short demo form, the next step after the story.</span></figcaption>
         </figure>
 
-        <a class="case-next" href="#/case/wandra">
+                <div class="case-end" aria-label="Contact and banking cases">
+          <p class="ce-label">&gt; AVAILABLE FOR WORK — CV &amp; CONTACT</p>
+          <div class="ce-links">
+            <a class="chip" href="assets/NesterovVolodymyr-CV.pdf" download>CV PDF ↓</a>
+            <a class="chip" href="mailto:mr.cubixxx@gmail.com">mr.cubixxx@gmail.com</a>
+            <a class="chip" href="https://www.linkedin.com/in/vladimir-nesterov" target="_blank" rel="noopener">LINKEDIN ↗</a>
+          </div>
+          <p class="ce-bank-label">BANKING FIRST — QUICK LINKS</p>
+          <div class="ce-links ce-bank">
+            <a class="chip" href="#/case/vetrina">/01 LA VETRINA ↗</a>
+            <a class="chip" href="#/case/agos">/02 YOUAPP LOANS ↗</a>
+            <a class="chip" href="#/case/glinda">/03 GLINDA PAY ↗</a>
+            <a class="chip" href="#/case/wally">/04 WALLY ↗</a>
+          </div>
+        </div>
+
+<a class="case-next" href="#/case/wandra">
           <span class="lbl">NEXT CASE →</span>
           <span class="ttl">Wandra.</span>
           <span class="sub">DIGITAL-NOMAD PLATFORM — UX/UI &amp; MARKETING · 2024</span>
@@ -1662,7 +1728,23 @@
           <figcaption><b>19</b><span><strong>And it flies.</strong> The path ends with local life: a community page with a forum, places and offline meetups.</span></figcaption>
         </figure>
 
-        <a class="case-next" href="#/case/wowspace">
+                <div class="case-end" aria-label="Contact and banking cases">
+          <p class="ce-label">&gt; AVAILABLE FOR WORK — CV &amp; CONTACT</p>
+          <div class="ce-links">
+            <a class="chip" href="assets/NesterovVolodymyr-CV.pdf" download>CV PDF ↓</a>
+            <a class="chip" href="mailto:mr.cubixxx@gmail.com">mr.cubixxx@gmail.com</a>
+            <a class="chip" href="https://www.linkedin.com/in/vladimir-nesterov" target="_blank" rel="noopener">LINKEDIN ↗</a>
+          </div>
+          <p class="ce-bank-label">BANKING FIRST — QUICK LINKS</p>
+          <div class="ce-links ce-bank">
+            <a class="chip" href="#/case/vetrina">/01 LA VETRINA ↗</a>
+            <a class="chip" href="#/case/agos">/02 YOUAPP LOANS ↗</a>
+            <a class="chip" href="#/case/glinda">/03 GLINDA PAY ↗</a>
+            <a class="chip" href="#/case/wally">/04 WALLY ↗</a>
+          </div>
+        </div>
+
+<a class="case-next" href="#/case/wowspace">
           <span class="lbl">NEXT CASE →</span>
           <span class="ttl">WowSpace.</span>
           <span class="sub">FASTWEB CLOUD · UX/UI · DESIGN SYSTEM · 2019</span>
@@ -1736,7 +1818,23 @@
           <img width="1400" height="1054" data-src="assets/cases/wowspace-08.jpg" loading="lazy" decoding="async" alt="Motion / 3D. The looping cloud was built in Cinema 4D PyroCluster when no suitable stock loop existed." />
           <figcaption><b>08</b><span><strong>Motion / 3D.</strong> The looping cloud was built in Cinema 4D PyroCluster when no suitable stock loop existed.</span></figcaption>
         </figure>
-        <a class="case-next" href="#/case/grandi-aziende">
+                <div class="case-end" aria-label="Contact and banking cases">
+          <p class="ce-label">&gt; AVAILABLE FOR WORK — CV &amp; CONTACT</p>
+          <div class="ce-links">
+            <a class="chip" href="assets/NesterovVolodymyr-CV.pdf" download>CV PDF ↓</a>
+            <a class="chip" href="mailto:mr.cubixxx@gmail.com">mr.cubixxx@gmail.com</a>
+            <a class="chip" href="https://www.linkedin.com/in/vladimir-nesterov" target="_blank" rel="noopener">LINKEDIN ↗</a>
+          </div>
+          <p class="ce-bank-label">BANKING FIRST — QUICK LINKS</p>
+          <div class="ce-links ce-bank">
+            <a class="chip" href="#/case/vetrina">/01 LA VETRINA ↗</a>
+            <a class="chip" href="#/case/agos">/02 YOUAPP LOANS ↗</a>
+            <a class="chip" href="#/case/glinda">/03 GLINDA PAY ↗</a>
+            <a class="chip" href="#/case/wally">/04 WALLY ↗</a>
+          </div>
+        </div>
+
+<a class="case-next" href="#/case/grandi-aziende">
           <span class="lbl">NEXT CASE →</span>
           <span class="ttl">Grandi Aziende.</span>
           <span class="sub">FASTWEB ENTERPRISE · IA · UX/UI · 2016</span>
@@ -1814,7 +1912,23 @@
           <picture><source media="(max-width:720px)" data-srcset="assets/cases/grandi-board-09-graphic-data-voice.jpg" width="1200" height="1304" /><img data-src="assets/cases/grandi-board-09-graphic-data-voice.jpg" width="1200" height="1304" loading="lazy" decoding="async" alt="Graphic elements — data & voice. Data and voice elements closing the system — every category recognisable without reading a word." /></picture>
           <figcaption><b>09</b><span><strong>Graphic elements — data & voice.</strong> Data and voice elements closing the system — every category recognisable without reading a word.</span></figcaption>
         </figure>
-        <a class="case-next" href="#/case/gagarin-city">
+                <div class="case-end" aria-label="Contact and banking cases">
+          <p class="ce-label">&gt; AVAILABLE FOR WORK — CV &amp; CONTACT</p>
+          <div class="ce-links">
+            <a class="chip" href="assets/NesterovVolodymyr-CV.pdf" download>CV PDF ↓</a>
+            <a class="chip" href="mailto:mr.cubixxx@gmail.com">mr.cubixxx@gmail.com</a>
+            <a class="chip" href="https://www.linkedin.com/in/vladimir-nesterov" target="_blank" rel="noopener">LINKEDIN ↗</a>
+          </div>
+          <p class="ce-bank-label">BANKING FIRST — QUICK LINKS</p>
+          <div class="ce-links ce-bank">
+            <a class="chip" href="#/case/vetrina">/01 LA VETRINA ↗</a>
+            <a class="chip" href="#/case/agos">/02 YOUAPP LOANS ↗</a>
+            <a class="chip" href="#/case/glinda">/03 GLINDA PAY ↗</a>
+            <a class="chip" href="#/case/wally">/04 WALLY ↗</a>
+          </div>
+        </div>
+
+<a class="case-next" href="#/case/gagarin-city">
           <span class="lbl">NEXT CASE →</span>
           <span class="ttl">Gagarin City.</span>
           <span class="sub">APARTHOTEL SITE · UX/UI · TILDA</span>
@@ -1911,7 +2025,23 @@
           <figcaption><b>15</b><span><strong>Landed.</strong> One orbit, and the G is complete.</span></figcaption>
         </figure>
 
-        <a class="case-next" href="#/case/software-cats">
+                <div class="case-end" aria-label="Contact and banking cases">
+          <p class="ce-label">&gt; AVAILABLE FOR WORK — CV &amp; CONTACT</p>
+          <div class="ce-links">
+            <a class="chip" href="assets/NesterovVolodymyr-CV.pdf" download>CV PDF ↓</a>
+            <a class="chip" href="mailto:mr.cubixxx@gmail.com">mr.cubixxx@gmail.com</a>
+            <a class="chip" href="https://www.linkedin.com/in/vladimir-nesterov" target="_blank" rel="noopener">LINKEDIN ↗</a>
+          </div>
+          <p class="ce-bank-label">BANKING FIRST — QUICK LINKS</p>
+          <div class="ce-links ce-bank">
+            <a class="chip" href="#/case/vetrina">/01 LA VETRINA ↗</a>
+            <a class="chip" href="#/case/agos">/02 YOUAPP LOANS ↗</a>
+            <a class="chip" href="#/case/glinda">/03 GLINDA PAY ↗</a>
+            <a class="chip" href="#/case/wally">/04 WALLY ↗</a>
+          </div>
+        </div>
+
+<a class="case-next" href="#/case/software-cats">
           <span class="lbl">NEXT CASE →</span>
           <span class="ttl">Software Cats.</span>
           <span class="sub">IT COMPANY · UX/UI · TILDA · 3D · 2023–2025</span>
@@ -2019,7 +2149,23 @@
           <figcaption><b>18</b><span><strong>It was there all along.</strong> The yellow o in the logo is a cat’s eye.</span></figcaption>
         </figure>
 
-        <a class="case-next" href="#/case/time-square">
+                <div class="case-end" aria-label="Contact and banking cases">
+          <p class="ce-label">&gt; AVAILABLE FOR WORK — CV &amp; CONTACT</p>
+          <div class="ce-links">
+            <a class="chip" href="assets/NesterovVolodymyr-CV.pdf" download>CV PDF ↓</a>
+            <a class="chip" href="mailto:mr.cubixxx@gmail.com">mr.cubixxx@gmail.com</a>
+            <a class="chip" href="https://www.linkedin.com/in/vladimir-nesterov" target="_blank" rel="noopener">LINKEDIN ↗</a>
+          </div>
+          <p class="ce-bank-label">BANKING FIRST — QUICK LINKS</p>
+          <div class="ce-links ce-bank">
+            <a class="chip" href="#/case/vetrina">/01 LA VETRINA ↗</a>
+            <a class="chip" href="#/case/agos">/02 YOUAPP LOANS ↗</a>
+            <a class="chip" href="#/case/glinda">/03 GLINDA PAY ↗</a>
+            <a class="chip" href="#/case/wally">/04 WALLY ↗</a>
+          </div>
+        </div>
+
+<a class="case-next" href="#/case/time-square">
           <span class="lbl">NEXT CASE →</span>
           <span class="ttl">Time Square.</span>
           <span class="sub">RESIDENTIAL WEBSITE · UX/UI · TILDA · 2023</span>
@@ -2116,7 +2262,23 @@
           <figcaption><b>15</b><span><strong>The lights come on.</strong> The Architecture page, with the building at dusk. After the design I built the site on Tilda.</span></figcaption>
         </figure>
 
-        <a class="case-next" href="#/case/loopreel">
+                <div class="case-end" aria-label="Contact and banking cases">
+          <p class="ce-label">&gt; AVAILABLE FOR WORK — CV &amp; CONTACT</p>
+          <div class="ce-links">
+            <a class="chip" href="assets/NesterovVolodymyr-CV.pdf" download>CV PDF ↓</a>
+            <a class="chip" href="mailto:mr.cubixxx@gmail.com">mr.cubixxx@gmail.com</a>
+            <a class="chip" href="https://www.linkedin.com/in/vladimir-nesterov" target="_blank" rel="noopener">LINKEDIN ↗</a>
+          </div>
+          <p class="ce-bank-label">BANKING FIRST — QUICK LINKS</p>
+          <div class="ce-links ce-bank">
+            <a class="chip" href="#/case/vetrina">/01 LA VETRINA ↗</a>
+            <a class="chip" href="#/case/agos">/02 YOUAPP LOANS ↗</a>
+            <a class="chip" href="#/case/glinda">/03 GLINDA PAY ↗</a>
+            <a class="chip" href="#/case/wally">/04 WALLY ↗</a>
+          </div>
+        </div>
+
+<a class="case-next" href="#/case/loopreel">
           <span class="lbl">NEXT CASE →</span>
           <span class="ttl">Loopreel.</span>
           <span class="sub">IMAGES &amp; SHORT VIDEOS · UX/UI &amp; BRAND · 2021</span>
@@ -2225,7 +2387,23 @@
           <figcaption><b>21</b><span><strong>Back to the start.</strong> The line closes the loop, like a short video that plays again.</span></figcaption>
         </figure>
 
-        <a class="case-next" href="#/case/vetrina">
+                <div class="case-end" aria-label="Contact and banking cases">
+          <p class="ce-label">&gt; AVAILABLE FOR WORK — CV &amp; CONTACT</p>
+          <div class="ce-links">
+            <a class="chip" href="assets/NesterovVolodymyr-CV.pdf" download>CV PDF ↓</a>
+            <a class="chip" href="mailto:mr.cubixxx@gmail.com">mr.cubixxx@gmail.com</a>
+            <a class="chip" href="https://www.linkedin.com/in/vladimir-nesterov" target="_blank" rel="noopener">LINKEDIN ↗</a>
+          </div>
+          <p class="ce-bank-label">BANKING FIRST — QUICK LINKS</p>
+          <div class="ce-links ce-bank">
+            <a class="chip" href="#/case/vetrina">/01 LA VETRINA ↗</a>
+            <a class="chip" href="#/case/agos">/02 YOUAPP LOANS ↗</a>
+            <a class="chip" href="#/case/glinda">/03 GLINDA PAY ↗</a>
+            <a class="chip" href="#/case/wally">/04 WALLY ↗</a>
+          </div>
+        </div>
+
+<a class="case-next" href="#/case/vetrina">
           <span class="lbl">NEXT CASE →</span>
           <span class="ttl">La Vetrina.</span>
           <span class="sub">MARKETPLACE INSIDE YOUAPP · BANCO BPM · UX DESIGN · 2024</span>
@@ -2324,7 +2502,22 @@
           <picture><source media="(max-width:720px)" data-srcset="assets/cases/agos-16-mobile.jpg" width="1080" height="1350" /><img data-src="assets/cases/agos-16-desktop.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Four things to measure next, and a thank you note" /></picture>
           <figcaption><b>16</b><span><strong>What I would measure.</strong> Questions for the next iteration. No measured results are shown.</span></figcaption>
         </figure>
-        <a class="case-next" href="#/case/glinda">
+                <div class="case-end" aria-label="Contact and banking cases">
+          <p class="ce-label">&gt; AVAILABLE FOR WORK — CV &amp; CONTACT</p>
+          <div class="ce-links">
+            <a class="chip" href="assets/NesterovVolodymyr-CV.pdf" download>CV PDF ↓</a>
+            <a class="chip" href="mailto:mr.cubixxx@gmail.com">mr.cubixxx@gmail.com</a>
+            <a class="chip" href="https://www.linkedin.com/in/vladimir-nesterov" target="_blank" rel="noopener">LINKEDIN ↗</a>
+          </div>
+          <p class="ce-bank-label">BANKING FIRST — QUICK LINKS</p>
+          <div class="ce-links ce-bank">
+            <a class="chip" href="#/case/vetrina">/01 LA VETRINA ↗</a>
+            <a class="chip" href="#/case/glinda">/03 GLINDA PAY ↗</a>
+            <a class="chip" href="#/case/wally">/04 WALLY ↗</a>
+          </div>
+        </div>
+
+<a class="case-next" href="#/case/glinda">
           <span class="lbl">NEXT CASE →</span>
           <span class="ttl">Glinda Pay.</span>
           <span class="sub">CRYPTO WALLET &amp; CARD · 360° DESIGN</span>
@@ -2429,7 +2622,22 @@
           <picture><source media="(max-width:720px)" data-srcset="assets/cases/vetrina-18-mobile.jpg" width="1080" height="1350" /><img data-src="assets/cases/vetrina-18-desktop.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Three questions next to three phones with results, the window and product management" /></picture>
           <figcaption><b>18</b><span><strong>What I would measure.</strong> Questions for the next iteration. No measured results are shown.</span></figcaption>
         </figure>
-        <a class="case-next" href="#/case/agos">
+                <div class="case-end" aria-label="Contact and banking cases">
+          <p class="ce-label">&gt; AVAILABLE FOR WORK — CV &amp; CONTACT</p>
+          <div class="ce-links">
+            <a class="chip" href="assets/NesterovVolodymyr-CV.pdf" download>CV PDF ↓</a>
+            <a class="chip" href="mailto:mr.cubixxx@gmail.com">mr.cubixxx@gmail.com</a>
+            <a class="chip" href="https://www.linkedin.com/in/vladimir-nesterov" target="_blank" rel="noopener">LINKEDIN ↗</a>
+          </div>
+          <p class="ce-bank-label">BANKING FIRST — QUICK LINKS</p>
+          <div class="ce-links ce-bank">
+            <a class="chip" href="#/case/agos">/02 YOUAPP LOANS ↗</a>
+            <a class="chip" href="#/case/glinda">/03 GLINDA PAY ↗</a>
+            <a class="chip" href="#/case/wally">/04 WALLY ↗</a>
+          </div>
+        </div>
+
+<a class="case-next" href="#/case/agos">
           <span class="lbl">NEXT CASE →</span>
           <span class="ttl">YouApp loans.</span>
           <span class="sub">BANCO BPM APP · UX DESIGN · 2023</span>
@@ -2562,7 +2770,22 @@
           <picture><source media="(max-width:720px)" data-srcset="assets/cases/glinda-25-mobile.jpg" width="1080" height="1350" /><img data-src="assets/cases/glinda-25-desktop.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="App Store and Google Play page layouts with the icon and six store screenshots" /></picture>
           <figcaption><b>25</b><span><strong>App Store and Google Play.</strong> Store screenshots on two store page layouts made for this case.</span></figcaption>
         </figure>
-        <a class="case-next" href="#/case/wally">
+                <div class="case-end" aria-label="Contact and banking cases">
+          <p class="ce-label">&gt; AVAILABLE FOR WORK — CV &amp; CONTACT</p>
+          <div class="ce-links">
+            <a class="chip" href="assets/NesterovVolodymyr-CV.pdf" download>CV PDF ↓</a>
+            <a class="chip" href="mailto:mr.cubixxx@gmail.com">mr.cubixxx@gmail.com</a>
+            <a class="chip" href="https://www.linkedin.com/in/vladimir-nesterov" target="_blank" rel="noopener">LINKEDIN ↗</a>
+          </div>
+          <p class="ce-bank-label">BANKING FIRST — QUICK LINKS</p>
+          <div class="ce-links ce-bank">
+            <a class="chip" href="#/case/vetrina">/01 LA VETRINA ↗</a>
+            <a class="chip" href="#/case/agos">/02 YOUAPP LOANS ↗</a>
+            <a class="chip" href="#/case/wally">/04 WALLY ↗</a>
+          </div>
+        </div>
+
+<a class="case-next" href="#/case/wally">
           <span class="lbl">NEXT CASE →</span>
           <span class="ttl">Wally.</span>
           <span class="sub">POCKET-MONEY APP · UNICREDIT APPATHON · LOGO, APP DESIGN, UX · 2015</span>
@@ -2659,7 +2882,22 @@
           <picture><source media="(max-width:720px)" data-srcset="assets/cases/wally-16-mobile.jpg" width="1080" height="1350" /><img data-src="assets/cases/wally-16-desktop.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Wally character with coins and the line Wish granted" /></picture>
           <figcaption><b>16</b><span><strong>Wish granted.</strong> L’appamica che esaudisce i tuoi desideri.</span></figcaption>
         </figure>
-        <a class="case-next" href="#/case/teamstorm">
+                <div class="case-end" aria-label="Contact and banking cases">
+          <p class="ce-label">&gt; AVAILABLE FOR WORK — CV &amp; CONTACT</p>
+          <div class="ce-links">
+            <a class="chip" href="assets/NesterovVolodymyr-CV.pdf" download>CV PDF ↓</a>
+            <a class="chip" href="mailto:mr.cubixxx@gmail.com">mr.cubixxx@gmail.com</a>
+            <a class="chip" href="https://www.linkedin.com/in/vladimir-nesterov" target="_blank" rel="noopener">LINKEDIN ↗</a>
+          </div>
+          <p class="ce-bank-label">BANKING FIRST — QUICK LINKS</p>
+          <div class="ce-links ce-bank">
+            <a class="chip" href="#/case/vetrina">/01 LA VETRINA ↗</a>
+            <a class="chip" href="#/case/agos">/02 YOUAPP LOANS ↗</a>
+            <a class="chip" href="#/case/glinda">/03 GLINDA PAY ↗</a>
+          </div>
+        </div>
+
+<a class="case-next" href="#/case/teamstorm">
           <span class="lbl">NEXT CASE →</span>
           <span class="ttl">TeamStorm.</span>
           <span class="sub">SAAS WORK MANAGEMENT · LEAD UI/UX · 2025</span>
@@ -4095,6 +4333,13 @@
           requestAnimationFrame(function(){
             if (el){
               var y = el.getBoundingClientRect().top + window.scrollY - 68;
+              if (id === "work"){
+                /* land on the index heading below the fixed header,
+                   matching the #work scroll-margin on home */
+                var headerH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--header")) || 60;
+                y = el.getBoundingClientRect().top + window.scrollY
+                  + parseFloat(getComputedStyle(el).paddingTop) - headerH - 24;
+              }
               jumpTo(Math.max(0, y));
             } else {
               jumpTo(0);
