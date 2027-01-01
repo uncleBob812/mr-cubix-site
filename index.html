@@ -94,7 +94,7 @@
         try { if (localStorage.getItem("mr-cubix-theme") === "dark") theme = "dark"; } catch(e){}
         document.documentElement.setAttribute("data-theme", theme);
         var meta = document.getElementById("themeColor");
-        if (meta) meta.setAttribute("content", theme === "dark" ? "#121316" : "#f4f1ea");
+        if (meta) meta.setAttribute("content", theme === "dark" ? "#23252c" : "#f4f1ea");
       })();
     </script>
     <!-- fonts self-hosted in assets/fonts (Archivo + JetBrains Mono, SIL OFL 1.1) -->
@@ -118,13 +118,13 @@
         --gutter:54px;
         --header:60px;
       }
-      /* dark theme: same black-grey paper, inverted — warm graphite
+      /* dark theme: same black-grey paper, inverted — dark-grey graphite
          ground, paper-white ink, graphite accents become paper */
       :root[data-theme="dark"]{
         color-scheme:dark;
-        --bg:#121316;
-        --bg-rgb:18 19 22;
-        --panel:#1b1d21;
+        --bg:#23252c;
+        --bg-rgb:35 37 44;
+        --panel:#2d3038;
         --ink:#f2efe8;
         --ink-rgb:242 239 232;
         --muted:#c3c7cd;
@@ -132,7 +132,7 @@
         --accent:#d8d2c4;
         --accent-rgb:216 210 196;
         --accent-deep:#f2efe8;
-        --on-accent:#141519;
+        --on-accent:#202228;
         --lead:#d8d4ca;
         --card:rgba(255,255,255,.045);
         --line:rgba(242,239,232,.18);
@@ -935,7 +935,7 @@
          its original lightness in a neutral tone so it matches the
          dark-theme 3D cube without a warm flash before WebGL */
       :root[data-theme="dark"] .sticky .poster{
-        filter:grayscale(1) contrast(1.02) brightness(.98);opacity:.78;
+        filter:grayscale(1) contrast(.98) brightness(1.24);opacity:.82;
       }
       :root[data-theme="dark"] .sticky.gl-live .poster{opacity:0}
     </style>
@@ -1041,7 +1041,7 @@
           document.documentElement.setAttribute("data-theme", next);
           try { localStorage.setItem("mr-cubix-theme", next); } catch(e){}
           var meta = document.getElementById("themeColor");
-          if (meta) meta.setAttribute("content", next === "dark" ? "#121316" : "#f4f1ea");
+          if (meta) meta.setAttribute("content", next === "dark" ? "#23252c" : "#f4f1ea");
           paint(next);
           window.dispatchEvent(new CustomEvent("themechange", { detail: next }));
         });
@@ -3235,7 +3235,7 @@
         }
         function rainPalette(){
           return document.documentElement.getAttribute("data-theme") === "dark"
-            ? { bg:"#121316", fade:"rgba(18,19,22,.16)", glyph:"242,239,232",
+            ? { bg:"#23252c", fade:"rgba(35,37,44,.16)", glyph:"242,239,232",
                 staticA:"rgba(216,210,196,.16)", staticB:"rgba(155,161,169,.13)" }
             : { bg:"#f4f1ea", fade:"rgba(244,241,234,.16)", glyph:"23,24,26",
                 staticA:"rgba(43,46,51,.16)", staticB:"rgba(107,112,120,.12)" };
