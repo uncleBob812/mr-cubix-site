@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="color-scheme" content="light" />
-    <meta name="theme-color" content="#f4f1ea" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" id="themeColor" content="#f4f1ea" />
     <link rel="icon" href="data:," />
     <title>Mr Cubix — Design with a face</title>
     <meta name="description" content="Vladimir Nesterov, Digital Art Director & UX Lead in Milan. Native 3D cube, scroll-driven: right, close-up, left, home." />
@@ -16,7 +16,7 @@
          cube.glb and case images ship as .b64 text and decode here.
          Clean binaries need a manual push (see README.md). */
       window.__b64url = function(p, mime){
-        return fetch(p).then(function(r){
+        return fetch(p, { credentials: "omit", mode: "cors" }).then(function(r){
           if (!r.ok) throw new Error(p + " " + r.status);
           return r.text();
         }).then(function(t){
@@ -29,9 +29,27 @@
       document.addEventListener("DOMContentLoaded", function(){
         var cvLinks = document.querySelectorAll('a[href="assets/NesterovVolodymyr-CV.pdf"]');
         if (!cvLinks.length) return;
-        window.__b64url("assets/NesterovVolodymyr-CV.pdf.b64", "application/pdf").then(function(u){
-          cvLinks.forEach(function(a){ a.href = u; a.setAttribute("download", "NesterovVolodymyr-CV.pdf"); });
-        }).catch(function(){});
+        var cvPromise = null;
+        function loadCV(){
+          if (!cvPromise) cvPromise = window.__b64url("assets/NesterovVolodymyr-CV.pdf.b64", "application/pdf").then(function(u){
+            cvLinks.forEach(function(a){ a.href = u; a.setAttribute("download", "NesterovVolodymyr-CV.pdf"); });
+            return u;
+          });
+          return cvPromise;
+        }
+        cvLinks.forEach(function(a){
+          a.addEventListener("pointerenter", loadCV);
+          a.addEventListener("focus", loadCV);
+          a.addEventListener("click", function(e){
+            if (a.href.indexOf("blob:") === 0) return;
+            e.preventDefault();
+            loadCV().then(function(u){
+              var tmp = document.createElement("a");
+              tmp.href = u; tmp.download = "NesterovVolodymyr-CV.pdf";
+              document.body.appendChild(tmp); tmp.click(); tmp.remove();
+            }).catch(function(){});
+          });
+        });
       });
 
       /* fonts as separate .b64 files via FontFace (see publish-grey.py):
@@ -39,31 +57,85 @@
       (function(){
         var faces = [{"f": "Archivo", "w": "500 900", "u": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF", "src": "assets/fonts/archivo-latin-ext.woff2.b64", "ext": true}, {"f": "Archivo", "w": "500 900", "u": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD", "src": "assets/fonts/archivo-latin.woff2.b64", "ext": false}, {"f": "JetBrains Mono", "w": "400 700", "u": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF", "src": "assets/fonts/jetbrains-mono-latin-ext.woff2.b64", "ext": true}, {"f": "JetBrains Mono", "w": "400 700", "u": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD", "src": "assets/fonts/jetbrains-mono-latin.woff2.b64", "ext": false}];
         function load(face){
-          window.__b64url(face.src, "font/woff2").then(function(u){
+          return window.__b64url(face.src, "font/woff2").then(function(u){
             var ff = new FontFace(face.f, "url(" + u + ") format('woff2')",
               { weight: face.w, style: "normal", unicodeRange: face.u, display: "swap" });
             return ff.load().then(function(loaded){ document.fonts.add(loaded); });
           }).catch(function(){});
         }
-        faces.forEach(function(face){ if (!face.ext) load(face); });
+        window.__fontsReady = Promise.all(
+          faces.filter(function(face){ return !face.ext; }).map(load));
         function loadExt(){ faces.forEach(function(face){ if (face.ext) load(face); }); }
         if (window.requestIdleCallback) requestIdleCallback(loadExt, { timeout: 2500 });
         else setTimeout(loadExt, 1500);
       })();
     </script>
+    <script>
+      /* cube model download starts during head parse, in parallel with
+         the three.js preload; fetchCube() below reuses this promise,
+         so the model is fetched exactly once. Published build decodes
+         cube.glb.b64 via __b64url (defined just above by the publish
+         script); local source fetches the clean binary. */
+      window.__cubeState = "loading";
+      window.__cubeEarly = (window.__b64url
+        ? window.__b64url("assets/cube.glb.b64", "model/gltf-binary")
+        : fetch("assets/cube.glb", { credentials: "omit" }).then(function(r){
+            if (!r.ok) throw new Error("cube.glb " + r.status);
+            return r.blob();
+          }).then(function(b){ return URL.createObjectURL(b); }));
+      window.__cubeEarly.then(function(){ window.__cubeState = "ready"; },
+                              function(){ window.__cubeState = "error"; });
+    </script>
+    <script>
+      /* theme: light paper is the brand default; a stored choice wins.
+         Runs before the stylesheet paints, so no flash of wrong theme. */
+      (function(){
+        var theme = "light";
+        try { if (localStorage.getItem("mr-cubix-theme") === "dark") theme = "dark"; } catch(e){}
+        document.documentElement.setAttribute("data-theme", theme);
+        var meta = document.getElementById("themeColor");
+        if (meta) meta.setAttribute("content", theme === "dark" ? "#121316" : "#f4f1ea");
+      })();
+    </script>
     <!-- fonts self-hosted in assets/fonts (Archivo + JetBrains Mono, SIL OFL 1.1) -->
     <style>
                               :root{
+        color-scheme:light;
         --bg:#f4f1ea;
+        --bg-rgb:244 241 234;
         --panel:#eceae4;
         --ink:#17181a;
+        --ink-rgb:23 24 26;
         --muted:#4d5157;
         --faint:#5f646b;
         --accent:#2b2e33;
+        --accent-rgb:43 46 51;
         --accent-deep:#0f1012;
+        --on-accent:#f7f5ef;
+        --lead:#34373c;
+        --card:var(--card);
         --line:rgba(23,24,26,.18);
         --gutter:54px;
         --header:60px;
+      }
+      /* dark theme: same black-grey paper, inverted — warm graphite
+         ground, paper-white ink, graphite accents become paper */
+      :root[data-theme="dark"]{
+        color-scheme:dark;
+        --bg:#121316;
+        --bg-rgb:18 19 22;
+        --panel:#1b1d21;
+        --ink:#f2efe8;
+        --ink-rgb:242 239 232;
+        --muted:#c3c7cd;
+        --faint:#9ba1a9;
+        --accent:#d8d2c4;
+        --accent-rgb:216 210 196;
+        --accent-deep:#f2efe8;
+        --on-accent:#141519;
+        --lead:#d8d4ca;
+        --card:rgba(255,255,255,.045);
+        --line:rgba(242,239,232,.18);
       }
       *{box-sizing:border-box}
       html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -74,7 +146,7 @@
         overflow-x:hidden;overflow-x:clip;
         padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
       }
-      ::selection{background:var(--accent);color:#f7f5ef}
+      ::selection{background:var(--accent);color:var(--on-accent)}
       a{color:inherit}
       :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
       .mono{font-family:"JetBrains Mono",ui-monospace,monospace}
@@ -93,7 +165,7 @@
       #preloader .pl-greet .dot{color:var(--accent)}
       #preloader .pl-mark{font-family:"JetBrains Mono",monospace;font-weight:700;
         font-size:17px;letter-spacing:-.02em}
-      #preloader .pl-track{width:min(240px,60vw);height:3px;background:rgba(23,24,26,.16)}
+      #preloader .pl-track{width:min(240px,60vw);height:3px;background:rgb(var(--ink-rgb)/.16)}
       #preloader .pl-bar{display:block;height:100%;width:0;background:var(--ink);
         transition:width .18s cubic-bezier(.22,1,.36,1)}
       #preloader .pl-meta{font-family:"JetBrains Mono",monospace;font-size:11px;
@@ -107,7 +179,7 @@
       .gutter{
         position:fixed;left:0;top:0;bottom:0;width:var(--gutter);z-index:40;
         border-right:1px solid var(--line);
-        background:rgba(244,241,234,.8);backdrop-filter:blur(6px);
+        background:rgb(var(--bg-rgb)/.8);backdrop-filter:blur(6px);
         overflow:hidden;pointer-events:none;
         font-family:"JetBrains Mono",monospace;font-size:11px;line-height:28px;
         color:var(--faint);text-align:right;
@@ -120,7 +192,7 @@
         position:fixed;top:0;left:var(--gutter);right:0;height:var(--header);z-index:50;
         display:flex;align-items:center;gap:28px;padding:0 26px;
         border-bottom:1px solid var(--line);
-        background:rgba(244,241,234,.74);backdrop-filter:blur(10px);
+        background:rgb(var(--bg-rgb)/.74);backdrop-filter:blur(10px);
       }
       .wordmark{
         font-family:"JetBrains Mono",monospace;font-weight:700;font-size:17px;
@@ -135,7 +207,7 @@
         display:inline-flex;align-items:center;
       }      .contact-btn{
         font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.14em;
-        background:var(--accent-deep);color:#f7f5ef;text-decoration:none;
+        background:var(--accent-deep);color:var(--on-accent);text-decoration:none;
         padding:11px 18px;min-height:38px;display:inline-flex;align-items:center;
       }
       main{margin-left:var(--gutter)}
@@ -143,7 +215,7 @@
       /* ---------- scroll stage ---------- */
       .stage{height:480vh;height:480svh;position:relative}
       .sticky{
-        position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#f4f1ea;
+        position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--bg);
       }
       #rain{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
       .sticky .poster{
@@ -158,15 +230,15 @@
       .shade{
         position:absolute;inset:0;pointer-events:none;
         background:
-          linear-gradient(90deg,rgba(244,241,234,.72) 0%,rgba(244,241,234,.28) 42%,rgba(244,241,234,0) 68%),
-          linear-gradient(0deg,rgba(244,241,234,.78) 0%,rgba(244,241,234,0) 30%),
-          linear-gradient(180deg,rgba(244,241,234,.55) 0%,rgba(244,241,234,0) 22%);
+          linear-gradient(90deg,rgb(var(--bg-rgb)/.72) 0%,rgb(var(--bg-rgb)/.28) 42%,rgb(var(--bg-rgb)/0) 68%),
+          linear-gradient(0deg,rgb(var(--bg-rgb)/.78) 0%,rgb(var(--bg-rgb)/0) 30%),
+          linear-gradient(180deg,rgb(var(--bg-rgb)/.55) 0%,rgb(var(--bg-rgb)/0) 22%);
       }
       .shade.flip{
         background:
-          linear-gradient(270deg,rgba(244,241,234,.72) 0%,rgba(244,241,234,.28) 42%,rgba(244,241,234,0) 68%),
-          linear-gradient(0deg,rgba(244,241,234,.78) 0%,rgba(244,241,234,0) 30%),
-          linear-gradient(180deg,rgba(244,241,234,.55) 0%,rgba(244,241,234,0) 22%);
+          linear-gradient(270deg,rgb(var(--bg-rgb)/.72) 0%,rgb(var(--bg-rgb)/.28) 42%,rgb(var(--bg-rgb)/0) 68%),
+          linear-gradient(0deg,rgb(var(--bg-rgb)/.78) 0%,rgb(var(--bg-rgb)/0) 30%),
+          linear-gradient(180deg,rgb(var(--bg-rgb)/.55) 0%,rgb(var(--bg-rgb)/0) 22%);
         opacity:0;
       }
 
@@ -186,7 +258,7 @@
       }
       .beat p.lead{
         margin:22px 0 0;font-size:clamp(16px,1.6vw,19px);line-height:1.55;
-        color:#34373c;max-width:46ch;font-weight:500;
+        color:var(--lead);max-width:46ch;font-weight:500;
       }
       .beat-0{left:6vw;top:50%;transform:translateY(-52%);max-width:640px}
       .beat-0 h1{font-size:clamp(52px,8.2vw,118px)}
@@ -196,7 +268,7 @@
         font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.14em;
         border:1px solid var(--line);color:var(--ink);text-decoration:none;
         padding:12px 18px;min-height:40px;display:inline-flex;align-items:center;gap:10px;
-        background:rgba(244,241,234,.62);backdrop-filter:blur(4px);
+        background:rgb(var(--bg-rgb)/.62);backdrop-filter:blur(4px);
       }
       .chip{transition:border-color .2s cubic-bezier(.22,1,.36,1),color .2s cubic-bezier(.22,1,.36,1),background .2s cubic-bezier(.22,1,.36,1)}
       .contact-btn{transition:background .2s cubic-bezier(.22,1,.36,1),color .2s cubic-bezier(.22,1,.36,1)}
@@ -259,7 +331,7 @@
       .hud .clip-label{white-space:nowrap;color:var(--ink)}
       .hud .clip-label b{color:var(--accent);font-weight:700}
       .track{flex:1;display:flex;gap:6px}
-      .track i{display:block;height:3px;background:rgba(23,24,26,.18);position:relative;overflow:hidden}
+      .track i{display:block;height:3px;background:rgb(var(--ink-rgb)/.18);position:relative;overflow:hidden}
       .track i::after{
         content:"";position:absolute;inset:0;background:var(--accent);
         transform-origin:left;transform:scaleX(var(--fill,0));
@@ -271,14 +343,14 @@
       .gyro-btn{
         position:absolute;right:16px;top:calc(var(--header) + 14px);z-index:7;
         font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.14em;
-        color:var(--accent);background:rgba(244,241,234,.74);
+        color:var(--accent);background:rgb(var(--bg-rgb)/.74);
         border:1px solid var(--accent-deep);padding:12px 16px;min-height:44px;
         cursor:pointer;backdrop-filter:blur(4px);
-        box-shadow:0 6px 18px rgba(23,24,26,.12);
+        box-shadow:0 6px 18px rgb(var(--ink-rgb)/.12);
         
       }
       .gyro-btn[hidden]{display:none}
-      .gyro-btn:active{background:var(--accent);color:#f7f5ef;text-shadow:none}
+      .gyro-btn:active{background:var(--accent);color:var(--on-accent);text-shadow:none}
       .gyro-btn:disabled{opacity:.6;cursor:default}
 
       /* ---------- sections below ---------- */
@@ -365,7 +437,7 @@
         font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.14em;
         background:transparent;color:var(--muted);border:1px solid var(--line);
         padding:11px 18px;min-height:40px;cursor:pointer;
-      }      .filters button.on{background:var(--accent);color:#f7f5ef;border-color:var(--accent);font-weight:700}
+      }      .filters button.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:700}
 
       .work-row{
         display:grid;grid-template-columns:64px 1fr auto 40px;align-items:center;gap:20px;
@@ -389,7 +461,7 @@
         padding:16px 10px;min-height:48px;cursor:pointer;text-align:center;
         transition:background-color .2s cubic-bezier(.22,1,.36,1),color .2s cubic-bezier(.22,1,.36,1)}
       .skill-faces button:last-child{border-right:0}
-      .skill-faces button.on{background:var(--ink);color:#f7f5ef;font-weight:700}
+      .skill-faces button.on{background:var(--ink);color:var(--on-accent);font-weight:700}
       .skill-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
       .skill-card{text-align:left;font:inherit;color:var(--ink);background:transparent;
         border:1px solid var(--line);border-left:3px solid var(--line);padding:26px 26px 24px;cursor:pointer;
@@ -399,7 +471,7 @@
       .skill-card.on .sk-no{color:var(--ink);font-weight:700}
       .skill-card h3{margin:10px 0 12px;font-size:clamp(22px,2.6vw,30px);font-weight:800;letter-spacing:-.02em;line-height:1.05}
       .skill-card .sk-list{margin:0;font-size:15px;line-height:1.65;color:var(--muted);font-weight:500}
-      .skill-card .sk-tools{display:none;margin-top:18px;padding-top:16px;border-top:1px dashed rgba(23,24,26,.34);
+      .skill-card .sk-tools{display:none;margin-top:18px;padding-top:16px;border-top:1px dashed rgb(var(--ink-rgb)/.34);
         font-family:"JetBrains Mono",monospace;font-size:12px;line-height:1.7;letter-spacing:.04em;color:var(--ink)}
       .skill-card.on .sk-tools{display:block}
       .skill-card .sk-tools b{letter-spacing:.16em;font-size:11px}
@@ -413,12 +485,12 @@
       }
 
       /* terminal */
-      .term{border:1px solid var(--line);background:#eceae4;max-width:880px}
+      .term{border:1px solid var(--line);background:var(--panel);max-width:880px}
       .term-bar{
         display:flex;align-items:center;gap:8px;padding:13px 16px;border-bottom:1px solid var(--line);
         font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--muted);letter-spacing:.1em;
       }
-      .term-bar i{width:11px;height:11px;border-radius:50%;background:#c4c7cb;display:block}
+      .term-bar i{width:11px;height:11px;border-radius:50%;background:var(--faint);display:block}
       .term-bar i:first-child{background:var(--accent)}
       .term-bar span{margin-left:10px}
       .term-body{
@@ -456,7 +528,7 @@
       /* CRT scanlines over the stage, under the copy */
       .sticky::after{
         content:"";position:absolute;inset:0;z-index:4;pointer-events:none;opacity:.45;
-        background:repeating-linear-gradient(0deg,rgba(23,24,26,.035) 0 1px,transparent 1px 3px);
+        background:repeating-linear-gradient(0deg,rgb(var(--ink-rgb)/.035) 0 1px,transparent 1px 3px);
       }
 
       footer{padding:100px 6vw 70px;border-top:1px solid var(--line);scroll-margin-top:calc(var(--header) + 8px)}
@@ -516,8 +588,8 @@
         .sticky .poster{height:42vh;height:42svh;top:var(--header)}
         .shade,.shade.flip{
           background:
-            linear-gradient(0deg,var(--bg) 30%,rgba(244,241,234,.35) 48%,rgba(244,241,234,0) 62%),
-            linear-gradient(180deg,rgba(244,241,234,.4) 0%,rgba(244,241,234,0) 18%);
+            linear-gradient(0deg,var(--bg) 30%,rgb(var(--bg-rgb)/.35) 48%,rgb(var(--bg-rgb)/0) 62%),
+            linear-gradient(180deg,rgb(var(--bg-rgb)/.4) 0%,rgb(var(--bg-rgb)/0) 18%);
         }
         .beat-0,.beat-1,.beat-2,.beat-3{
           left:max(20px,5vw);right:max(20px,5vw);width:auto;max-width:none;
@@ -571,7 +643,7 @@
       }
       .case-lead{
         margin:26px 0 0;font-size:clamp(16px,1.7vw,20px);line-height:1.6;
-        color:#34373c;max-width:62ch;font-weight:500;
+        color:var(--lead);max-width:62ch;font-weight:500;
       }
       .case-meta{
         display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);
@@ -586,7 +658,7 @@
       .case-meta dd{margin:0;font-size:16px;font-weight:700;line-height:1.4}
 
       /* Elena upgrade: product rationale, wireframe logic, KPI */
-      .case-rationale{margin-top:56px;border:1px solid var(--line);background:rgba(255,255,255,.45)}
+      .case-rationale{margin-top:56px;border:1px solid var(--line);background:var(--card)}
       .case-rationale>h2{margin:0;padding:20px 24px;border-bottom:1px solid var(--line);font-family:var(--mono,monospace);font-size:12px;letter-spacing:.14em;color:var(--accent);font-weight:700}
       .rat-grid{display:grid;grid-template-columns:1fr 1fr}
       .rat-grid article{padding:24px;border-bottom:1px solid var(--line)}
@@ -596,7 +668,7 @@
       .rat-grid p,.rat-grid li{color:var(--muted);font-size:14.5px;line-height:1.65}
       .rat-grid p{margin:0}.rat-grid ul{margin:0;padding-left:18px}
       .wire{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
-      .wire div{border:1px dashed rgba(43,46,51,.45);padding:12px;min-height:86px;color:var(--muted);font-family:var(--mono,monospace);font-size:11px;line-height:1.6}
+      .wire div{border:1px dashed rgb(var(--accent-rgb)/.45);padding:12px;min-height:86px;color:var(--muted);font-family:var(--mono,monospace);font-size:11px;line-height:1.6}
       .wire b{color:var(--accent);display:block;margin-bottom:6px}
       .kpi{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
       .kpi div{padding:22px 24px;border-right:1px solid var(--line)}
@@ -619,7 +691,7 @@
       .bpm div:last-child{border-right:0}
       .bpm b{display:block;font-family:var(--mono,monospace);font-size:12px;letter-spacing:.14em;color:var(--ink);margin-bottom:8px}
       .bpm span{color:var(--muted);font-size:13.5px;line-height:1.6;display:block}
-      .proc{margin-top:56px;border:1px solid var(--line);background:rgba(255,255,255,.45)}
+      .proc{margin-top:56px;border:1px solid var(--line);background:var(--card)}
       .proc>h2{margin:0;padding:20px 24px;border-bottom:1px solid var(--line);font-family:var(--mono,monospace);font-size:12px;letter-spacing:.14em;color:var(--accent);font-weight:700}
       .proc-note{margin:0;padding:14px 24px;color:var(--faint);font-size:11.5px;line-height:1.6;border-bottom:1px solid var(--line)}
       .proc-grid{display:grid;grid-template-columns:1fr 1fr}
@@ -629,15 +701,15 @@
       .proc-grid h3{margin:0 0 14px;font-size:15px;color:var(--ink)}
       .proc-grid h3 span{color:var(--accent);font-family:var(--mono,monospace);font-size:11px;letter-spacing:.12em;display:block;margin-bottom:6px}
       .flow{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;font-family:var(--mono,monospace);font-size:11px;line-height:1.6;color:var(--muted)}
-      .flow div{border:1px dashed rgba(43,46,51,.45);padding:10px 12px;flex:1 1 100px}
+      .flow div{border:1px dashed rgb(var(--accent-rgb)/.45);padding:10px 12px;flex:1 1 100px}
       .flow b{color:var(--accent);display:block;margin-bottom:4px}
       .flow i{align-self:center;font-style:normal;color:var(--faint)}
-      .sketch{border:1px dashed rgba(43,46,51,.45);padding:12px;font-family:var(--mono,monospace);font-size:11px;color:var(--muted)}
-      .sketch div{border:1px solid rgba(43,46,51,.3);padding:8px 10px;margin-bottom:8px;line-height:1.6}
+      .sketch{border:1px dashed rgb(var(--accent-rgb)/.45);padding:12px;font-family:var(--mono,monospace);font-size:11px;color:var(--muted)}
+      .sketch div{border:1px solid rgb(var(--accent-rgb)/.3);padding:8px 10px;margin-bottom:8px;line-height:1.6}
       .sketch div:last-child{margin-bottom:0}
       .sketch .sk-hero{min-height:52px}
       .sketch .sk-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;border:0;padding:0}
-      .sketch .sk-cols span{border:1px solid rgba(43,46,51,.3);padding:8px 10px}
+      .sketch .sk-cols span{border:1px solid rgb(var(--accent-rgb)/.3);padding:8px 10px}
       .ba{display:grid;grid-template-columns:1fr 1fr;gap:14px;font-size:13.5px;line-height:1.65;color:var(--muted)}
       .ba b{font-family:var(--mono,monospace);font-size:11px;letter-spacing:.12em;color:var(--accent);display:block;margin-bottom:6px}
       .ba ul{margin:0;padding-left:16px}
@@ -684,7 +756,7 @@
       }
       /* multidisciplinary teaser on home: second plane, grid lives on its page */
       .multi-teaser-link{display:flex;justify-content:space-between;align-items:baseline;gap:22px;flex-wrap:wrap;
-        border:1px solid var(--line);padding:28px;text-decoration:none;background:rgba(255,255,255,.45)}
+        border:1px solid var(--line);padding:28px;text-decoration:none;background:var(--card)}
       .multi-teaser-link .mt-cats{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.14em;color:var(--accent);font-weight:700;line-height:1.9}
       .multi-teaser-link .mt-go{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.14em;color:var(--ink);font-weight:700}
       @media(hover:hover) and (pointer:fine){.multi-teaser-link:hover .mt-go{color:var(--accent)}}
@@ -735,7 +807,7 @@
 
       @media (hover:hover) and (pointer:fine){
         nav a:hover{color:var(--ink)}
-        .contact-btn:hover{background:var(--accent);color:#f7f5ef}
+        .contact-btn:hover{background:var(--accent);color:var(--on-accent)}
         .chip:hover{border-color:var(--accent);color:var(--accent)}
         .filters button:hover{color:var(--ink)}
         .work-row:hover h3{color:var(--accent)}
@@ -745,10 +817,10 @@
         .case-back:hover{color:var(--ink)}
         .case-next:hover .ttl{color:var(--accent)}
         .hero-contact a:hover{color:var(--accent);border-color:var(--accent)}
-        .filters button.on:hover{color:#f7f5ef}
+        .filters button.on:hover{color:var(--on-accent)}
         .skill-faces button:hover{color:var(--ink)}
-        .skill-faces button.on:hover{color:#f7f5ef}
-        .skill-card:hover{border-color:rgba(23,24,26,.45)}
+        .skill-faces button.on:hover{color:var(--on-accent)}
+        .skill-card:hover{border-color:rgb(var(--ink-rgb)/.45)}
       }
       @media (max-aspect-ratio:3/4){
         .beat-0 h1{font-size:min(12.5vw,6.6svh,58px)}
@@ -788,7 +860,7 @@
       .hero-signal{color:var(--ink);border-top:1px solid var(--line);
         padding-top:14px;max-width:560px}
       .hero-contact a{border-bottom:1px solid var(--ink)}
-      .chip{border-color:rgba(23,24,26,.34)}
+      .chip{border-color:rgb(var(--ink-rgb)/.34)}
       .chip-primary{border-color:var(--ink);color:var(--ink);font-weight:700}
       @media (max-width:1100px){.inst-obj{display:none}}
       @media (max-aspect-ratio:3/4){
@@ -834,6 +906,36 @@
       @media (prefers-reduced-motion:reduce){
         .hand-underline path{animation:none;stroke-dashoffset:0}
       }
+
+      /* ---------- theme toggle (IDE chip in the header) ---------- */
+      .theme-toggle{
+        font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.14em;
+        color:var(--muted);background:rgb(var(--bg-rgb)/.62);border:1px solid var(--line);
+        padding:10px 14px;min-height:38px;display:inline-flex;align-items:center;gap:8px;
+        cursor:pointer;white-space:nowrap;backdrop-filter:blur(4px);
+        transition:color .2s cubic-bezier(.22,1,.36,1),border-color .2s cubic-bezier(.22,1,.36,1),background-color .2s cubic-bezier(.22,1,.36,1);
+      }
+      .theme-toggle .tt-dot{font-size:10px;line-height:1;color:var(--accent)}
+      @media (hover:hover) and (pointer:fine){
+        .theme-toggle:hover{color:var(--ink);border-color:var(--accent)}
+      }
+      @media (max-width:760px){
+        .theme-toggle{margin-left:auto;padding:10px 11px;min-height:40px}
+        .contact-btn{margin-left:0}
+      }
+      /* smooth theme swap on the big surfaces only */
+      body,header,.gutter,.sticky,.fin-card,.term{
+        transition:background-color .25s cubic-bezier(.22,1,.36,1),color .25s cubic-bezier(.22,1,.36,1),border-color .25s cubic-bezier(.22,1,.36,1);
+      }
+      @media (prefers-reduced-motion:reduce){
+        body,header,.gutter,.sticky,.fin-card,.term,.theme-toggle{transition:none}
+      }
+      /* dark: poster is already a dark image — drop the light-theme
+         inversion, keep it graphite (no Matrix green) */
+      :root[data-theme="dark"] .sticky .poster{
+        filter:grayscale(1) sepia(.18) contrast(.95) brightness(.92);opacity:.55;
+      }
+      :root[data-theme="dark"] .sticky.gl-live .poster{opacity:0}
     </style>
   </head>
   <body id="top">
@@ -847,8 +949,11 @@
     <script>
       /* Home preloader: paper cover until the cube is live, so the flat
          poster + code watermark never reads as a half-loaded page.
-         Fast and bounded: min ~0.9s for the greetings to read, hard cap
-         2.2s, skipped entirely on case/work/multidisciplinary routes. */
+         Progress is honest: weighted real milestones (DOM, fonts,
+         three.js, cube model file, cube rendered), never a timer.
+         No artificial wait: 350ms anti-flash minimum, hard cap 2.8s
+         so a slow network reveals the poster hero instead of trapping
+         the visitor; skipped on case/work/multidisciplinary routes. */
       (function(){
         var pl = document.getElementById("preloader");
         if (!pl) return;
@@ -856,7 +961,7 @@
         if (/^#\/(case|work|multidisciplinary)/.test(h)) { pl.remove(); return; }
         var bar = document.getElementById("plBar"), pct = document.getElementById("plPct");
         var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        var t0 = performance.now(), MIN = reduced ? 0 : 900, MAX = 2200, done = false;
+        var t0 = performance.now(), MIN = reduced ? 0 : 350, MAX = 2800, done = false, shown = 0, fontsDone = false;
         /* fast multilingual greetings (library effect 28), ~110ms each;
            static "Ciao." under reduced motion, aria-hidden decoration */
         var greet = document.getElementById("plGreet");
@@ -868,24 +973,37 @@
             greet.innerHTML = words[gi] + '<span class="dot">.</span>';
           }, 110);
         }
-        function finish(){
+        /* fonts milestone: published build exposes __fontsReady for the
+           latin faces; local source uses document.fonts.ready */
+        (function(){
+          function mark(){ fontsDone = true; }
+          if (window.__fontsReady && window.__fontsReady.then) window.__fontsReady.then(mark, mark);
+          else if (document.fonts && document.fonts.ready) document.fonts.ready.then(mark, mark);
+          else fontsDone = true;
+        })();
+        function finish(live){
           if (done) return; done = true;
           if (greetTimer) clearInterval(greetTimer);
-          bar.style.width = "100%"; pct.textContent = "100%";
-          setTimeout(function(){
-            pl.classList.add("done");
-            setTimeout(function(){ pl.remove(); }, reduced ? 0 : 350);
-          }, reduced ? 0 : 120);
+          if (live){ bar.style.width = "100%"; pct.textContent = "100%"; }
+          pl.classList.add("done");
+          setTimeout(function(){ pl.remove(); }, reduced ? 0 : 320);
         }
         (function tick(){
           if (done) return;
           var el = performance.now() - t0;
           var live = !!document.querySelector(".sticky.gl-live");
-          var ready = document.readyState === "complete";
-          var p = Math.min(92, Math.round(el / MAX * 100));
-          if (live) p = Math.max(p, 96);
-          bar.style.width = p + "%"; pct.textContent = p + "%";
-          if ((live && el >= MIN) || (ready && el >= MAX) || el >= MAX + 800) { finish(); return; }
+          var failed = window.__threeState === "error" || window.__cubeState === "error";
+          /* real weighted progress: DOM 15, fonts 20, three.js 25,
+             cube model file 25, cube rendered 15 */
+          var p = 0;
+          if (document.readyState !== "loading") p += 15;
+          if (fontsDone) p += 20;
+          if (window.__threeState === "ready" || window.THREE) p += 25;
+          if (window.__cubeState === "ready" || live) p += 25;
+          if (live) p += 15;
+          if (p > shown) shown = p;
+          bar.style.width = shown + "%"; pct.textContent = shown + "%";
+          if (((live || failed) && el >= MIN) || el >= MAX) { finish(live); return; }
           requestAnimationFrame(tick);
         })();
       })();
@@ -900,8 +1018,33 @@
         <a href="#about">ABOUT</a>
         <a href="#/multidisciplinary">MULTIDISCIPLINARY</a>
       </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Switch to dark theme"><span class="tt-label">DARK</span><span class="tt-dot" aria-hidden="true">○</span></button>
       <a class="contact-btn" href="#contact">CONTACT</a>
     </header>
+    <script>
+      /* theme toggle: label names the theme you switch TO; choice is
+         stored, rain canvas repaints via the themechange event */
+      (function(){
+        var btn = document.getElementById("themeToggle");
+        if (!btn) return;
+        function paint(theme){
+          btn.querySelector(".tt-label").textContent = theme === "dark" ? "LIGHT" : "DARK";
+          btn.querySelector(".tt-dot").textContent = theme === "dark" ? "\u25cf" : "\u25cb";
+          btn.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
+          btn.setAttribute("aria-label", theme === "dark" ? "Switch to light theme" : "Switch to dark theme");
+        }
+        paint(document.documentElement.getAttribute("data-theme") || "light");
+        btn.addEventListener("click", function(){
+          var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+          document.documentElement.setAttribute("data-theme", next);
+          try { localStorage.setItem("mr-cubix-theme", next); } catch(e){}
+          var meta = document.getElementById("themeColor");
+          if (meta) meta.setAttribute("content", next === "dark" ? "#121316" : "#f4f1ea");
+          paint(next);
+          window.dispatchEvent(new CustomEvent("themechange", { detail: next }));
+        });
+      })();
+    </script>
 
     <main>
       <!-- ===== native 3D cube, scroll-driven ===== -->
@@ -963,7 +1106,7 @@
             <h2>Back where<br/>we started.</h2>
             <p class="lead">One model, one continuous move — the last position is the first. Your product could open here.</p>
             <div class="hero-actions">
-              <a class="chip" href="mailto:mr.cubixxx@gmail.com?subject=Project%20for%20Mr.Cubix" tabindex="-1" style="border-color:var(--accent-deep);color:#f7f5ef;background:var(--accent-deep)">START A PROJECT ↗</a>
+              <a class="chip" href="mailto:mr.cubixxx@gmail.com?subject=Project%20for%20Mr.Cubix" tabindex="-1" style="border-color:var(--accent-deep);color:var(--on-accent);background:var(--accent-deep)">START A PROJECT ↗</a>
               <a class="chip" href="#work" tabindex="-1">SEE THE WORK ↓</a>
             </div>
           </div>
@@ -3088,13 +3231,20 @@
           window.addEventListener("pointermove", rainPointer, { passive: true });
           window.addEventListener("pointerdown", rainPointer, { passive: true });
         }
+        function rainPalette(){
+          return document.documentElement.getAttribute("data-theme") === "dark"
+            ? { bg:"#121316", fade:"rgba(18,19,22,.16)", glyph:"242,239,232",
+                staticA:"rgba(216,210,196,.16)", staticB:"rgba(155,161,169,.13)" }
+            : { bg:"#f4f1ea", fade:"rgba(244,241,234,.16)", glyph:"23,24,26",
+                staticA:"rgba(43,46,51,.16)", staticB:"rgba(107,112,120,.12)" };
+        }
         function sizeRain(){
           var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
           rainW = sticky.clientWidth; rainH = sticky.clientHeight;
           rain.width = Math.round(rainW * dpr);
           rain.height = Math.round(rainH * dpr);
           rctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-          rctx.fillStyle = "#f4f1ea";
+          rctx.fillStyle = rainPalette().bg;
           rctx.fillRect(0, 0, rainW, rainH);
           var gap = rainW < 700 ? 24 : 19;
           rainCols = [];
@@ -3108,12 +3258,14 @@
           }
           if (reduced) drawRainStatic();
         }
+        window.addEventListener("themechange", function(){ sizeRain(); });
         function drawRainStatic(){
           rctx.font = "13px 'JetBrains Mono', monospace";
           rainCols.forEach(function(c){
             for (var y = 14; y < rainH; y += 30){
               if (Math.random() < 0.42) continue;
-              rctx.fillStyle = c.accent ? "rgba(43,46,51,.16)" : "rgba(107,112,120,.12)";
+              var pal = rainPalette();
+              rctx.fillStyle = c.accent ? pal.staticA : pal.staticB;
               rctx.fillText(GLYPHS[(Math.random() * GLYPHS.length) | 0], c.x, y);
             }
           });
@@ -3122,7 +3274,8 @@
           if (now - lastRain < 42) return;         /* throttle to ~24 fps */
           var dt = Math.min(0.09, (now - lastRain) / 1000 || 0.042);
           lastRain = now;
-          rctx.fillStyle = "rgba(244,241,234,.16)";  /* fading trail */
+          var pal = rainPalette();
+          rctx.fillStyle = pal.fade;  /* fading trail */
           rctx.fillRect(0, 0, rainW, rainH);
           rctx.font = "13px 'JetBrains Mono', monospace";
           /* prune stale trail points (fade ~0.9s) */
@@ -3143,7 +3296,7 @@
               }
             }
             var alpha = (c.accent ? .24 : .14) + glow * .55;
-            rctx.fillStyle = "rgba(23,24,26," + alpha.toFixed(3) + ")";
+            rctx.fillStyle = "rgba(" + pal.glyph + "," + alpha.toFixed(3) + ")";
             rctx.fillText(GLYPHS[(Math.random() * GLYPHS.length) | 0], c.x, c.y);
           }
         }
@@ -3238,7 +3391,7 @@
             sticky.classList.add("gl-live");      /* poster fades out */
             lastP = -1;                            /* force a fresh frame */
             if (reduced) renderOnce();
-          }, undefined, function(){ /* poster stays as the fallback */ });
+          }, undefined, function(){ window.__cubeState = "error"; /* poster stays as the fallback */ });
           }).catch(function(){ /* poster stays as the fallback */ });
 
           sizeGL();
@@ -3571,28 +3724,32 @@
         var glStarted = false;
         var cubePromise = null;
         function fetchCube(){
+          if (!cubePromise && window.__cubeEarly) cubePromise = window.__cubeEarly;
           if (!cubePromise){
+            window.__cubeState = "loading";
             /* published build decodes cube.glb.b64 via __b64url; the local
                source fetches the clean binary. Either way the model
                downloads in parallel with three.js, not after it. */
             cubePromise = window.__b64url
               ? window.__b64url("assets/cube.glb.b64", "model/gltf-binary")
-              : fetch("assets/cube.glb").then(function(r){
+              : fetch("assets/cube.glb", { credentials: "omit", mode: "cors" }).then(function(r){
                   if (!r.ok) throw new Error("cube.glb " + r.status);
                   return r.blob();
                 }).then(function(b){ return URL.createObjectURL(b); });
+            cubePromise.then(function(){ window.__cubeState = "ready"; },
+                             function(){ window.__cubeState = "error"; });
           }
           return cubePromise;
         }
         function startGL(){
           if (glStarted) return; glStarted = true;
           fetchCube().catch(function(){ /* poster stays as the fallback */ });
-          if (window.THREE){ initGL(); return; }
+          if (window.THREE){ window.__threeState = "ready"; initGL(); return; }
           /* three.js (~865 KB) loads after first paint; poster covers the gap */
           var sc = document.createElement("script");
           sc.src = "assets/vendor/three.bundle.js";
-          sc.onload = initGL;
-          sc.onerror = function(){ /* poster stays as the fallback */ };
+          sc.onload = function(){ window.__threeState = "ready"; initGL(); };
+          sc.onerror = function(){ window.__threeState = "error"; /* poster stays as the fallback */ };
           document.head.appendChild(sc);
         }
         /* start after first paint (double rAF), not after window load:
@@ -3901,7 +4058,9 @@
         /* preload all four covers once the slider nears the viewport,
            so a fast swipe never lands on a blank card; works with the
            published .b64 decoder and the local plain files alike */
+        var preloaded=false;
         function preload(){
+          if(preloaded) return; preloaded=true;
           var mobile=window.matchMedia("(max-width:720px)").matches;
           track.querySelectorAll("[data-srcset]").forEach(function(el){
             var p=el.getAttribute("data-srcset"); if(!mobile) return;
@@ -3919,6 +4078,13 @@
           var io=new IntersectionObserver(function(en){ if(en[0].isIntersecting){ preload(); io.disconnect(); } },{rootMargin:"800px 0px"});
           io.observe(track);
         } else preload();
+        /* and in idle time after the first screen, so the slider is
+           ready before the visitor scrolls to it; never competes with
+           the cube/fonts (idle + after window load) */
+        window.addEventListener("load",function(){
+          if(window.requestIdleCallback) requestIdleCallback(preload,{timeout:4000});
+          else setTimeout(preload,2500);
+        });
         var t; track.addEventListener("scroll",function(){ clearTimeout(t); t=setTimeout(paint,60); },{passive:true});
         paint();
       })();
