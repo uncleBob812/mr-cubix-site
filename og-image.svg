@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#191918"/>
+  <g font-family="Archivo, Arial, sans-serif" fill="#f2efe8">
+    <text x="80" y="150" font-size="34" font-weight="700" letter-spacing="2">mr=]Cub(IQ)s</text>
+    <text x="76" y="300" font-size="104" font-weight="900" letter-spacing="-3">Design</text>
+    <text x="76" y="410" font-size="104" font-weight="900" letter-spacing="-3">with a face.</text>
+    <text x="80" y="500" font-size="30" fill="#c8c5bc">Vladimir Nesterov — Digital Art Director &amp; UX Design Lead, Milan</text>
+    <text x="80" y="548" font-size="26" fill="#a3a099">UX/UI · 3D · Motion · Banking &amp; Fintech</text>
+  </g>
+  <g>
+    <rect x="880" y="150" width="240" height="240" fill="#111110" stroke="#f2efe8" stroke-width="3"/>
+    <rect x="920" y="205" width="42" height="42" fill="#f2efe8"/>
+    <rect x="1038" y="205" width="42" height="42" fill="#f2efe8"/>
+    <rect x="945" y="305" width="110" height="36" fill="#f2efe8"/>
+  </g>
+</svg>
