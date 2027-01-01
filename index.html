@@ -930,10 +930,12 @@
       @media (prefers-reduced-motion:reduce){
         body,header,.gutter,.sticky,.fin-card,.term,.theme-toggle{transition:none}
       }
-      /* dark: poster is already a dark image — drop the light-theme
-         inversion, keep it graphite (no Matrix green) */
+      /* dark: poster is a dark image with near-white cube faces —
+         drop the light-theme inversion and pull those faces down to
+         the same cool graphite as the dark-theme 3D cube, so there
+         is no bright warm flash before WebGL takes over */
       :root[data-theme="dark"] .sticky .poster{
-        filter:grayscale(1) sepia(.18) contrast(.95) brightness(.92);opacity:.55;
+        filter:grayscale(1) contrast(1.04) brightness(.4);opacity:.55;
       }
       :root[data-theme="dark"] .sticky.gl-live .poster{opacity:0}
     </style>
@@ -3305,6 +3307,46 @@
         var glWrap = document.getElementById("gl");
         var renderer = null, scene = null, camera = null, pivot = null;
         var modelReady = false;
+        var cubeLights = null, cubeMats = [];
+
+        /* Cube light per theme. Light keeps the approved warm paper
+           rig exactly as built below. Dark gets its own cool, dim
+           rig plus a graphite material tint, so the white faces sit
+           close to the #121316 ground instead of glowing warm cream
+           on it; the black face and pixel eyes stay readable. Runs
+           at init (stored dark theme, before the first frame), on
+           model load, and on every theme toggle. */
+        function applyCubeTheme(){
+          if (!renderer) return;
+          var dark = document.documentElement.getAttribute("data-theme") === "dark";
+          renderer.toneMappingExposure = dark ? 0.74 : 1.28;
+          if (scene && "environmentIntensity" in scene)
+            scene.environmentIntensity = dark ? 0.1 : 0.35;
+          if (cubeLights){
+            cubeLights.ambient.color.set(dark ? 0xdde3ea : 0xfff4e0);
+            cubeLights.ambient.intensity = dark ? 0.14 : 0.28;
+            cubeLights.hemi.color.set(dark ? 0xd3dbe6 : 0xfff8ec);
+            cubeLights.hemi.groundColor.set(dark ? 0x101218 : 0xd8cbb4);
+            cubeLights.hemi.intensity = dark ? 0.5 : 1.3;
+            cubeLights.key.color.set(dark ? 0xe2e8f0 : 0xfff2dd);
+            cubeLights.key.intensity = dark ? 0.9 : 1.9;
+            cubeLights.fill.color.set(dark ? 0xb8c0cc : 0xf7ecd8);
+            cubeLights.fill.intensity = dark ? 0.38 : 0.8;
+            cubeLights.rim.color.set(dark ? 0xaebdd2 : 0xffe9c8);
+            cubeLights.rim.intensity = dark ? 1.4 : 3.5;
+          }
+          cubeMats.forEach(function(m){
+            if (m.color) m.color.set(dark ? 0x87919f : 0xfffaf2);
+            if ("envMapIntensity" in m) m.envMapIntensity = dark ? 0.02 : 0.05;
+            if (m.emissive){
+              m.emissive.set(dark ? 0x161b24 : 0x3a3733);
+              m.emissiveIntensity = dark ? 0.2 : 0.15;
+            }
+            m.needsUpdate = true;
+          });
+          if (reduced) renderOnce();
+        }
+        window.addEventListener("themechange", applyCubeTheme);
         var CAM_Z = 7.4, FOV = 34;
         var VIS_H = 2 * Math.tan(FOV * Math.PI / 360) * CAM_Z;
         var BASE_Y = -2.0;   /* black face +X -> front-left, isometric like the logo */
@@ -3340,11 +3382,14 @@
              and the overexposed warm version: airy enough that the
              black face lifts, restrained enough that faces and
              edges stay readable against the #f4f1ea paper. */
-          scene.add(new THREE.AmbientLight(0xfff4e0, 0.28));
-          scene.add(new THREE.HemisphereLight(0xfff8ec, 0xd8cbb4, 1.3));
+          var ambient = new THREE.AmbientLight(0xfff4e0, 0.28); scene.add(ambient);
+          var hemi = new THREE.HemisphereLight(0xfff8ec, 0xd8cbb4, 1.3); scene.add(hemi);
           var key = new THREE.DirectionalLight(0xfff2dd, 1.9); key.position.set(4.5, 7, 2.5); scene.add(key);
           var fill = new THREE.DirectionalLight(0xf7ecd8, 0.8); fill.position.set(-5, 1, 4); scene.add(fill);
           var rim = new THREE.PointLight(0xffe9c8, 3.5, 0, 2); rim.position.set(-0.5, -2.6, 3.6); scene.add(rim);
+          cubeLights = { ambient: ambient, hemi: hemi, key: key, fill: fill, rim: rim };
+          /* stored dark theme: cool dim rig from the first frame */
+          applyCubeTheme();
 
           pivot = new THREE.Group();
           pivot.rotation.order = "XYZ";
@@ -3380,8 +3425,11 @@
                 if ("clearcoat" in m) m.clearcoat = 0;
                 if (m.emissive) { m.emissive.set(0x3a3733); m.emissiveIntensity = 0.15; }
                 m.needsUpdate = true;
+                if (cubeMats.indexOf(m) < 0) cubeMats.push(m);
               });
             });
+            /* dark theme: graphite tint on the material as well */
+            applyCubeTheme();
             model.position.sub(center);
             var holder = new THREE.Group();
             holder.add(model);
