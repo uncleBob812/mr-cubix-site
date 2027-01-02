@@ -19,6 +19,8 @@
     <link rel="alternate" hreflang="fr" href="https://www.mr-cubix.com/fr/case/time-square/" />
     <link rel="alternate" hreflang="de" href="https://www.mr-cubix.com/de/case/time-square/" />
     <link rel="alternate" hreflang="zh" href="https://www.mr-cubix.com/zh/case/time-square/" />
+    <link rel="alternate" hreflang="ar" href="https://www.mr-cubix.com/ar/case/time-square/" />
+    <link rel="alternate" hreflang="he" href="https://www.mr-cubix.com/he/case/time-square/" />
     <link rel="alternate" hreflang="x-default" href="https://www.mr-cubix.com/case/time-square/" />
     <script>
       /* i18n: static language page — language is fixed by the URL
@@ -39,6 +41,7 @@
           return;
         }
         document.documentElement.lang = lang === "zh" ? "zh-CN" : lang;
+        document.documentElement.dir = (lang === "ar" || lang === "he") ? "rtl" : "ltr";
         document.documentElement.setAttribute("data-lang", lang);
         window.__t = function(s){
           var dict = window.__I18N || {};
@@ -56,6 +59,8 @@
     <meta property="og:locale:alternate" content="es_ES" />
     <meta property="og:locale:alternate" content="fr_FR" />
     <meta property="og:locale:alternate" content="zh_CN" />
+    <meta property="og:locale:alternate" content="ar_AE" />
+    <meta property="og:locale:alternate" content="he_IL" />
     <meta property="og:site_name" content="Mr Cubix" />
     <meta property="og:title" content="Time Square — Case · Mr Cubix" />
     <meta property="og:description" content="Eine Website für einen 25-stöckigen Wohnkomplex in Nowosibirsk, neben einem Stadtgarten. Auf Russisch bedeutet „skver“ einen kleinen Stadtgarten – der Name ist also ein Wortspiel. Ich entwarf UX und UI und baute die Website dann auf Tilda." />
@@ -77,7 +82,6 @@
       "jobTitle": "UX Design Lead",
       "url": "https://www.mr-cubix.com/de/case/time-square/",
       "inLanguage": "de",
-      "inLanguage": "en",
       "address": { "@type": "PostalAddress", "addressLocality": "Milan", "addressCountry": "IT" },
       "knowsAbout": ["UX/UI design", "3D design", "Motion design", "Design systems", "Banking", "Fintech"],
       "sameAs": [
@@ -185,6 +189,8 @@
         <option value="fr">FR</option>
         <option value="de">DE</option>
         <option value="zh">中文</option>
+        <option value="ar">AR</option>
+        <option value="he">HE</option>
       </select></label>
       <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Zum dunklen Design wechseln"><span class="tt-label">DUNKEL</span><span class="tt-dot" aria-hidden="true">○</span></button>
       <a class="contact-btn" href="/de/#contact">KONTAKT</a>
@@ -404,7 +410,7 @@
          switching back to English restores the source text exactly.
          Text inside case images stays as designed. */
       (function(){
-        var SUPPORTED = ["en","it","ru","uk","es","fr","de","zh"];
+        var SUPPORTED = ["en","it","ru","uk","es","fr","de","zh","ar","he"];
         var dict = window.__I18N || {};
         if (window.__lang && window.__lang !== "en") window.__I18N_CACHE[window.__lang] = dict;
         window.__t = function(s){
@@ -469,6 +475,7 @@
           if (SUPPORTED.indexOf(lang) < 0) lang = "en";
           window.__lang = lang;
           document.documentElement.lang = lang === "zh" ? "zh-CN" : lang;
+          document.documentElement.dir = (lang === "ar" || lang === "he") ? "rtl" : "ltr";
           document.documentElement.setAttribute("data-lang", lang);
           try { localStorage.setItem("mr-cubix-lang", lang); } catch(e){}
           if (pushUrl) {
@@ -501,7 +508,7 @@
             if (/(^|\.)mr-cubix\.com$/.test(window.location.hostname)) {
               /* keep the current page (home, case, work), swap language */
               var suffix = window.location.pathname
-                .replace(/^\/(it|ru|uk|es|fr|de|zh)(?=\/|$)/, "") || "/";
+                .replace(/^\/(it|ru|uk|es|fr|de|zh|ar|he)(?=\/|$)/, "") || "/";
               var hash = /^#\//.test(window.location.hash) ? "" : window.location.hash;
               window.location.href =
                 (sel.value === "en" ? "" : "/" + sel.value) + suffix + hash;

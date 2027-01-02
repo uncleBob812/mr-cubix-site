@@ -40,7 +40,7 @@
       html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
       body{
         margin:0;background:var(--bg);color:var(--ink);
-        font-family:"Archivo",system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+        font-family:"Archivo",system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC","Noto Sans Arabic","Noto Sans Hebrew",sans-serif;
         -webkit-font-smoothing:antialiased;
         overflow-x:hidden;overflow-x:clip;
         padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
@@ -1000,3 +1000,22 @@
         .hero-filter{margin-top:8px;font-size:11.5px;line-height:1.5}
         .hud{padding-bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
       }
+
+      /* ---------- RTL (Arabic / Hebrew) ----------
+         Structure (gutter, header, HUD, cube stage) stays LTR so the
+         IDE frame does not mirror; text content flows RTL. Letter
+         spacing must go: it disconnects joined Arabic letters. */
+      html[dir="rtl"] body{font-family:"Archivo",system-ui,-apple-system,"Segoe UI","Noto Sans Arabic","Noto Sans Hebrew",sans-serif}
+      html[dir="rtl"] main{direction:rtl;text-align:right}
+      html[dir="rtl"] header,html[dir="rtl"] .gutter,html[dir="rtl"] .hud,
+      html[dir="rtl"] .rail,html[dir="rtl"] #preloader{direction:ltr}
+      html[dir="rtl"] main *,html[dir="rtl"] header nav a,
+      html[dir="rtl"] header .contact-btn,html[dir="rtl"] header .theme-toggle{letter-spacing:0 !important}
+      html[dir="rtl"] .beat-2,html[dir="rtl"] .skill-card{text-align:right}
+      html[dir="rtl"] .rat-grid ul{padding-left:0;padding-right:18px}
+      html[dir="rtl"] .ba ul{padding-left:0;padding-right:16px}
+      html[dir="rtl"] .lang-select{direction:ltr}
+      html[dir="rtl"] .cform input,html[dir="rtl"] .cform textarea,
+      html[dir="rtl"] .cform select{text-align:right}
+      html[dir="rtl"] .cform input[type="email"]{direction:ltr;text-align:right}
+      html[dir="rtl"] .cform .cf-honey{left:0 !important;clip:rect(0 0 0 0)}
