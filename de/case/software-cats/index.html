@@ -14,6 +14,7 @@
     <link rel="alternate" hreflang="en" href="https://www.mr-cubix.com/case/software-cats/" />
     <link rel="alternate" hreflang="it" href="https://www.mr-cubix.com/it/case/software-cats/" />
     <link rel="alternate" hreflang="ru" href="https://www.mr-cubix.com/ru/case/software-cats/" />
+    <link rel="alternate" hreflang="uk" href="https://www.mr-cubix.com/uk/case/software-cats/" />
     <link rel="alternate" hreflang="es" href="https://www.mr-cubix.com/es/case/software-cats/" />
     <link rel="alternate" hreflang="fr" href="https://www.mr-cubix.com/fr/case/software-cats/" />
     <link rel="alternate" hreflang="de" href="https://www.mr-cubix.com/de/case/software-cats/" />
@@ -31,6 +32,12 @@
         window.__I18N_CACHE = {};
         window.__I18N_CACHE[lang] = window.__I18N;
         try { localStorage.setItem("mr-cubix-lang", lang); } catch(e){}
+        /* legacy hash links (#/case/atm) -> static page, same language */
+        var hashRoute = (window.location.hash.match(/^#\/((?:case|work)\/[a-z0-9-]+|multidisciplinary)$/) || [])[1];
+        if (hashRoute && /(^|\.)mr-cubix\.com$/.test(window.location.hostname)) {
+          window.location.replace("/" + lang + "/" + hashRoute + "/");
+          return;
+        }
         document.documentElement.lang = lang === "zh" ? "zh-CN" : lang;
         document.documentElement.setAttribute("data-lang", lang);
         window.__t = function(s){
@@ -45,6 +52,7 @@
     <meta property="og:locale:alternate" content="en_US" />
     <meta property="og:locale:alternate" content="it_IT" />
     <meta property="og:locale:alternate" content="ru_RU" />
+    <meta property="og:locale:alternate" content="uk_UA" />
     <meta property="og:locale:alternate" content="es_ES" />
     <meta property="og:locale:alternate" content="fr_FR" />
     <meta property="og:locale:alternate" content="zh_CN" />
@@ -172,6 +180,7 @@
         <option value="en">EN</option>
         <option value="it">IT</option>
         <option value="ru">RU</option>
+        <option value="uk">UA</option>
         <option value="es">ES</option>
         <option value="fr">FR</option>
         <option value="de">DE</option>
@@ -406,7 +415,7 @@
          switching back to English restores the source text exactly.
          Text inside case images stays as designed. */
       (function(){
-        var SUPPORTED = ["en","it","ru","es","fr","de","zh"];
+        var SUPPORTED = ["en","it","ru","uk","es","fr","de","zh"];
         var dict = window.__I18N || {};
         if (window.__lang && window.__lang !== "en") window.__I18N_CACHE[window.__lang] = dict;
         window.__t = function(s){
@@ -503,7 +512,7 @@
             if (/(^|\.)mr-cubix\.com$/.test(window.location.hostname)) {
               /* keep the current page (home, case, work), swap language */
               var suffix = window.location.pathname
-                .replace(/^\/(it|ru|es|fr|de|zh)(?=\/|$)/, "") || "/";
+                .replace(/^\/(it|ru|uk|es|fr|de|zh)(?=\/|$)/, "") || "/";
               var hash = /^#\//.test(window.location.hash) ? "" : window.location.hash;
               window.location.href =
                 (sel.value === "en" ? "" : "/" + sel.value) + suffix + hash;
