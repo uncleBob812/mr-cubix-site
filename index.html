@@ -11,6 +11,50 @@
     <meta name="author" content="Vladimir Nesterov" />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://www.mr-cubix.com/" />
+    <link rel="alternate" hreflang="en" href="https://www.mr-cubix.com/?lang=en" />
+    <link rel="alternate" hreflang="it" href="https://www.mr-cubix.com/?lang=it" />
+    <link rel="alternate" hreflang="ru" href="https://www.mr-cubix.com/?lang=ru" />
+    <link rel="alternate" hreflang="es" href="https://www.mr-cubix.com/?lang=es" />
+    <link rel="alternate" hreflang="fr" href="https://www.mr-cubix.com/?lang=fr" />
+    <link rel="alternate" hreflang="de" href="https://www.mr-cubix.com/?lang=de" />
+    <link rel="alternate" hreflang="zh" href="https://www.mr-cubix.com/?lang=zh" />
+    <link rel="alternate" hreflang="x-default" href="https://www.mr-cubix.com/" />
+    <script>
+      /* i18n: ?lang= wins, then the stored choice, then the browser
+         language (navigator.languages), English fallback. The matching
+         dictionary loads blocking so text is translated before paint. */
+      (function(){
+        var SUPPORTED = ["en","it","ru","es","fr","de","zh"];
+        function norm(v){ return v ? String(v).toLowerCase().split("-")[0] : ""; }
+        var lang = "";
+        try { lang = norm(new URLSearchParams(window.location.search).get("lang")); } catch(e){}
+        if (SUPPORTED.indexOf(lang) < 0) {
+          try { lang = norm(localStorage.getItem("mr-cubix-lang")); } catch(e){ lang = ""; }
+        }
+        if (SUPPORTED.indexOf(lang) < 0) {
+          var prefs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
+          lang = "en";
+          for (var i = 0; i < prefs.length; i++) {
+            var c = norm(prefs[i]);
+            if (SUPPORTED.indexOf(c) >= 0) { lang = c; break; }
+          }
+        }
+        window.__lang = lang;
+        window.__I18N_CACHE = {};
+        document.documentElement.lang = lang === "zh" ? "zh-CN" : lang;
+        document.documentElement.setAttribute("data-lang", lang);
+        if (lang !== "en") {
+          document.write('<script src="assets/i18n/' + lang + '.js"><\/script>');
+        }
+        /* the written dictionary script runs after this block, so
+           __t reads window.__I18N lazily on every call */
+        window.__t = function(s){
+          var dict = window.__I18N || {};
+          var key = String(s).replace(/\s+/g, " ").trim();
+          return Object.prototype.hasOwnProperty.call(dict, key) ? dict[key] : s;
+        };
+      })();
+    </script>
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Mr Cubix" />
     <meta property="og:title" content="Mr Cubix — Vladimir Nesterov, UX Design Lead" />
@@ -174,7 +218,7 @@
       html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
       body{
         margin:0;background:var(--bg);color:var(--ink);
-        font-family:"Archivo",system-ui,sans-serif;
+        font-family:"Archivo",system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
         -webkit-font-smoothing:antialiased;
         overflow-x:hidden;overflow-x:clip;
         padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
@@ -223,7 +267,7 @@
       /* ---------- header ---------- */
       header{
         position:fixed;top:0;left:var(--gutter);right:0;height:var(--header);z-index:50;
-        display:flex;align-items:center;gap:28px;padding:0 26px;
+        display:flex;align-items:center;gap:14px;padding:0 26px;
         border-bottom:1px solid var(--line);
         background:rgb(var(--bg-rgb)/.74);backdrop-filter:blur(10px);
       }
@@ -942,6 +986,29 @@
         .hand-underline path{animation:none;stroke-dashoffset:0}
       }
 
+      /* ---------- language switcher (IDE chip in the header) ---------- */
+      .lang-wrap{display:inline-flex;align-items:center}
+      .lang-select{
+        font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;font-weight:700;letter-spacing:.1em;
+        color:var(--muted);background:rgb(var(--bg-rgb)/.62);border:1px solid var(--line);
+        padding:10px 6px;min-height:38px;cursor:pointer;backdrop-filter:blur(4px);
+        transition:color .2s cubic-bezier(.22,1,.36,1),border-color .2s cubic-bezier(.22,1,.36,1);
+      }
+      @media (hover:hover) and (pointer:fine){
+        .lang-select:hover{color:var(--ink);border-color:var(--accent)}
+      }
+      @media (max-width:760px){
+        header{gap:6px;padding:0 8px}
+        .wordmark{font-size:14px}
+        .lang-wrap{margin-left:auto}
+        .lang-select{padding:10px 2px;min-height:40px;width:52px}
+        .theme-toggle{margin-left:0 !important;padding:10px 8px;gap:5px}
+        .contact-btn{padding:10px 9px;letter-spacing:.08em}
+      }
+      @media (max-width:380px){
+        .theme-toggle .tt-label{display:none}
+        .contact-btn{padding:10px 7px}
+      }
       /* ---------- theme toggle (IDE chip in the header) ---------- */
       .theme-toggle{
         font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.14em;
@@ -1140,6 +1207,15 @@
         <a href="#about">ABOUT</a>
         <a href="#/multidisciplinary">MULTIDISCIPLINARY</a>
       </nav>
+      <label class="lang-wrap"><span class="visually-hidden">Language</span><select class="lang-select" id="langSelect" aria-label="Language">
+        <option value="en">EN</option>
+        <option value="it">IT</option>
+        <option value="ru">RU</option>
+        <option value="es">ES</option>
+        <option value="fr">FR</option>
+        <option value="de">DE</option>
+        <option value="zh">中文</option>
+      </select></label>
       <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Switch to dark theme"><span class="tt-label">DARK</span><span class="tt-dot" aria-hidden="true">○</span></button>
       <a class="contact-btn" href="#contact">CONTACT</a>
     </header>
@@ -1150,10 +1226,10 @@
         var btn = document.getElementById("themeToggle");
         if (!btn) return;
         function paint(theme){
-          btn.querySelector(".tt-label").textContent = theme === "dark" ? "LIGHT" : "DARK";
+          btn.querySelector(".tt-label").textContent = window.__t ? window.__t(theme === "dark" ? "LIGHT" : "DARK") : (theme === "dark" ? "LIGHT" : "DARK");
           btn.querySelector(".tt-dot").textContent = theme === "dark" ? "\u25cf" : "\u25cb";
           btn.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
-          btn.setAttribute("aria-label", theme === "dark" ? "Switch to light theme" : "Switch to dark theme");
+          btn.setAttribute("aria-label", window.__t ? window.__t(theme === "dark" ? "Switch to light theme" : "Switch to dark theme") : (theme === "dark" ? "Switch to light theme" : "Switch to dark theme"));
         }
         paint(document.documentElement.getAttribute("data-theme") || "light");
         btn.addEventListener("click", function(){
@@ -3489,7 +3565,7 @@
         <figure class="case-fig case-hero natural"><div style="aspect-ratio:16/9;width:100%"><iframe src="https://player.vimeo.com/video/103078145?dnt=1" style="width:100%;height:100%;border:0;display:block" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy" title="Theo — Web Promo"></iframe></div><figcaption><b>01</b><span><strong>The film.</strong> Storyboard, graphic design, motion design — the whole piece, as on the original site.</span></figcaption></figure>
         <div class="case-rationale">
           <h2>&gt; FROM THE ORIGINAL SITE</h2>
-          <div class="rat-grid">
+          <div class="rat-grid" data-i18n-skip>
             <article><h3><span>ENG</span>Everything by hand</h3><p>“Here I made actually everything, from storyboarding, style look up, working on assets in Adobe Illustrator to final animation in Adobe After Effects. I enjoyed a lot, doing it.”</p></article>
             <article><h3><span>ITA</span>Tutto fatto da me</h3><p>“Qui è stato fatto tutto da me: dalla storyboard, la ricerca dello stile e l’elaborazione di grafica con Adobe Illustrator all’animazione definitiva in Adobe After Effects. Ero contentissimo nel portare avanti questo progetto.”</p></article>
             <article><h3><span>RUS</span>Всё сделано мной</h3><p>“Здесь всё сделано мной: от сториборда, поиска нужного стиля, работы над графикой в Adobe Illustrator до финальной анимации в Adobe After Effects. Я получил массу удовольствия, делая этот проект.”</p></article>
@@ -4268,16 +4344,16 @@
               gyroBtn.hidden = false;
               gyroBtn.addEventListener("click", function(){
                 gyroBtn.disabled = true;
-                gyroBtn.textContent = "> REQUESTING...";
+                gyroBtn.textContent = window.__t ? window.__t("> REQUESTING...") : "> REQUESTING...";
                 DeviceOrientationEvent.requestPermission().then(function(state){
                   if (state === "granted") startGyro();
                   else {
                     gyroBtn.disabled = false;
-                    gyroBtn.textContent = "> GYRO DENIED - RETRY";
+                    gyroBtn.textContent = window.__t ? window.__t("> GYRO DENIED - RETRY") : "> GYRO DENIED - RETRY";
                   }
                 }).catch(function(){
                   gyroBtn.disabled = false;
-                  gyroBtn.textContent = "> GYRO BLOCKED - RETRY";
+                  gyroBtn.textContent = window.__t ? window.__t("> GYRO BLOCKED - RETRY") : "> GYRO BLOCKED - RETRY";
                 });
               });
             }
@@ -4342,6 +4418,17 @@
           Array.prototype.forEach.call(container.querySelectorAll(".cursor"), function(c){ c.remove(); });
           var chars = [], cum = 0;
           targets.forEach(function(target){
+            if (window.__t) {
+              var tw = document.createTreeWalker(target, NodeFilter.SHOW_TEXT);
+              var tnodes = [];
+              while (tw.nextNode()) tnodes.push(tw.currentNode);
+              tnodes.forEach(function(n){
+                var key = n.nodeValue.replace(/\s+/g, " ").trim();
+                if (!key) return;
+                var tr = window.__t(key);
+                if (tr !== key) n.nodeValue = (/^\s/.test(n.nodeValue) ? " " : "") + tr + (/\s$/.test(n.nodeValue) ? " " : "");
+              });
+            }
             var label = (target.innerText || target.textContent).replace(/\s+/g, " ").trim();
             if (target.tagName === "H1" || target.tagName === "H2")
               target.setAttribute("aria-label", label);
@@ -4707,7 +4794,7 @@
             Object.keys(cases).forEach(function(k){
               cases[k].classList.toggle("on", k === name);
             });
-            document.title = titles[name];
+            document.title = window.__t ? window.__t(titles[name]) : titles[name];
             jumpTo(0);
             typeHeading(cases[name]);
             var h1 = cases[name].querySelector("h1");
@@ -4717,7 +4804,7 @@
           if (!wasOpen) return; /* plain home anchor: native behaviour */
           document.body.classList.remove("case-open");
           Object.keys(cases).forEach(function(k){ cases[k].classList.remove("on"); });
-          document.title = homeTitle;
+          document.title = window.__t ? window.__t(homeTitle) : homeTitle;
           if (typeTimer){ clearInterval(typeTimer); typeTimer = null; }
           /* home was display:none a moment ago: rebuild rain/GL sizes,
              then land on the requested anchor */
@@ -4852,6 +4939,116 @@
         });
         var t; track.addEventListener("scroll",function(){ clearTimeout(t); t=setTimeout(paint,60); },{passive:true});
         paint();
+      })();
+    </script>
+
+    <script>
+      /* ---------- i18n runtime ----------
+         Dictionaries (assets/i18n/<lang>.js) map the exact English
+         string to its translation. Originals are kept in WeakMaps, so
+         switching back to English restores the source text exactly.
+         Text inside case images stays as designed. */
+      (function(){
+        var SUPPORTED = ["en","it","ru","es","fr","de","zh"];
+        var dict = window.__I18N || {};
+        if (window.__lang && window.__lang !== "en") window.__I18N_CACHE[window.__lang] = dict;
+        window.__t = function(s){
+          var key = String(s).replace(/\s+/g, " ").trim();
+          return Object.prototype.hasOwnProperty.call(dict, key) ? dict[key] : s;
+        };
+        var nodeOrig = new WeakMap(), attrOrig = new WeakMap();
+        var ATTRS = ["aria-label","title","data-title","data-type","placeholder"];
+        function skipped(el){
+          return !el || el.closest("script,style,[data-i18n-skip],#langSelect,.wordmark,#gutter,#preloader,.tc");
+        }
+        function apply(){
+          var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+          var node;
+          while ((node = walker.nextNode())) {
+            if (skipped(node.parentElement)) continue;
+            if (!nodeOrig.has(node)) nodeOrig.set(node, node.nodeValue);
+            var orig = nodeOrig.get(node);
+            var key = orig.replace(/\s+/g, " ").trim();
+            if (!key) continue;
+            if (Object.prototype.hasOwnProperty.call(dict, key)) {
+              var lead = /^\s/.test(orig) ? " " : "", tail = /\s$/.test(orig) ? " " : "";
+              node.nodeValue = lead + dict[key] + tail;
+            } else if (node.nodeValue !== orig) {
+              node.nodeValue = orig;
+            }
+          }
+          document.querySelectorAll("[aria-label],[title],[data-title],[data-type],[placeholder]").forEach(function(el){
+            if (skipped(el)) return;
+            if (!attrOrig.has(el)) attrOrig.set(el, {});
+            var store = attrOrig.get(el);
+            ATTRS.forEach(function(a){
+              if (!el.hasAttribute(a)) return;
+              if (!(a in store)) store[a] = el.getAttribute(a);
+              var key = store[a].replace(/\s+/g, " ").trim();
+              el.setAttribute(a, Object.prototype.hasOwnProperty.call(dict, key) ? dict[key] : store[a]);
+            });
+          });
+          document.querySelectorAll('meta[name="description"],meta[property="og:description"],meta[property="og:title"],meta[property="og:image:alt"],meta[name="twitter:title"],meta[name="twitter:description"]').forEach(function(el){
+            if (!attrOrig.has(el)) attrOrig.set(el, {});
+            var store = attrOrig.get(el);
+            if (!("content" in store)) store.content = el.getAttribute("content");
+            var key = store.content.replace(/\s+/g, " ").trim();
+            el.setAttribute("content", Object.prototype.hasOwnProperty.call(dict, key) ? dict[key] : store.content);
+          });
+          /* an open case heading was typed by the router; retype it whole */
+          var open = document.querySelector(".case-view.on h1[data-type]");
+          if (open) {
+            var span = open.querySelector(".case-type");
+            if (span) span.textContent = open.getAttribute("data-type");
+          }
+          var themeBtn = document.getElementById("themeToggle");
+          if (themeBtn) {
+            var dark = document.documentElement.getAttribute("data-theme") === "dark";
+            themeBtn.querySelector(".tt-label").textContent = window.__t(dark ? "LIGHT" : "DARK");
+            themeBtn.setAttribute("aria-label", window.__t(dark ? "Switch to light theme" : "Switch to dark theme"));
+          }
+          if (document.title && document.title !== apply._titleOut) apply._titleOrig = document.title;
+          if (apply._titleOrig) { document.title = window.__t(apply._titleOrig); apply._titleOut = document.title; }
+        }
+        function setLang(lang, pushUrl){
+          if (SUPPORTED.indexOf(lang) < 0) lang = "en";
+          window.__lang = lang;
+          document.documentElement.lang = lang === "zh" ? "zh-CN" : lang;
+          document.documentElement.setAttribute("data-lang", lang);
+          try { localStorage.setItem("mr-cubix-lang", lang); } catch(e){}
+          if (pushUrl) {
+            try {
+              var url = new URL(window.location.href);
+              url.searchParams.set("lang", lang);
+              window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+            } catch(e){}
+          }
+          var sel = document.getElementById("langSelect");
+          if (sel) sel.value = lang;
+          if (lang === "en") { dict = {}; apply(); return; }
+          if (window.__I18N_CACHE[lang]) { dict = window.__I18N_CACHE[lang]; apply(); return; }
+          var s = document.createElement("script");
+          s.src = "assets/i18n/" + lang + ".js";
+          s.onload = function(){
+            dict = window.__I18N || {};
+            window.__I18N_CACHE[lang] = dict;
+            apply();
+          };
+          s.onerror = function(){ dict = {}; apply(); };
+          document.head.appendChild(s);
+        }
+        window.__setLang = setLang;
+        var sel = document.getElementById("langSelect");
+        if (sel) {
+          sel.value = window.__lang || "en";
+          sel.addEventListener("change", function(){
+            try { localStorage.setItem("mr-cubix-lang", sel.value); } catch(e){}
+            var url = new URL(window.location.href);
+            url.searchParams.set("lang", sel.value);
+            window.location.href = url.pathname + url.search + url.hash;
+          });
+        }
+        apply();
       })();
     </script>
   </body>
