@@ -609,6 +609,28 @@
       }
       footer .big b{color:var(--accent)}
       .foot-links{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:56px}
+
+      /* contact form */
+      .cform-wrap{margin:0 0 56px;max-width:860px}
+      .cform-wrap .eyebrow{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.22em;color:var(--accent);margin:0 0 14px}
+      .cform-wrap h2{margin:0 0 10px;font-size:clamp(28px,4vw,44px);letter-spacing:-.03em;line-height:1.05}
+      .cform-wrap .cform-intro{color:var(--muted);font-size:15px;line-height:1.65;margin:0 0 28px;max-width:62ch}
+      .cform{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+      .cform .cf-field{display:flex;flex-direction:column;gap:8px}
+      .cform .cf-wide{grid-column:1/-1}
+      .cform label{font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.16em;color:var(--accent)}
+      .cform input,.cform select,.cform textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:0;padding:13px 14px;min-height:48px;width:100%;box-sizing:border-box}
+      .cform textarea{min-height:150px;resize:vertical;line-height:1.55}
+      .cform input:focus,.cform select:focus,.cform textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+      .cform .cf-honey{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;opacity:0!important}
+      .cform .cf-send{grid-column:1/-1;justify-self:start;cursor:pointer;font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:700;letter-spacing:.14em;background:var(--accent-deep);color:var(--on-accent);border:1px solid var(--accent-deep);padding:15px 26px;min-height:50px}
+      .cform .cf-send[disabled]{opacity:.55;cursor:wait}
+      .cform .cf-status{grid-column:1/-1;margin:0;font-size:15px;line-height:1.6;color:var(--muted)}
+      .cform .cf-status.ok{color:var(--accent);font-weight:700}
+      .cform .cf-status.err{color:#c0392b;font-weight:700}
+      .cform-wrap .cf-alt{color:var(--muted);font-size:14px;line-height:1.65;margin:22px 0 0}
+      .cform-wrap .cf-alt a{color:var(--ink)}
+      @media(max-width:720px){.cform{grid-template-columns:1fr}.cform .cf-send{width:100%}}
       .foot-meta{
         display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
         font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.14em;color:var(--faint);
@@ -1584,6 +1606,50 @@
       <footer id="contact" style="position:relative">
         <div class="sec-tag" aria-hidden="true">SEC.05 / CONTACT<br/><span class="sec-tag-sub">END OF FILE</span></div>
         <p class="big">mr<b>=]</b>Cub(IQ)s</p>
+        <div class="cform-wrap">
+          <p class="eyebrow">&gt; CONTACT FORM</p>
+          <h2>Tell me about the project.</h2>
+          <p class="cform-intro">Write with the task and timeline. Lead roles and selected product projects — remote / hybrid, Milan.</p>
+          <form class="cform" id="contactForm" action="https://formsubmit.co/mr.cubixxx@gmail.com" method="POST">
+            <input type="hidden" name="_subject" value="New project enquiry — mr-cubix.com" />
+            <input type="hidden" name="_template" value="table" />
+            <input type="hidden" name="_captcha" value="false" />
+            <input type="hidden" name="_url" value="https://www.mr-cubix.com/#contact" />
+            <input class="cf-honey" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <div class="cf-field">
+              <label for="cfName">Name</label>
+              <input id="cfName" name="name" type="text" autocomplete="name" placeholder="Your name" required />
+            </div>
+            <div class="cf-field">
+              <label for="cfEmail">Email</label>
+              <input id="cfEmail" name="email" type="email" autocomplete="email" placeholder="you@company.com" required />
+            </div>
+            <div class="cf-field">
+              <label for="cfType">Project type</label>
+              <select id="cfType" name="project_type" required>
+                <option value="Lead role">Lead role</option>
+                <option value="Product project">Product project</option>
+                <option value="Consulting / audit">Consulting / audit</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="cf-field">
+              <label for="cfBudget">Budget</label>
+              <input id="cfBudget" name="budget" type="text" placeholder="e.g. €10–20k" />
+            </div>
+            <div class="cf-field cf-wide">
+              <label for="cfTimeline">Timeline</label>
+              <input id="cfTimeline" name="timeline" type="text" placeholder="e.g. start in March, 8 weeks" />
+            </div>
+            <div class="cf-field cf-wide">
+              <label for="cfMessage">Message</label>
+              <textarea id="cfMessage" name="message" placeholder="The task, the product, what success looks like…" required></textarea>
+            </div>
+            <button class="cf-send" type="submit">Send message ↗</button>
+            <p class="cf-status" id="cfStatus" role="status" aria-live="polite"></p>
+          </form>
+          <p class="cf-alt">Prefer email or LinkedIn? <a href="mailto:mr.cubixxx@gmail.com">mr.cubixxx@gmail.com</a> · <a href="https://www.linkedin.com/in/vladimir-nesterov" target="_blank" rel="noopener">LinkedIn ↗</a></p>
+        </div>
         <div class="foot-links">
           <a class="chip chip-primary" href="mailto:mr.cubixxx@gmail.com">MR.CUBIXXX@GMAIL.COM ↗</a>
           <a class="chip chip-primary" href="https://www.linkedin.com/in/vladimir-nesterov" target="_blank" rel="noopener">LINKEDIN ↗</a>
@@ -5079,6 +5145,78 @@
           });
         }
         apply();
+      })();
+    </script>
+
+    <script>
+      /* contact form: FormSubmit AJAX, Umami funnel events only
+         (no names, emails or message text in analytics) */
+      (function(){
+        var form = document.getElementById("contactForm");
+        if (!form) return;
+        var status = document.getElementById("cfStatus");
+        var btn = form.querySelector(".cf-send");
+        var statusKey = "", viewed = false, started = false;
+        function track(name){
+          try { if (window.umami) window.umami.track(name, { lang: window.__lang || "en" }); } catch(e){}
+        }
+        function t(s){ return window.__t ? window.__t(s) : s; }
+        function setStatus(key, cls){
+          statusKey = key;
+          status.textContent = key ? t(key) : "";
+          status.className = "cf-status" + (cls ? " " + cls : "");
+        }
+        if ("IntersectionObserver" in window) {
+          var io = new IntersectionObserver(function(entries){
+            entries.forEach(function(en){
+              if (en.isIntersecting && !viewed) { viewed = true; track("contact_form_view"); io.disconnect(); }
+            });
+          }, { threshold: 0.25 });
+          io.observe(form);
+        }
+        form.addEventListener("focusin", function(){
+          if (!started) { started = true; track("contact_form_start"); }
+        });
+        form.addEventListener("input", function(){
+          if (!started) { started = true; track("contact_form_start"); }
+        });
+        var sel = document.getElementById("langSelect");
+        if (sel) sel.addEventListener("change", function(){
+          setTimeout(function(){ if (statusKey) setStatus(statusKey, status.className.replace("cf-status","").trim()); }, 600);
+        });
+        form.addEventListener("submit", function(e){
+          e.preventDefault();
+          if (!form.checkValidity()) { form.reportValidity(); return; }
+          var honey = form.querySelector('[name="_honey"]');
+          if (honey && honey.value) return;
+          track("contact_form_submit");
+          btn.disabled = true;
+          var btnKey = "Send message ↗";
+          btn.textContent = t("Sending…");
+          setStatus("", "");
+          var data = {};
+          new FormData(form).forEach(function(v, k){ data[k] = v; });
+          data.language = window.__lang || "en";
+          fetch("https://formsubmit.co/ajax/mr.cubixxx@gmail.com", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Accept": "application/json" },
+            body: JSON.stringify(data)
+          }).then(function(r){
+            return r.json().catch(function(){ return {}; }).then(function(j){
+              if (!r.ok || String(j.success) !== "true") throw new Error("send failed");
+            });
+          }).then(function(){
+            track("contact_form_success");
+            form.reset();
+            setStatus("Thank you — message sent. I reply by email.", "ok");
+          }).catch(function(){
+            track("contact_form_error");
+            setStatus("Could not send. Please write to mr.cubixxx@gmail.com instead.", "err");
+          }).finally(function(){
+            btn.disabled = false;
+            btn.textContent = t(btnKey);
+          });
+        });
       })();
     </script>
   </body>
