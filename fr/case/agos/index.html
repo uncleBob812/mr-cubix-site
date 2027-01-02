@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" id="themeColor" content="#f4f1ea" />
+    <link rel="icon" href="data:," />
+    <title>Prêts YouApp — cas Banco BPM · Mr Cubix</title>
+    <meta name="description" content="Un parcours de crédit à la consommation dans YouApp, l'application mobile de Banco BPM : produit, estimation, demande, documents, signature et après-vente." />
+    <meta name="author" content="Vladimir Nesterov" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://www.mr-cubix.com/fr/case/agos/" />
+    <link rel="alternate" hreflang="en" href="https://www.mr-cubix.com/case/agos/" />
+    <link rel="alternate" hreflang="it" href="https://www.mr-cubix.com/it/case/agos/" />
+    <link rel="alternate" hreflang="ru" href="https://www.mr-cubix.com/ru/case/agos/" />
+    <link rel="alternate" hreflang="es" href="https://www.mr-cubix.com/es/case/agos/" />
+    <link rel="alternate" hreflang="fr" href="https://www.mr-cubix.com/fr/case/agos/" />
+    <link rel="alternate" hreflang="de" href="https://www.mr-cubix.com/de/case/agos/" />
+    <link rel="alternate" hreflang="zh" href="https://www.mr-cubix.com/zh/case/agos/" />
+    <link rel="alternate" hreflang="x-default" href="https://www.mr-cubix.com/case/agos/" />
+    <script>
+      /* i18n: static language page — language is fixed by the URL
+         (SEO); body text was translated at build time, only the
+         runtime strings ship inline. The switcher navigates between
+         language URLs, keeping the current case/page. */
+      (function(){
+        var lang = "fr";
+        window.__lang = lang;
+        window.__I18N = {"/01 LA VETRINA ↗": "/01 LA VETRINA ↗", "/03 GLINDA PAY ↗": "/03 GLINDA PAY ↗", "/04 WALLY ↗": "/04 WALLY ↗", "01 · BUSINESS PROBLEM": "01 · PROBLÈME MÉTIER", "02 · USERS & SCENARIOS": "02 · UTILISATEURS & SCÉNARIOS", "03 · MY ROLE": "03 · MON RÔLE", "04 · IA & FLOWS": "04 · IA & PARCOURS", "05 · KEY DECISIONS": "05 · DÉCISIONS CLÉS", "06 · OUTCOME": "06 · RÉSULTAT", "> CASE /02 — LOANS · YOUAPP · BANCO BPM · ONE LOAN, ONE PATH": "> CAS /02 — PRÊTS · YOUAPP · BANCO BPM · UN PRÊT, UN PARCOURS", "> GYRO BLOCKED - RETRY": "> GYRO BLOQUÉ - RÉESSAYER", "> GYRO DENIED - RETRY": "> GYRO REFUSÉ - RÉESSAYER", "> PRODUCT RATIONALE — PROBLEM / ROLE / DECISIONS": "> LOGIQUE PRODUIT — PROBLÈME / RÔLE / DÉCISIONS", "> REQUESTING...": "> DEMANDE...", "> ✈ FOR COLLABORATION / WORK — CV & CONTACT": "> ✈ POUR COLLABORATION / TRAVAIL — CV & CONTACT", "A bank customer looks at the product, tries the numbers, saves an estimate or sends a request, uploads proof of income, signs and follows the status.": "Un client de la banque regarde le produit, essaie les chiffres, enregistre une estimation ou envoie une demande, téléverse un justificatif de revenus, signe et suit l'état.", "A consumer loan asks for money, documents, consent and a signature. Every step can stop the request, so the app has to say where the person is and what happens next.": "Un prêt à la consommation demande de l'argent, des documents, un consentement et une signature. Chaque étape peut bloquer la demande : l'app doit donc dire où en est la personne et ce qui suit.", "A consumer-credit journey inside YouApp, the Banco BPM mobile app: product, estimate, request, documents, signature and after-sale.": "Un parcours de crédit à la consommation dans YouApp, l'application mobile de Banco BPM : produit, estimation, demande, documents, signature et après-vente.", "A loan is a long path": "Un prêt est un long parcours", "ABOUT": "À PROPOS", "BANKING FIRST — QUICK LINKS": "BANKING FIRST — LIENS RAPIDES", "Banco BPM · YouApp": "Banco BPM · YouApp", "CLIENT": "CLIENT", "CONTACT": "CONTACT", "CRYPTO WALLET & CARD · 360° DESIGN": "PORTEFEUILLE CRYPTO ET CARTE · DESIGN À 360°", "CV PDF ↓": "CV PDF ↓", "Colour, type and components used across the loan flow.": "Couleur, typographie et composants utilisés dans tout le flux du prêt.", "Consumer loans inside YouApp, the Banco BPM mobile app, from the first estimate to the signature.": "Prêts à la consommation dans YouApp, l'application mobile de Banco BPM, de la première estimation à la signature.", "Contact and banking cases": "Contact et cas bancaires", "Could not send. Please write to mr.cubixxx@gmail.com instead.": "Échec de l’envoi. Écrivez à mr.cubixxx@gmail.com.", "Cub(IQ)s": "Cub(IQ)s", "DARK": "SOMBRE", "Designed the flow behind a loan journey where about 86% of applications originate in the app and about 96% come from digital channels overall. Monthly application volume roughly tripled over five months, measured in the semester after the 2023 release.": "J'ai conçu le flux d'un parcours de prêt où environ 86 % des demandes naissent dans l'app et environ 96 % viennent au total des canaux digitaux. Le volume mensuel de demandes a environ triplé en cinq mois, mesuré au semestre suivant le lancement de 2023.", "Developers · functional analysts": "Développeurs · analystes fonctionnels", "Different jobs, different papers.": "Métiers différents, documents différents.", "Each stop says why, and what can be done next.": "Chaque arrêt dit pourquoi et ce qui peut être fait ensuite.", "Entry and product.": "Entrée et produit.", "Entry, product, estimate, request, documents, signature, outcome and after-sale, with dead ends and ways back mapped next to the main path.": "Entrée, produit, estimation, demande, documents, signature, résultat et après-vente, avec impasses et retours possibles cartographiés à côté du parcours principal.", "Every request ends somewhere clear.": "Chaque demande se termine de façon claire.", "From curiosity to signature": "De la curiosité à la signature", "From rules to screens.": "Des règles aux écrans.", "Glinda Pay.": "Glinda Pay.", "HOME": "ACCUEIL", "In review, approved, refused, cancelled: one layout, four states.": "En examen, approuvée, refusée, annulée : une mise en page, quatre états.", "LIGHT": "CLAIR", "LINKEDIN ↗": "LINKEDIN ↗", "Language": "Langue", "Long forms, one step at a time.": "Formulaires longs, une étape à la fois.", "MULTIDISCIPLINARY": "MULTIDISCIPLINAIRE", "Main path, branches, dead ends and after-sale on one board.": "Parcours principal, branches, impasses et après-vente sur un seul tableau.", "Mr Cubix cube with a pixel face — Design with a face": "Cube Mr Cubix au visage pixel — Design avec un visage", "Mr Cubix — Vladimir Nesterov, UX Design Lead": "Mr Cubix — Vladimir Nesterov, lead design UX", "My role.": "Mon rôle.", "NEXT CASE →": "CAS SUIVANT →", "One card, three layers.": "Une carte, trois couches.", "One loan, one path.": "Un prêt, un parcours.", "One main path, many exits": "Un parcours principal, de nombreuses sorties", "Photo, gradient, then title and message. Redrawn for this case.": "Photo, dégradé, puis titre et message. Redessiné pour ce cas.", "Portfolio of Vladimir Nesterov (mr=]Cub(IQ)s), UX Design Lead in Milan with a multidisciplinary approach: UX/UI, 3D and motion design for banking, fintech and digital products.": "Portfolio de Vladimir Nesterov (mr=]Cub(IQ)s), lead design UX à Milan avec une approche multidisciplinaire : UX/UI, 3D et motion design pour la banque, la fintech et les produits digitaux.", "Primary": "Navigation principale", "Product card first, then the calculator, then the request.": "D'abord la fiche produit, puis le calculateur, puis la demande.", "Progress on top, help on demand, errors next to the field.": "Progression en haut, aide à la demande, erreurs à côté du champ.", "Progress stays on top, errors sit next to the field, and each block explains the reason and offers the next action.": "La progression reste en haut, les erreurs sont à côté du champ et chaque bloc explique la raison et propose l'action suivante.", "Questions for the next iteration. No measured results are shown.": "Questions pour la prochaine itération. Aucun résultat mesuré n'est présenté.", "ROLE": "RÔLE", "Read, consent, sign, confirm.": "Lire, consentir, signer, confirmer.", "Relative figures only; no absolute volumes are reported. Screens show sample data.": "Chiffres relatifs uniquement ; aucun volume absolu n'est indiqué. Les écrans montrent des données d'exemple.", "Requests, estimates and contracts in one place, each with its status.": "Demandes, estimations et contrats au même endroit, chacun avec son état.", "Rules before screens.": "Les règles avant les écrans.", "Rules, user flow, wireframes and UI. The layers were reconstructed for this case.": "Règles, flux utilisateur, wireframes et UI. Les couches ont été reconstruites pour ce cas.", "START A PROJECT ↗": "LANCER UN PROJET ↗", "Say why, then what next": "Dire pourquoi, puis la suite", "Send message ↗": "Envoyer le message ↗", "Sending…": "Envoi en cours…", "Simulate, save the estimate and come back later. At night the app says why a request cannot start.": "Simulez, enregistrez l'estimation et revenez plus tard. La nuit, l'app explique pourquoi une demande ne peut pas commencer.", "Switch to dark theme": "Passer au thème sombre", "Switch to light theme": "Passer au thème clair", "TEAM": "ÉQUIPE", "Thank you — message sent. I reply by email.": "Merci — message envoyé. Je réponds par email.", "The app asks only for what this person has to prove.": "L'app ne demande que ce que cette personne doit prouver.", "The business rules the journey had to respect, taken from the final screens.": "Les règles métier que le parcours devait respecter, tirées des écrans finaux.", "The flow behind the numbers": "Le flux derrière les chiffres", "The kit behind the path.": "Le kit derrière le parcours.", "The loan stays in the app.": "Le prêt reste dans l'app.", "The signature button stays off until the consent is given.": "Le bouton de signature reste désactivé jusqu'à ce que le consentement soit donné.", "The whole journey.": "Le parcours entier.", "Try the numbers first.": "Essayez d'abord les chiffres.", "UX Lead at the bank · hands-on designer on this project": "UX Lead à la banque · designer impliqué directement sur ce projet", "UX Lead at the bank, hands-on designer here": "UX Lead à la banque, designer impliqué directement ici", "UX design: user flows, complex interfaces, design system updates, work with developers and functional analysts.": "Design UX : flux utilisateurs, interfaces complexes, mises à jour du design system, travail avec développeurs et analystes fonctionnels.", "User flows, complex interfaces and user journeys, design system updates, and work with developers and functional analysts.": "Flux utilisateurs, interfaces complexes et parcours utilisateurs, mises à jour du design system et travail avec développeurs et analystes fonctionnels.", "WORK": "TRAVAUX", "What I would measure.": "Ce que je mesurerais.", "Where the path breaks.": "Là où le parcours se brise.", "YEAR": "ANNÉE", "YouApp loans case study": "Étude de cas : prêts YouApp", "YouApp loans — Banco BPM case · Mr Cubix": "Prêts YouApp — cas Banco BPM · Mr Cubix", "YouApp loans.": "Prêts YouApp.", "mr": "mr", "← BACK TO WORK INDEX": "← RETOUR À L'INDEX DES TRAVAUX", "← WORK INDEX": "← INDEX DES TRAVAUX"};
+        window.__I18N_CACHE = {};
+        window.__I18N_CACHE[lang] = window.__I18N;
+        try { localStorage.setItem("mr-cubix-lang", lang); } catch(e){}
+        document.documentElement.lang = lang === "zh" ? "zh-CN" : lang;
+        document.documentElement.setAttribute("data-lang", lang);
+        window.__t = function(s){
+          var dict = window.__I18N || {};
+          var key = String(s).replace(/\s+/g, " ").trim();
+          return Object.prototype.hasOwnProperty.call(dict, key) ? dict[key] : s;
+        };
+      })();
+    </script>
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:locale:alternate" content="it_IT" />
+    <meta property="og:locale:alternate" content="ru_RU" />
+    <meta property="og:locale:alternate" content="es_ES" />
+    <meta property="og:locale:alternate" content="de_DE" />
+    <meta property="og:locale:alternate" content="zh_CN" />
+    <meta property="og:site_name" content="Mr Cubix" />
+    <meta property="og:title" content="Prêts YouApp — cas Banco BPM · Mr Cubix" />
+    <meta property="og:description" content="Un parcours de crédit à la consommation dans YouApp, l'application mobile de Banco BPM : produit, estimation, demande, documents, signature et après-vente." />
+    <meta property="og:url" content="https://www.mr-cubix.com/fr/case/agos/" />
+    <meta property="og:image" content="https://www.mr-cubix.com/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Cube Mr Cubix au visage pixel — Design avec un visage" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Prêts YouApp — cas Banco BPM · Mr Cubix" />
+    <meta name="twitter:description" content="Un parcours de crédit à la consommation dans YouApp, l'application mobile de Banco BPM : produit, estimation, demande, documents, signature et après-vente." />
+    <meta name="twitter:image" content="https://www.mr-cubix.com/og-image.png" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Vladimir Nesterov",
+      "alternateName": "mr=]Cub(IQ)s",
+      "jobTitle": "UX Design Lead",
+      "url": "https://www.mr-cubix.com/fr/case/agos/",
+      "inLanguage": "fr",
+      "inLanguage": "en",
+      "address": { "@type": "PostalAddress", "addressLocality": "Milan", "addressCountry": "IT" },
+      "knowsAbout": ["UX/UI design", "3D design", "Motion design", "Design systems", "Banking", "Fintech"],
+      "sameAs": [
+        "https://www.linkedin.com/in/vladimir-nesterov",
+        "https://behance.net/mrcubixxx946f"
+      ]
+    }
+    </script>
+    <script defer src="https://cloud.umami.is/script.js" data-website-id="c4023be0-b5df-4c1e-87eb-04abeea75a46"></script>
+    <script>
+      /* Published via GitHub MCP, which cannot write binary files:
+         cube.glb and case images ship as .b64 text and decode here.
+         Clean binaries need a manual push (see README.md). */
+      window.__b64url = function(p, mime){
+        return fetch(p, { credentials: "omit", mode: "cors" }).then(function(r){
+          if (!r.ok) throw new Error(p + " " + r.status);
+          return r.text();
+        }).then(function(t){
+          var bin = atob(t.replace(/\s+/g, ""));
+          var bytes = new Uint8Array(bin.length);
+          for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+          return URL.createObjectURL(new Blob([bytes], {type: mime}));
+        });
+      };
+      document.addEventListener("DOMContentLoaded", function(){
+        var cvLinks = document.querySelectorAll('a[href="/assets/NesterovVolodymyr-CV.pdf"]');
+        if (!cvLinks.length) return;
+        var cvPromise = null;
+        function loadCV(){
+          if (!cvPromise) cvPromise = window.__b64url("/assets/NesterovVolodymyr-CV.pdf.b64", "application/pdf").then(function(u){
+            cvLinks.forEach(function(a){ a.href = u; a.setAttribute("download", "NesterovVolodymyr-CV.pdf"); });
+            return u;
+          });
+          return cvPromise;
+        }
+        cvLinks.forEach(function(a){
+          a.addEventListener("pointerenter", loadCV);
+          a.addEventListener("focus", loadCV);
+          a.addEventListener("click", function(e){
+            if (a.href.indexOf("blob:") === 0) return;
+            e.preventDefault();
+            loadCV().then(function(u){
+              var tmp = document.createElement("a");
+              tmp.href = u; tmp.download = "NesterovVolodymyr-CV.pdf";
+              document.body.appendChild(tmp); tmp.click(); tmp.remove();
+            }).catch(function(){});
+          });
+        });
+      });
+
+      /* fonts as separate .b64 files via FontFace (see publish-grey.py):
+         latin now, latin-ext when idle; swap keeps text visible */
+      (function(){
+        var faces = [{"f": "Archivo", "w": "500 900", "u": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF", "src": "/assets/fonts/archivo-latin-ext.woff2.b64", "ext": true}, {"f": "Archivo", "w": "500 900", "u": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD", "src": "/assets/fonts/archivo-latin.woff2.b64", "ext": false}, {"f": "JetBrains Mono", "w": "400 700", "u": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF", "src": "/assets/fonts/jetbrains-mono-latin-ext.woff2.b64", "ext": true}, {"f": "JetBrains Mono", "w": "400 700", "u": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD", "src": "/assets/fonts/jetbrains-mono-latin.woff2.b64", "ext": false}];
+        function load(face){
+          return window.__b64url(face.src, "font/woff2").then(function(u){
+            var ff = new FontFace(face.f, "url(" + u + ") format('woff2')",
+              { weight: face.w, style: "normal", unicodeRange: face.u, display: "swap" });
+            return ff.load().then(function(loaded){ document.fonts.add(loaded); });
+          }).catch(function(){});
+        }
+        window.__fontsReady = Promise.all(
+          faces.filter(function(face){ return !face.ext; }).map(load));
+        function loadExt(){ faces.forEach(function(face){ if (face.ext) load(face); }); }
+        if (window.requestIdleCallback) requestIdleCallback(loadExt, { timeout: 2500 });
+        else setTimeout(loadExt, 1500);
+      })();
+    </script>
+    <script>
+      /* theme: light paper is the brand default; a stored choice wins.
+         Runs before the stylesheet paints, so no flash of wrong theme. */
+      (function(){
+        var theme = "light";
+        try { if (localStorage.getItem("mr-cubix-theme") === "dark") theme = "dark"; } catch(e){}
+        document.documentElement.setAttribute("data-theme", theme);
+        var meta = document.getElementById("themeColor");
+        if (meta) meta.setAttribute("content", theme === "dark" ? "#191918" : "#f4f1ea");
+      })();
+    </script>
+    <!-- fonts self-hosted in /assets/fonts (Archivo + JetBrains Mono, SIL OFL 1.1) -->
+    <link rel="stylesheet" href="/assets/site.css" />
+    <link rel="prev" href="https://www.mr-cubix.com/fr/case/vetrina/" />
+    <link rel="next" href="https://www.mr-cubix.com/fr/case/glinda/" />
+    <script type="application/ld+json">
+      {"@context": "https://schema.org", "@type": "CreativeWork", "name": "Prêts YouApp — cas Banco BPM", "description": "Un parcours de crédit à la consommation dans YouApp, l'application mobile de Banco BPM : produit, estimation, demande, documents, signature et après-vente.", "url": "https://www.mr-cubix.com/fr/case/agos/", "inLanguage": "fr", "author": {"@type": "Person", "name": "Vladimir Nesterov", "url": "https://www.mr-cubix.com/"}}
+    </script>
+  </head>
+  <body id="top" class="case-open">
+    <div class="gutter" id="gutter" aria-hidden="true"></div>
+
+    <header>
+      <a class="wordmark" href="/fr/#top">mr<b>=]</b>Cub(IQ)s</a>
+      <nav aria-label="Navigation principale">
+        <a href="/fr/#top">ACCUEIL</a>
+        <a href="/fr/#work">TRAVAUX</a>
+        <a href="/fr/#about">À PROPOS</a>
+        <a href="/fr/multidisciplinary/">MULTIDISCIPLINAIRE</a>
+      </nav>
+      <label class="lang-wrap"><span class="visually-hidden">Langue</span><select class="lang-select" id="langSelect" aria-label="Langue">
+        <option value="en">EN</option>
+        <option value="it">IT</option>
+        <option value="ru">RU</option>
+        <option value="es">ES</option>
+        <option value="fr">FR</option>
+        <option value="de">DE</option>
+        <option value="zh">中文</option>
+      </select></label>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Passer au thème sombre"><span class="tt-label">SOMBRE</span><span class="tt-dot" aria-hidden="true">○</span></button>
+      <a class="contact-btn" href="/fr/#contact">CONTACT</a>
+    </header>
+    <script>
+      /* theme toggle: label names the theme you switch TO; choice is
+         stored, rain canvas repaints via the themechange event */
+      (function(){
+        var btn = document.getElementById("themeToggle");
+        if (!btn) return;
+        function paint(theme){
+          btn.querySelector(".tt-label").textContent = window.__t ? window.__t(theme === "dark" ? "LIGHT" : "DARK") : (theme === "dark" ? "LIGHT" : "DARK");
+          btn.querySelector(".tt-dot").textContent = theme === "dark" ? "\u25cf" : "\u25cb";
+          btn.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
+          btn.setAttribute("aria-label", window.__t ? window.__t(theme === "dark" ? "Switch to light theme" : "Switch to dark theme") : (theme === "dark" ? "Switch to light theme" : "Switch to dark theme"));
+        }
+        paint(document.documentElement.getAttribute("data-theme") || "light");
+        btn.addEventListener("click", function(){
+          var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+          document.documentElement.setAttribute("data-theme", next);
+          try { localStorage.setItem("mr-cubix-theme", next); } catch(e){}
+          var meta = document.getElementById("themeColor");
+          if (meta) meta.setAttribute("content", next === "dark" ? "#191918" : "#f4f1ea");
+          paint(next);
+          window.dispatchEvent(new CustomEvent("themechange", { detail: next }));
+        });
+      })();
+    </script>
+
+    <main>
+      <section class="case-view on" id="case-agos" aria-label="Étude de cas : prêts YouApp">
+        <a class="case-back" href="/fr/#work">← RETOUR À L'INDEX DES TRAVAUX</a>
+        <p class="case-eyebrow">&gt; CAS /02 — PRÊTS · YOUAPP · BANCO BPM · UN PRÊT, UN PARCOURS</p>
+        <h1 tabindex="-1" data-type="Prêts YouApp."><span class="case-type" aria-hidden="true">Prêts YouApp.</span><span class="visually-hidden">Prêts YouApp.</span></h1>
+        <p class="case-lead">Un parcours de crédit à la consommation dans YouApp, l'application mobile de Banco BPM : produit, estimation, demande, documents, signature et après-vente.</p>
+        <dl class="case-meta">
+          <div><dt>CLIENT</dt><dd>Banco BPM · YouApp</dd></div>
+          <div><dt>RÔLE</dt><dd>UX Lead à la banque · designer impliqué directement sur ce projet</dd></div>
+          <div><dt>ANNÉE</dt><dd>2023</dd></div>
+          <div><dt>ÉQUIPE</dt><dd>Développeurs · analystes fonctionnels</dd></div>
+        </dl>
+        <figure class="case-fig natural case-hero">
+          <picture><source media="(max-width:720px)" data-srcset="/assets/cases/agos-01-mobile.jpg" width="1080" height="1350" /><img data-src="/assets/cases/agos-01-desktop.jpg" width="1600" height="900" fetchpriority="high" decoding="async" alt="Cover with three phones: the loan product card, the calculator with a ring chart and the request form" /></picture>
+          <figcaption><b>01</b><span><strong>Un prêt, un parcours.</strong> Prêts à la consommation dans YouApp, l'application mobile de Banco BPM, de la première estimation à la signature.</span></figcaption>
+        </figure>
+        <div class="case-rationale">
+          <h2>&gt; LOGIQUE PRODUIT — PROBLÈME / RÔLE / DÉCISIONS</h2>
+          <div class="rat-grid">
+            <article><h3><span>01 · PROBLÈME MÉTIER</span>Un prêt est un long parcours</h3><p>Un prêt à la consommation demande de l'argent, des documents, un consentement et une signature. Chaque étape peut bloquer la demande : l'app doit donc dire où en est la personne et ce qui suit.</p></article>
+            <article><h3><span>02 · UTILISATEURS &amp; SCÉNARIOS</span>De la curiosité à la signature</h3><p>Un client de la banque regarde le produit, essaie les chiffres, enregistre une estimation ou envoie une demande, téléverse un justificatif de revenus, signe et suit l'état.</p></article>
+            <article><h3><span>03 · MON RÔLE</span>UX Lead à la banque, designer impliqué directement ici</h3><p>Flux utilisateurs, interfaces complexes et parcours utilisateurs, mises à jour du design system et travail avec développeurs et analystes fonctionnels.</p></article>
+            <article><h3><span>04 · IA &amp; PARCOURS</span>Un parcours principal, de nombreuses sorties</h3><p>Entrée, produit, estimation, demande, documents, signature, résultat et après-vente, avec impasses et retours possibles cartographiés à côté du parcours principal.</p></article>
+            <article><h3><span>05 · DÉCISIONS CLÉS</span>Dire pourquoi, puis la suite</h3><p>La progression reste en haut, les erreurs sont à côté du champ et chaque bloc explique la raison et propose l'action suivante.</p></article>
+            <article><h3><span>06 · RÉSULTAT</span>Le flux derrière les chiffres</h3><p>J'ai conçu le flux d'un parcours de prêt où environ 86 % des demandes naissent dans l'app et environ 96 % viennent au total des canaux digitaux. Le volume mensuel de demandes a environ triplé en cinq mois, mesuré au semestre suivant le lancement de 2023.</p></article>
+          </div>
+          <p class="kpi-note">Chiffres relatifs uniquement ; aucun volume absolu n'est indiqué. Les écrans montrent des données d'exemple.</p>
+        </div>
+        <figure class="case-fig">
+          <picture><source media="(max-width:720px)" data-srcset="/assets/cases/agos-02-mobile.jpg" width="1080" height="1350" /><img data-src="/assets/cases/agos-02-desktop.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="My role in four cards next to the loan calculator screen" /></picture>
+          <figcaption><b>02</b><span><strong>Mon rôle.</strong> Design UX : flux utilisateurs, interfaces complexes, mises à jour du design system, travail avec développeurs et analystes fonctionnels.</span></figcaption>
+        </figure>
+        <figure class="case-fig">
+          <picture><source media="(max-width:720px)" data-srcset="/assets/cases/agos-03-mobile.jpg" width="1080" height="1350" /><img data-src="/assets/cases/agos-03-desktop.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Eight business rules: age limit, night pause, review time, documents, digital identity, income check, consent, refusal" /></picture>
+          <figcaption><b>03</b><span><strong>Les règles avant les écrans.</strong> Les règles métier que le parcours devait respecter, tirées des écrans finaux.</span></figcaption>
+        </figure>
+        <figure class="case-fig">
+          <picture><source media="(max-width:720px)" data-srcset="/assets/cases/agos-04-mobile.jpg" width="1080" height="1350" /><img data-src="/assets/cases/agos-04-desktop.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="The full user flow board with the stages from entry to after-sale" /></picture>
+          <figcaption><b>04</b><span><strong>Le parcours entier.</strong> Parcours principal, branches, impasses et après-vente sur un seul tableau.</span></figcaption>
+        </figure>
+        <figure class="case-fig">
+          <picture><source media="(max-width:720px)" data-srcset="/assets/cases/agos-05-mobile.jpg" width="1080" height="1350" /><img data-src="/assets/cases/agos-05-desktop.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Four isometric layers: discovery, user flow, wireframes and UI design" /></picture>
+          <figcaption><b>05</b><span><strong>Des règles aux écrans.</strong> Règles, flux utilisateur, wireframes et UI. Les couches ont été reconstruites pour ce cas.</span></figcaption>
+        </figure>
+        <figure class="case-fig">
+          <picture><source media="(max-width:720px)" data-srcset="/assets/cases/agos-06-mobile.jpg" width="1080" height="1350" /><img data-src="/assets/cases/agos-06-desktop.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Three phones: product card, loan calculator and request form" /></picture>
+          <figcaption><b>06</b><span><strong>Entrée et produit.</strong> D'abord la fiche produit, puis le calculateur, puis la demande.</span></figcaption>
+        </figure>
+        <figure class="case-fig">
+          <picture><source media="(max-width:720px)" data-srcset="/assets/cases/agos-07-mobile.jpg" width="1080" height="1350" /><img data-src="/assets/cases/agos-07-desktop.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Saved estimate, loan calculator and the night-time message" /></picture>
+          <figcaption><b>07</b><span><strong>Essayez d'abord les chiffres.</strong> Simulez, enregistrez l'estimation et revenez plus tard. La nuit, l'app explique pourquoi une demande ne peut pas commencer.</span></figcaption>
+        </figure>
+        <figure class="case-fig">
+          <picture><source media="(max-width:720px)" data-srcset="/assets/cases/agos-08-mobile.jpg" width="1080" height="1350" /><img data-src="/assets/cases/agos-08-desktop.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Three screens of the loan request form with progress bar and field validation" /></picture>
+          <figcaption><b>08</b><span><strong>Formulaires longs, une étape à la fois.</strong> Progression en haut, aide à la demande, erreurs à côté du champ.</span></figcaption>
+        </figure>
+        <figure class="case-fig">
+          <picture><source media="(max-width:720px)" data-srcset="/assets/cases/agos-09-mobile.jpg" width="1080" height="1350" /><img data-src="/assets/cases/agos-09-desktop.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Document upload screens: income type, payslip and certificate" /></picture>
+          <figcaption><b>09</b><span><strong>Métiers différents, documents différents.</strong> L'app ne demande que ce que cette personne doit prouver.</span></figcaption>
+        </figure>
+        <figure class="case-fig">
+          <picture><source media="(max-width:720px)" data-srcset="/assets/cases/agos-10-mobile.jpg" width="1080" height="1350" /><img data-src="/assets/cases/agos-10-desktop.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Four steps of the signature: read, consent with password, one-time code, next document" /></picture>
+          <figcaption><b>10</b><span><strong>Lire, consentir, signer, confirmer.</strong> Le bouton de signature reste désactivé jusqu'à ce que le consentement soit donné.</span></figcaption>
+        </figure>
+        <figure class="case-fig">
+          <picture><source media="(max-width:720px)" data-srcset="/assets/cases/agos-11-mobile.jpg" width="1080" height="1350" /><img data-src="/assets/cases/agos-11-desktop.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Five blocking messages: age limit, no ID, expiring ID, no digital identity, consent denied" /></picture>
+          <figcaption><b>11</b><span><strong>Là où le parcours se brise.</strong> Chaque arrêt dit pourquoi et ce qui peut être fait ensuite.</span></figcaption>
+        </figure>
+        <figure class="case-fig">
+          <picture><source media="(max-width:720px)" data-srcset="/assets/cases/agos-12-mobile.jpg" width="1080" height="1350" /><img data-src="/assets/cases/agos-12-desktop.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Loan detail screen in four states" /></picture>
+          <figcaption><b>12</b><span><strong>Chaque demande se termine de façon claire.</strong> En examen, approuvée, refusée, annulée : une mise en page, quatre états.</span></figcaption>
+        </figure>
+        <figure class="case-fig">
+          <picture><source media="(max-width:720px)" data-srcset="/assets/cases/agos-13-mobile.jpg" width="1080" height="1350" /><img data-src="/assets/cases/agos-13-desktop.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Approved loan detail and the list of requests" /></picture>
+          <figcaption><b>13</b><span><strong>Le prêt reste dans l'app.</strong> Demandes, estimations et contrats au même endroit, chacun avec son état.</span></figcaption>
+        </figure>
+        <figure class="case-fig">
+          <picture><source media="(max-width:720px)" data-srcset="/assets/cases/agos-14-mobile.jpg" width="1080" height="1350" /><img data-src="/assets/cases/agos-14-desktop.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="UI kit: colours, Montserrat type, header, buttons, inputs, navigation and signature actions" /></picture>
+          <figcaption><b>14</b><span><strong>Le kit derrière le parcours.</strong> Couleur, typographie et composants utilisés dans tout le flux du prêt.</span></figcaption>
+        </figure>
+        <figure class="case-fig">
+          <picture><source media="(max-width:720px)" data-srcset="/assets/cases/agos-15-mobile.jpg" width="1080" height="1350" /><img data-src="/assets/cases/agos-15-desktop.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Product card split into photo, gradient and text layers" /></picture>
+          <figcaption><b>15</b><span><strong>Une carte, trois couches.</strong> Photo, dégradé, puis titre et message. Redessiné pour ce cas.</span></figcaption>
+        </figure>
+        <figure class="case-fig">
+          <picture><source media="(max-width:720px)" data-srcset="/assets/cases/agos-16-mobile.jpg" width="1080" height="1350" /><img data-src="/assets/cases/agos-16-desktop.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Four things to measure next, and a thank you note" /></picture>
+          <figcaption><b>16</b><span><strong>Ce que je mesurerais.</strong> Questions pour la prochaine itération. Aucun résultat mesuré n'est présenté.</span></figcaption>
+        </figure>
+                <div class="case-end" aria-label="Contact et cas bancaires">
+          <p class="ce-label">&gt; ✈ POUR COLLABORATION / TRAVAIL — CV &amp; CONTACT</p>
+          <div class="ce-links">
+            <a class="chip" href="/assets/NesterovVolodymyr-CV.pdf" download>CV PDF ↓</a>
+            <a class="chip" href="mailto:mr.cubixxx@gmail.com">mr.cubixxx@gmail.com</a>
+            <a class="chip" href="https://www.linkedin.com/in/vladimir-nesterov" target="_blank" rel="noopener">LINKEDIN ↗</a>
+          </div>
+          <p class="ce-bank-label">BANKING FIRST — LIENS RAPIDES</p>
+          <div class="ce-links ce-bank">
+            <a class="chip" href="/fr/case/vetrina/">/01 LA VETRINA ↗</a>
+            <a class="chip" href="/fr/case/glinda/">/03 GLINDA PAY ↗</a>
+            <a class="chip" href="/fr/case/wally/">/04 WALLY ↗</a>
+          </div>
+        </div>
+
+        <a class="case-back" href="/fr/case/vetrina/">← PREVIOUS — La Vetrina · Per te — YouApp · Banco BPM case</a>
+<a class="case-next" href="/fr/case/glinda/">
+          <span class="lbl">CAS SUIVANT →</span>
+          <span class="ttl">Glinda Pay.</span>
+          <span class="sub">PORTEFEUILLE CRYPTO ET CARTE · DESIGN À 360°</span>
+        </a>
+        <div class="case-foot-links">
+          <a class="chip" href="/fr/#work">← INDEX DES TRAVAUX</a>
+          <a class="chip" href="mailto:mr.cubixxx@gmail.com?subject=Project%20for%20Mr.Cubix">LANCER UN PROJET ↗</a>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      /* static case page: section is already open; type the heading,
+         reveal figures on scroll (same feel as the old hash router) */
+      (function(){
+        var sec = document.querySelector(".case-view.on");
+        if (!sec) return;
+        var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var figs = sec.querySelectorAll(".case-fig");
+        if (!reduced && "IntersectionObserver" in window){
+          var io = new IntersectionObserver(function(entries){
+            entries.forEach(function(en){
+              if (en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); }
+            });
+          }, { rootMargin: "0px 0px -8% 0px" });
+          Array.prototype.forEach.call(figs, function(f){ io.observe(f); });
+        } else {
+          Array.prototype.forEach.call(figs, function(f){ f.classList.add("in"); });
+        }
+        var h1 = sec.querySelector("h1[data-type]");
+        if (!h1) return;
+        var span = h1.querySelector(".case-type");
+        var full = h1.getAttribute("data-type");
+        if (!span || reduced){ if (span) span.textContent = full; return; }
+        span.textContent = "";
+        var cursor = document.createElement("span");
+        cursor.className = "block-cursor";
+        cursor.setAttribute("aria-hidden", "true");
+        span.appendChild(cursor);
+        var i = 0;
+        var timer = setInterval(function(){
+          i++;
+          span.textContent = full.slice(0, i);
+          span.appendChild(cursor);
+          if (i >= full.length) clearInterval(timer);
+        }, 62);
+      })();
+    </script>
+    <script>
+      /* case screens load lazily: data-src/data-srcset swap in when a
+         figure nears the viewport (case views are display:none until
+         opened, so nothing downloads on the home page). */
+      (function(){
+        function load(fig){
+          var mobile = window.matchMedia("(max-width:720px)").matches;
+          var hasSrcset = !!fig.querySelector("[data-srcset]");
+          fig.querySelectorAll("[data-srcset]").forEach(function(el){
+            var p = el.getAttribute("data-srcset"); el.removeAttribute("data-srcset");
+            if (mobile) window.__b64url(p + ".b64", "image/jpeg").then(function(u){ el.srcset = u; }).catch(function(){});
+          });
+          fig.querySelectorAll("img[data-src]").forEach(function(el){
+            var p = el.getAttribute("data-src"); el.removeAttribute("data-src");
+            if (!mobile || !hasSrcset) window.__b64url(p + ".b64", "image/jpeg").then(function(u){ el.src = u; }).catch(function(){});
+          });
+        }
+        var figs = document.querySelectorAll(".case-fig, .arch-item");
+        if ("IntersectionObserver" in window){
+          var io = new IntersectionObserver(function(entries){
+            entries.forEach(function(en){
+              if (en.isIntersecting){ load(en.target); io.unobserve(en.target); }
+            });
+          }, { rootMargin: "800px 0px" });
+          figs.forEach(function(f){ io.observe(f); });
+        } else { figs.forEach(load); }
+      })();
+    </script>
+
+  
+
+    <script>
+      /* ---------- i18n runtime ----------
+         Dictionaries (/assets/i18n/<lang>.js) map the exact English
+         string to its translation. Originals are kept in WeakMaps, so
+         switching back to English restores the source text exactly.
+         Text inside case images stays as designed. */
+      (function(){
+        var SUPPORTED = ["en","it","ru","es","fr","de","zh"];
+        var dict = window.__I18N || {};
+        if (window.__lang && window.__lang !== "en") window.__I18N_CACHE[window.__lang] = dict;
+        window.__t = function(s){
+          var key = String(s).replace(/\s+/g, " ").trim();
+          return Object.prototype.hasOwnProperty.call(dict, key) ? dict[key] : s;
+        };
+        var nodeOrig = new WeakMap(), attrOrig = new WeakMap();
+        var ATTRS = ["aria-label","title","data-title","data-type","placeholder"];
+        function skipped(el){
+          return !el || el.closest("script,style,[data-i18n-skip],#langSelect,.wordmark,#gutter,#preloader,.tc");
+        }
+        function apply(){
+          var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+          var node;
+          while ((node = walker.nextNode())) {
+            if (skipped(node.parentElement)) continue;
+            if (!nodeOrig.has(node)) nodeOrig.set(node, node.nodeValue);
+            var orig = nodeOrig.get(node);
+            var key = orig.replace(/\s+/g, " ").trim();
+            if (!key) continue;
+            if (Object.prototype.hasOwnProperty.call(dict, key)) {
+              var lead = /^\s/.test(orig) ? " " : "", tail = /\s$/.test(orig) ? " " : "";
+              node.nodeValue = lead + dict[key] + tail;
+            } else if (node.nodeValue !== orig) {
+              node.nodeValue = orig;
+            }
+          }
+          document.querySelectorAll("[aria-label],[title],[data-title],[data-type],[placeholder]").forEach(function(el){
+            if (skipped(el)) return;
+            if (!attrOrig.has(el)) attrOrig.set(el, {});
+            var store = attrOrig.get(el);
+            ATTRS.forEach(function(a){
+              if (!el.hasAttribute(a)) return;
+              if (!(a in store)) store[a] = el.getAttribute(a);
+              var key = store[a].replace(/\s+/g, " ").trim();
+              el.setAttribute(a, Object.prototype.hasOwnProperty.call(dict, key) ? dict[key] : store[a]);
+            });
+          });
+          document.querySelectorAll('meta[name="description"],meta[property="og:description"],meta[property="og:title"],meta[property="og:image:alt"],meta[name="twitter:title"],meta[name="twitter:description"]').forEach(function(el){
+            if (!attrOrig.has(el)) attrOrig.set(el, {});
+            var store = attrOrig.get(el);
+            if (!("content" in store)) store.content = el.getAttribute("content");
+            var key = store.content.replace(/\s+/g, " ").trim();
+            el.setAttribute("content", Object.prototype.hasOwnProperty.call(dict, key) ? dict[key] : store.content);
+          });
+          /* an open case heading was typed by the router; retype it whole */
+          var open = document.querySelector(".case-view.on h1[data-type]");
+          if (open) {
+            var span = open.querySelector(".case-type");
+            if (span) span.textContent = open.getAttribute("data-type");
+          }
+          var themeBtn = document.getElementById("themeToggle");
+          if (themeBtn) {
+            var dark = document.documentElement.getAttribute("data-theme") === "dark";
+            themeBtn.querySelector(".tt-label").textContent = window.__t(dark ? "LIGHT" : "DARK");
+            themeBtn.setAttribute("aria-label", window.__t(dark ? "Switch to light theme" : "Switch to dark theme"));
+          }
+          if (document.title && document.title !== apply._titleOut) apply._titleOrig = document.title;
+          if (apply._titleOrig) { document.title = window.__t(apply._titleOrig); apply._titleOut = document.title; }
+        }
+        function setLang(lang, pushUrl){
+          if (SUPPORTED.indexOf(lang) < 0) lang = "en";
+          window.__lang = lang;
+          document.documentElement.lang = lang === "zh" ? "zh-CN" : lang;
+          document.documentElement.setAttribute("data-lang", lang);
+          try { localStorage.setItem("mr-cubix-lang", lang); } catch(e){}
+          if (pushUrl) {
+            try {
+              var url = new URL(window.location.href);
+              url.searchParams.set("lang", lang);
+              window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+            } catch(e){}
+          }
+          var sel = document.getElementById("langSelect");
+          if (sel) sel.value = lang;
+          if (lang === "en") { dict = {}; apply(); return; }
+          if (window.__I18N_CACHE[lang]) { dict = window.__I18N_CACHE[lang]; apply(); return; }
+          var s = document.createElement("script");
+          s.src = "/assets/i18n/" + lang + ".js";
+          s.onload = function(){
+            dict = window.__I18N || {};
+            window.__I18N_CACHE[lang] = dict;
+            apply();
+          };
+          s.onerror = function(){ dict = {}; apply(); };
+          document.head.appendChild(s);
+        }
+        window.__setLang = setLang;
+        var sel = document.getElementById("langSelect");
+        if (sel) {
+          sel.value = window.__lang || "en";
+          sel.addEventListener("change", function(){
+            try { localStorage.setItem("mr-cubix-lang", sel.value); } catch(e){}
+            if (/(^|\.)mr-cubix\.com$/.test(window.location.hostname)) {
+              /* keep the current page (home, case, work), swap language */
+              var suffix = window.location.pathname
+                .replace(/^\/(it|ru|es|fr|de|zh)(?=\/|$)/, "") || "/";
+              var hash = /^#\//.test(window.location.hash) ? "" : window.location.hash;
+              window.location.href =
+                (sel.value === "en" ? "" : "/" + sel.value) + suffix + hash;
+            } else {
+              var url = new URL(window.location.href);
+              url.searchParams.set("lang", sel.value);
+              window.location.href = url.pathname + url.search + url.hash;
+            }
+          });
+        }
+        apply();
+      })();
+    </script>
+
+  </body>
+</html>
