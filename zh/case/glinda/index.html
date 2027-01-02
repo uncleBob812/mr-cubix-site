@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" id="themeColor" content="#f4f1ea" />
+    <link rel="icon" href="data:," />
+    <title>Glinda Pay — 案例 · Mr Cubix</title>
+    <meta name="description" content="带支付卡的加密钱包：存款变为消费限额，同一限额还能开启活动之门。" />
+    <meta name="author" content="Vladimir Nesterov" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://www.mr-cubix.com/zh/case/glinda/" />
+    <link rel="alternate" hreflang="en" href="https://www.mr-cubix.com/case/glinda/" />
+    <link rel="alternate" hreflang="it" href="https://www.mr-cubix.com/it/case/glinda/" />
+    <link rel="alternate" hreflang="ru" href="https://www.mr-cubix.com/ru/case/glinda/" />
+    <link rel="alternate" hreflang="es" href="https://www.mr-cubix.com/es/case/glinda/" />
+    <link rel="alternate" hreflang="fr" href="https://www.mr-cubix.com/fr/case/glinda/" />
+    <link rel="alternate" hreflang="de" href="https://www.mr-cubix.com/de/case/glinda/" />
+    <link rel="alternate" hreflang="zh" href="https://www.mr-cubix.com/zh/case/glinda/" />
+    <link rel="alternate" hreflang="x-default" href="https://www.mr-cubix.com/case/glinda/" />
+    <script>
+      /* i18n: static language page — language is fixed by the URL
+         (SEO); body text was translated at build time, only the
+         runtime strings ship inline. The switcher navigates between
+         language URLs, keeping the current case/page. */
+      (function(){
+        var lang = "zh";
+        window.__lang = lang;
+        window.__I18N = {"/01 LA VETRINA ↗": "/01 LA VETRINA ↗", "/02 YOUAPP LOANS ↗": "/02 YOUAPP LOANS ↗", "/04 WALLY ↗": "/04 WALLY ↗", "01 · BUSINESS PROBLEM": "01 · 业务问题", "02 · USERS & SCENARIOS": "02 · 用户与场景", "03 · MY ROLE": "03 · 我的角色", "04 · IA & FLOWS": "04 · 信息架构与流程", "05 · KEY DECISIONS": "05 · 关键决策", "06 · OUTCOME": "06 · 成果", "360 degrees: research, brand, UX, UI, design system, art direction and launch assets.": "360 度全覆盖：研究、品牌、UX、UI、设计系统、艺术指导与发布物料。", "> CASE /03 — GLINDA PAY · FROM WALLET TO KEY": "> 案例 /03 — GLINDA PAY · 从钱包到钥匙", "> GYRO BLOCKED - RETRY": "> 陀螺仪被阻止 - 重试", "> GYRO DENIED - RETRY": "> 陀螺仪被拒绝 - 重试", "> PRODUCT RATIONALE — PROBLEM / ROLE / DECISIONS": "> 产品逻辑——问题 / 角色 / 决策", "> REQUESTING...": "> 请求中...", "> ✈ FOR COLLABORATION / WORK — CV & CONTACT": "> ✈ 合作 / 工作 — 简历与联系方式", "A crypto wallet with a payment card: deposits become a spending limit, and the same limit opens the door to events.": "带支付卡的加密钱包：存款变为消费限额，同一限额还能开启活动之门。", "A designed product": "一款精心设计的产品", "A good witch for a nervous market.": "为焦虑的市场带来一位善良的女巫。", "A proto-persona and the journey from onboarding to withdrawal.": "一个初步用户画像，以及从入门引导到提现的完整路径。", "A rising star.": "一颗冉冉升起的新星。", "ABOUT": "关于", "Account, email code, identity check and two-factor setup.": "账户、邮箱验证码、身份核验与双重验证设置。", "App Store and Google Play.": "App Store and Google Play.", "BANKING FIRST — QUICK LINKS": "BANKING FIRST — 快速链接", "Brand to store page": "从品牌到应用商店页面", "Brand · UX · UI · design system": "品牌 · UX · UI · 设计系统", "Buttons, fields, tickets, status chips, activity rows and navigation.": "按钮、输入框、票券、状态标签、活动列表行与导航。", "CLIENT": "客户", "CONTACT": "联系", "CV PDF ↓": "CV PDF ↓", "Collateral, loan-to-value and obligations add up to the spending limit. Sample values.": "抵押品、贷款价值比与相关义务共同构成消费额度。数值为示例。", "Competitors, product needs and interface trends.": "竞品、产品需求与界面趋势。", "Contact and banking cases": "联系方式与银行案例", "Could not send. Please write to mr.cubixxx@gmail.com instead.": "发送失败。请写信到 mr.cubixxx@gmail.com。", "Crypto that is hard to spend": "难以消费的加密货币", "Cub(IQ)s": "Cub(IQ)s", "DARK": "深色", "Deposit, pay with QR and withdraw.": "充值、扫码支付与提现。", "Deposits become collateral, and collateral becomes a spending limit.": "存款成为抵押品，抵押品转化为消费额度。", "Emerald by night, ivory by day.": "夜晚祖母绿，白天象牙白。", "Fast and careful people": "追求速度又谨慎的人", "Fast, certain, in control.": "快速、确定、尽在掌握。", "Five flows, one money logic.": "五条流程，一套资金逻辑。", "From wallet to key.": "从钱包到钥匙。", "Glinda": "Glinda", "Glinda Pay case study": "Glinda Pay 案例研究", "Glinda Pay is a crypto wallet with a payment card that also opens the door to events.": "Glinda Pay 是带支付卡的加密钱包，这张卡还能开启活动之门。", "Glinda Pay — case · Mr Cubix": "Glinda Pay — 案例 · Mr Cubix", "Glinda Pay.": "Glinda Pay.", "HOME": "首页", "Home, card, wallet, offers, notifications and one menu.": "首页、卡片、钱包、优惠、通知和一个菜单。", "Identity, mobile app in two themes, design system and store screens. No product metrics are reported.": "品牌识别、双主题手机应用、设计系统与商店界面。未报告产品指标。", "Information architecture.": "信息架构。", "KPI figures in this case are proposed targets, not measured results. Screens show sample data. The card artwork, simplified flows, device renders and store page layouts were made for this case. Onboarding illustrations are AI-generated from my research and prompts.": "本案例中的 KPI 数据为建议目标，并非实测结果。界面展示的是示例数据。卡面设计、简化流程、设备渲染图和应用商店页面布局均为本案例制作。入门引导插图由 AI 基于我的研究和提示词生成。", "LIGHT": "浅色", "LINKEDIN ↗": "LINKEDIN ↗", "Language": "语言", "Logo, card and app icon. The card artwork is reconstructed for this case from the identity.": "标志、卡片与应用图标。卡面设计基于品牌识别为本案例重构。", "MULTIDISCIPLINARY": "跨学科", "Mobile app": "手机应用", "Money in, money out.": "资金进，资金出。", "Money waits for the result.": "资金等待结果。", "Mr Cubix cube with a pixel face — Design with a face": "带像素面孔的 Mr Cubix 立方体 — 有面孔的设计", "Mr Cubix — Vladimir Nesterov, UX Design Lead": "Mr Cubix — Vladimir Nesterov，UX 设计负责人", "My role.": "我的角色。", "NEXT CASE →": "下一个案例 →", "Notes on the prototype turned into changes. Interface pieces are redrawn for this case.": "原型评审意见转化为具体修改。界面元素为本案例重新绘制。", "Onboarding illustrations: visual research first, then prompts and AI generation.": "入门引导插图：先做视觉研究，再撰写提示词并由 AI 生成。", "Onboarding, funding, ticket, settlement and withdrawal share the same balance rules.": "引导、充值、票务、结算与提现共享同一套余额规则。", "Onboarding, funding, ticket, settlement and withdrawal, simplified for the case.": "入门引导、充值、票券、结算与提现，为本案例简化呈现。", "One kit for every screen.": "一套组件，适用于每个界面。", "One mark, every size.": "一个标志，适配所有尺寸。", "One money logic": "一套资金逻辑", "One number you can spend.": "一个可消费的金额。", "PLATFORM": "平台", "POCKET-MONEY APP · UNICREDIT APPATHON · LOGO, APP DESIGN, UX · 2015": "零花钱应用 · UNICREDIT APPATHON · 标志、应用设计、UX · 2015", "Portfolio of Vladimir Nesterov (mr=]Cub(IQ)s), UX Design Lead in Milan with a multidisciplinary approach: UX/UI, 3D and motion design for banking, fintech and digital products.": "Vladimir Nesterov（mr=]Cub(IQ)s）的作品集，米兰 UX 设计负责人，秉持跨学科方法：为银行、金融科技和数字产品提供 UX/UI、3D 与动效设计。", "Primary": "主导航", "Product & brand designer · 360°": "产品与品牌设计师 · 360°", "Proposed targets for launch. They are goals, not measured results.": "为发布提出的建议目标。它们是目标，并非实测结果。", "Proto-personas and a journey map: speed, certainty and trust around money.": "原型用户画像与旅程地图：围绕资金的速度、确定性与信任。", "ROLE": "角色", "Research, brand, UX, UI, design system, art direction and launch assets.": "研究、品牌、UX、UI、设计系统、艺术指导与发布素材。", "Review round.": "评审轮次。", "SCOPE": "范围", "START A PROJECT ↗": "启动项目 ↗", "Send message ↗": "发送留言 ↗", "Sending…": "发送中…", "Seven steps from competitor research to a reviewed prototype, shown as a double diamond for this case.": "七个步骤，从竞品研究到经评审的原型，在本案例中以双钻模型呈现。", "Spend without selling.": "无需出售，即可消费。", "Store screenshots on two store page layouts made for this case.": "应用商店截图，置于为本案例制作的两种商店页面布局中。", "Structure first, style second.": "结构优先，风格其次。", "Switch to dark theme": "切换到深色主题", "Switch to light theme": "切换到浅色主题", "Thank you — message sent. I reply by email.": "谢谢 — 留言已发送。我会通过邮箱回复。", "The UX process.": "UX 流程。", "The app icon: master artwork, iOS and Android shapes, small sizes and the home screen.": "应用图标：主视觉、iOS 与 Android 形状、小尺寸版本及主屏幕效果。", "The buy-in is held until the event ends, then settled as a win or a loss. Sample values.": "参赛费将被锁定至活动结束，随后按赢或输结算。数值为示例。", "The card becomes a key.": "卡片成为一把钥匙。", "The name comes from Glinda in Oz. Emerald, gold and Art Deco geometry carry the story.": "名字源自《绿野仙踪》中的 Glinda。祖母绿、金色与装饰艺术几何共同讲述这个故事。", "The same spending limit buys a ticket with a QR code, a table and a seat.": "同一消费额度可购买带二维码的门票、桌位和座位。", "The same structure and components in dark and light themes.": "深色与浅色主题采用相同的结构和组件。", "The task: spend crypto without selling it, with one clear number to spend.": "任务：不卖出加密货币也能消费，并给出一个清晰的可消费金额。", "Three scenes.": "三个场景。", "Trust in the first minute.": "第一分钟就建立信任。", "Two proto-personas and two KYC options lead to a two-step onboarding.": "两个初步用户画像和两种 KYC 方案，导向两步式入门引导。", "Two-step onboarding, and a spending limit explained where it appears.": "两步引导流程，以及在出现位置即加以说明的消费限额。", "Verify later, show one limit": "稍后验证，只显示一个限额", "Verify later.": "稍后验证。", "WORK": "作品", "Wallets are powerful, few feel calm.": "钱包功能强大，却鲜少让人感到安心。", "Wally.": "Wally.", "What I would measure.": "我会衡量什么。", "What happens to the money after the event, and before it if the person cancels.": "活动结束后资金如何处理，以及若用户提前取消又会怎样。", "Win or lose.": "赢或输。", "Wireframes next to the final screens: home, events and scan to pay.": "线框图与最终界面并列：首页、活动和扫码支付。", "mr": "mr", "← BACK TO WORK INDEX": "← 返回作品索引", "← WORK INDEX": "← 作品索引"};
+        window.__I18N_CACHE = {};
+        window.__I18N_CACHE[lang] = window.__I18N;
+        try { localStorage.setItem("mr-cubix-lang", lang); } catch(e){}
+        document.documentElement.lang = lang === "zh" ? "zh-CN" : lang;
+        document.documentElement.setAttribute("data-lang", lang);
+        window.__t = function(s){
+          var dict = window.__I18N || {};
+          var key = String(s).replace(/\s+/g, " ").trim();
+          return Object.prototype.hasOwnProperty.call(dict, key) ? dict[key] : s;
+        };
+      })();
+    </script>
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:locale:alternate" content="it_IT" />
+    <meta property="og:locale:alternate" content="ru_RU" />
+    <meta property="og:locale:alternate" content="es_ES" />
+    <meta property="og:locale:alternate" content="fr_FR" />
+    <meta property="og:locale:alternate" content="de_DE" />
+    <meta property="og:site_name" content="Mr Cubix" />
+    <meta property="og:title" content="Glinda Pay — 案例 · Mr Cubix" />
+    <meta property="og:description" content="带支付卡的加密钱包：存款变为消费限额，同一限额还能开启活动之门。" />
+    <meta property="og:url" content="https://www.mr-cubix.com/zh/case/glinda/" />
+    <meta property="og:image" content="https://www.mr-cubix.com/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="带像素面孔的 Mr Cubix 立方体 — 有面孔的设计" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Glinda Pay — 案例 · Mr Cubix" />
+    <meta name="twitter:description" content="带支付卡的加密钱包：存款变为消费限额，同一限额还能开启活动之门。" />
+    <meta name="twitter:image" content="https://www.mr-cubix.com/og-image.png" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Vladimir Nesterov",
+      "alternateName": "mr=]Cub(IQ)s",
+      "jobTitle": "UX Design Lead",
+      "url": "https://www.mr-cubix.com/zh/case/glinda/",
+      "inLanguage": "zh-CN",
+      "inLanguage": "en",
+      "address": { "@type": "PostalAddress", "addressLocality": "Milan", "addressCountry": "IT" },
+      "knowsAbout": ["UX/UI design", "3D design", "Motion design", "Design systems", "Banking", "Fintech"],
+      "sameAs": [
+        "https://www.linkedin.com/in/vladimir-nesterov",
+        "https://behance.net/mrcubixxx946f"
+      ]
+    }
+    </script>
+    <script defer src="https://cloud.umami.is/script.js" data-website-id="c4023be0-b5df-4c1e-87eb-04abeea75a46"></script>
+    <script>
+      /* Published via GitHub MCP, which cannot write binary files:
+         cube.glb and case images ship as .b64 text and decode here.
+         Clean binaries need a manual push (see README.md). */
+      window.__b64url = function(p, mime){
+        return fetch(p, { credentials: "omit", mode: "cors" }).then(function(r){
+          if (!r.ok) throw new Error(p + " " + r.status);
+          return r.text();
+        }).then(function(t){
+          var bin = atob(t.replace(/\s+/g, ""));
+          var bytes = new Uint8Array(bin.length);
+          for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+          return URL.createObjectURL(new Blob([bytes], {type: mime}));
+        });
+      };
+      document.addEventListener("DOMContentLoaded", function(){
+        var cvLinks = document.querySelectorAll('a[href="/assets/NesterovVolodymyr-CV.pdf"]');
+        if (!cvLinks.length) return;
+        var cvPromise = null;
+        function loadCV(){
+          if (!cvPromise) cvPromise = window.__b64url("/assets/NesterovVolodymyr-CV.pdf.b64", "application/pdf").then(function(u){
+            cvLinks.forEach(function(a){ a.href = u; a.setAttribute("download", "NesterovVolodymyr-CV.pdf"); });
+            return u;
+          });
+          return cvPromise;
+        }
+        cvLinks.forEach(function(a){
+          a.addEventListener("pointerenter", loadCV);
+          a.addEventListener("focus", loadCV);
+          a.addEventListener("click", function(e){
+            if (a.href.indexOf("blob:") === 0) return;
+            e.preventDefault();
+            loadCV().then(function(u){
+              var tmp = document.createElement("a");
+              tmp.href = u; tmp.download = "NesterovVolodymyr-CV.pdf";
+              document.body.appendChild(tmp); tmp.click(); tmp.remove();
+            }).catch(function(){});
+          });
+        });
+      });
+
+      /* fonts as separate .b64 files via FontFace (see publish-grey.py):
+         latin now, latin-ext when idle; swap keeps text visible */
+      (function(){
+        var faces = [{"f": "Archivo", "w": "500 900", "u": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF", "src": "/assets/fonts/archivo-latin-ext.woff2.b64", "ext": true}, {"f": "Archivo", "w": "500 900", "u": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD", "src": "/assets/fonts/archivo-latin.woff2.b64", "ext": false}, {"f": "JetBrains Mono", "w": "400 700", "u": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF", "src": "/assets/fonts/jetbrains-mono-latin-ext.woff2.b64", "ext": true}, {"f": "JetBrains Mono", "w": "400 700", "u": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD", "src": "/assets/fonts/jetbrains-mono-latin.woff2.b64", "ext": false}];
+        function load(face){
+          return window.__b64url(face.src, "font/woff2").then(function(u){
+            var ff = new FontFace(face.f, "url(" + u + ") format('woff2')",
+              { weight: face.w, style: "normal", unicodeRange: face.u, display: "swap" });
+            return ff.load().then(function(loaded){ document.fonts.add(loaded); });
+          }).catch(function(){});
+        }
+        window.__fontsReady = Promise.all(
+          faces.filter(function(face){ return !face.ext; }).map(load));
+        function loadExt(){ faces.forEach(function(face){ if (face.ext) load(face); }); }
+        if (window.requestIdleCallback) requestIdleCallback(loadExt, { timeout: 2500 });
+        else setTimeout(loadExt, 1500);
+      })();
+    </script>
+    <script>
+      /* theme: light paper is the brand default; a stored choice wins.
+         Runs before the stylesheet paints, so no flash of wrong theme. */
+      (function(){
+        var theme = "light";
+        try { if (localStorage.getItem("mr-cubix-theme") === "dark") theme = "dark"; } catch(e){}
+        document.documentElement.setAttribute("data-theme", theme);
+        var meta = document.getElementById("themeColor");
+        if (meta) meta.setAttribute("content", theme === "dark" ? "#191918" : "#f4f1ea");
+      })();
+    </script>
+    <!-- fonts self-hosted in /assets/fonts (Archivo + JetBrains Mono, SIL OFL 1.1) -->
+    <link rel="stylesheet" href="/assets/site.css" />
+    <link rel="prev" href="https://www.mr-cubix.com/zh/case/agos/" />
+    <link rel="next" href="https://www.mr-cubix.com/zh/case/wally/" />
+    <script type="application/ld+json">
+      {"@context": "https://schema.org", "@type": "CreativeWork", "name": "Glinda Pay — 案例", "description": "带支付卡的加密钱包：存款变为消费限额，同一限额还能开启活动之门。", "url": "https://www.mr-cubix.com/zh/case/glinda/", "inLanguage": "zh-CN", "author": {"@type": "Person", "name": "Vladimir Nesterov", "url": "https://www.mr-cubix.com/"}}
+    </script>
+  </head>
+  <body id="top" class="case-open">
+    <div class="gutter" id="gutter" aria-hidden="true"></div>
+
+    <header>
+      <a class="wordmark" href="/zh/#top">mr<b>=]</b>Cub(IQ)s</a>
+      <nav aria-label="主导航">
+        <a href="/zh/#top">首页</a>
+        <a href="/zh/#work">作品</a>
+        <a href="/zh/#about">关于</a>
+        <a href="/zh/multidisciplinary/">跨学科</a>
+      </nav>
+      <label class="lang-wrap"><span class="visually-hidden">语言</span><select class="lang-select" id="langSelect" aria-label="语言">
+        <option value="en">EN</option>
+        <option value="it">IT</option>
+        <option value="ru">RU</option>
+        <option value="es">ES</option>
+        <option value="fr">FR</option>
+        <option value="de">DE</option>
+        <option value="zh">中文</option>
+      </select></label>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="切换到深色主题"><span class="tt-label">深色</span><span class="tt-dot" aria-hidden="true">○</span></button>
+      <a class="contact-btn" href="/zh/#contact">联系</a>
+    </header>
+    <script>
+      /* theme toggle: label names the theme you switch TO; choice is
+         stored, rain canvas repaints via the themechange event */
+      (function(){
+        var btn = document.getElementById("themeToggle");
+        if (!btn) return;
+        function paint(theme){
+          btn.querySelector(".tt-label").textContent = window.__t ? window.__t(theme === "dark" ? "LIGHT" : "DARK") : (theme === "dark" ? "LIGHT" : "DARK");
+          btn.querySelector(".tt-dot").textContent = theme === "dark" ? "\u25cf" : "\u25cb";
+          btn.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
+          btn.setAttribute("aria-label", window.__t ? window.__t(theme === "dark" ? "Switch to light theme" : "Switch to dark theme") : (theme === "dark" ? "Switch to light theme" : "Switch to dark theme"));
+        }
+        paint(document.documentElement.getAttribute("data-theme") || "light");
+        btn.addEventListener("click", function(){
+          var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+          document.documentElement.setAttribute("data-theme", next);
+          try { localStorage.setItem("mr-cubix-theme", next); } catch(e){}
+          var meta = document.getElementById("themeColor");
+          if (meta) meta.setAttribute("content", next === "dark" ? "#191918" : "#f4f1ea");
+          paint(next);
+          window.dispatchEvent(new CustomEvent("themechange", { detail: next }));
+        });
+      })();
+    </script>
+
+    <main>
+      <section class="case-view on" id="case-glinda" aria-label="Glinda Pay 案例研究">
+        <a class="case-back" href="/zh/#work">← 返回作品索引</a>
+        <p class="case-eyebrow">&gt; 案例 /03 — GLINDA PAY · 从钱包到钥匙</p>
+        <h1 tabindex="-1" data-type="Glinda Pay."><span class="case-type" aria-hidden="true">Glinda Pay.</span><span class="visually-hidden">Glinda Pay.</span></h1>
+        <p class="case-lead">带支付卡的加密钱包：存款变为消费限额，同一限额还能开启活动之门。</p>
+        <dl class="case-meta">
+          <div><dt>客户</dt><dd>Glinda</dd></div>
+          <div><dt>角色</dt><dd>产品与品牌设计师 · 360°</dd></div>
+          <div><dt>范围</dt><dd>品牌 · UX · UI · 设计系统</dd></div>
+          <div><dt>平台</dt><dd>手机应用</dd></div>
+        </dl>
+        <figure class="case-fig natural case-hero">
+          <picture><source media="(max-width:720px)" data-srcset="/assets/cases/glinda-01-mobile.jpg" width="1080" height="1350" /><img data-src="/assets/cases/glinda-01-desktop.jpg" width="1600" height="900" fetchpriority="high" decoding="async" alt="Cover: the Glinda Pay name, a dark green payment card and a phone with the spending limit" /></picture>
+          <figcaption><b>01</b><span><strong>从钱包到钥匙。</strong> Glinda Pay 是带支付卡的加密钱包，这张卡还能开启活动之门。</span></figcaption>
+        </figure>
+        <div class="case-rationale">
+          <h2>&gt; 产品逻辑——问题 / 角色 / 决策</h2>
+          <div class="rat-grid">
+            <article><h3><span>01 · 业务问题</span>难以消费的加密货币</h3><p>任务：不卖出加密货币也能消费，并给出一个清晰的可消费金额。</p></article>
+            <article><h3><span>02 · 用户与场景</span>追求速度又谨慎的人</h3><p>原型用户画像与旅程地图：围绕资金的速度、确定性与信任。</p></article>
+            <article><h3><span>03 · 我的角色</span>从品牌到应用商店页面</h3><p>研究、品牌、UX、UI、设计系统、艺术指导与发布素材。</p></article>
+            <article><h3><span>04 · 信息架构与流程</span>一套资金逻辑</h3><p>引导、充值、票务、结算与提现共享同一套余额规则。</p></article>
+            <article><h3><span>05 · 关键决策</span>稍后验证，只显示一个限额</h3><p>两步引导流程，以及在出现位置即加以说明的消费限额。</p></article>
+            <article><h3><span>06 · 成果</span>一款精心设计的产品</h3><p>品牌识别、双主题手机应用、设计系统与商店界面。未报告产品指标。</p></article>
+          </div>
+          <p class="kpi-note">本案例中的 KPI 数据为建议目标，并非实测结果。界面展示的是示例数据。卡面设计、简化流程、设备渲染图和应用商店页面布局均为本案例制作。入门引导插图由 AI 基于我的研究和提示词生成。</p>
+        </div>
+        <figure class="case-fig">
+          <picture><source media="(max-width:720px)" data-srcset="/assets/cases/glinda-02-mobile.jpg" width="1080" height="1350" /><img data-src="/assets/cases/glinda-02-desktop.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Five steps from deposit to settlement" /></picture>
+          <figcaption><b>02</b><span><strong>无需出售，即可消费。</strong> 存款成为抵押品，抵押品转化为消费额度。</span></figcaption>
+        </figure>
+        <figure class="case-fig">
+          <picture><source media="(max-width:720px)" data-srcset="/assets/cases/glinda-03-mobile.jpg" width="1080" height="1350" /><img data-src="/assets/cases/glinda-03-desktop.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Seven areas of work, from research to launch assets" /></picture>
+          <figcaption><b>03</b><span><strong>我的角色。</strong> 360 度全覆盖：研究、品牌、UX、UI、设计系统、艺术指导与发布物料。</span></figcaption>
+        </figure>
+        <figure class="case-fig">
+          <picture><source media="(max-width:720px)" data-srcset="/assets/cases/glinda-04-mobile.jpg" width="1080" height="1350" /><img data-src="/assets/cases/glinda-04-desktop.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Double diamond with seven process steps from discover to review" /></picture>
+          <figcaption><b>04</b><span><strong>UX 流程。</strong> 七个步骤，从竞品研究到经评审的原型，在本案例中以双钻模型呈现。</span></figcaption>
+        </figure>
+        <figure class="case-fig">
+          <picture><source media="(max-width:720px)" data-srcset="/assets/cases/glinda-05-mobile.jpg" width="1080" height="1350" /><img data-src="/assets/cases/glinda-05-desktop.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Six competitor apps, four product needs and three interface trends" /></picture>
+          <figcaption><b>05</b><span><strong>钱包功能强大，却鲜少让人感到安心。</strong> 竞品、产品需求与界面趋势。</span></figcaption>
+        </figure>
+        <figure class="case-fig">
+          <picture><source media="(max-width:720px)" data-srcset="/assets/cases/glinda-06-mobile.jpg" width="1080" height="1350" /><img data-src="/assets/cases/glinda-06-desktop.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Two proto-personas, full versus delayed identity check, and the two-step decision" /></picture>
+          <figcaption><b>06</b><span><strong>稍后验证。</strong> 两个初步用户画像和两种 KYC 方案，导向两步式入门引导。</span></figcaption>
+        </figure>
+        <figure class="case-fig">
+          <picture><source media="(max-width:720px)" data-srcset="/assets/cases/glinda-07-mobile.jpg" width="1080" height="1350" /><img data-src="/assets/cases/glinda-07-desktop.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Persona card and a five-stage journey map with a feeling curve" /></picture>
+          <figcaption><b>07</b><span><strong>快速、确定、尽在掌握。</strong> 一个初步用户画像，以及从入门引导到提现的完整路径。</span></figcaption>
+        </figure>
+        <figure class="case-fig">
+          <picture><source media="(max-width:720px)" data-srcset="/assets/cases/glinda-08-mobile.jpg" width="1080" height="1350" /><img data-src="/assets/cases/glinda-08-desktop.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Site map of the app with its sections" /></picture>
+          <figcaption><b>08</b><span><strong>信息架构。</strong> 首页、卡片、钱包、优惠、通知和一个菜单。</span></figcaption>
+        </figure>
+        <figure class="case-fig">
+          <picture><source media="(max-width:720px)" data-srcset="/assets/cases/glinda-09-mobile.jpg" width="1080" height="1350" /><img data-src="/assets/cases/glinda-09-desktop.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Five user flows drawn as a metro map that meets at the spending limit" /></picture>
+          <figcaption><b>09</b><span><strong>五条流程，一套资金逻辑。</strong> 入门引导、充值、票券、结算与提现，为本案例简化呈现。</span></figcaption>
+        </figure>
+        <figure class="case-fig">
+          <picture><source media="(max-width:720px)" data-srcset="/assets/cases/glinda-10-mobile.jpg" width="1080" height="1350" /><img data-src="/assets/cases/glinda-10-desktop.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="A forked path for win and loss that joins again at the updated wallet, with cancellation rules" /></picture>
+          <figcaption><b>10</b><span><strong>赢或输。</strong> 活动结束后资金如何处理，以及若用户提前取消又会怎样。</span></figcaption>
+        </figure>
+        <figure class="case-fig">
+          <picture><source media="(max-width:720px)" data-srcset="/assets/cases/glinda-11-mobile.jpg" width="1080" height="1350" /><img data-src="/assets/cases/glinda-11-desktop.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Three pairs of wireframe and final screen" /></picture>
+          <figcaption><b>11</b><span><strong>结构优先，风格其次。</strong> 线框图与最终界面并列：首页、活动和扫码支付。</span></figcaption>
+        </figure>
+        <figure class="case-fig">
+          <picture><source media="(max-width:720px)" data-srcset="/assets/cases/glinda-12-mobile.jpg" width="1080" height="1350" /><img data-src="/assets/cases/glinda-12-desktop.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Seven before and after interface pieces" /></picture>
+          <figcaption><b>12</b><span><strong>评审轮次。</strong> 原型评审意见转化为具体修改。界面元素为本案例重新绘制。</span></figcaption>
+        </figure>
+        <figure class="case-fig">
+          <picture><source media="(max-width:720px)" data-srcset="/assets/cases/glinda-13-mobile.jpg" width="1080" height="1350" /><img data-src="/assets/cases/glinda-13-desktop.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Brand story with colour swatches, Montserrat and a phone with the logo" /></picture>
+          <figcaption><b>13</b><span><strong>为焦虑的市场带来一位善良的女巫。</strong> 名字源自《绿野仙踪》中的 Glinda。祖母绿、金色与装饰艺术几何共同讲述这个故事。</span></figcaption>
+        </figure>
+        <figure class="case-fig">
+          <picture><source media="(max-width:720px)" data-srcset="/assets/cases/glinda-14-mobile.jpg" width="1080" height="1350" /><img data-src="/assets/cases/glinda-14-desktop.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Primary logo, payment card, app icon and logo explorations" /></picture>
+          <figcaption><b>14</b><span><strong>一颗冉冉升起的新星。</strong> 标志、卡片与应用图标。卡面设计基于品牌识别为本案例重构。</span></figcaption>
+        </figure>
+        <figure class="case-fig">
+          <picture><source media="(max-width:720px)" data-srcset="/assets/cases/glinda-15-mobile.jpg" width="1080" height="1350" /><img data-src="/assets/cases/glinda-15-desktop.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Three onboarding screens with illustrations" /></picture>
+          <figcaption><b>15</b><span><strong>三个场景。</strong> 入门引导插图：先做视觉研究，再撰写提示词并由 AI 生成。</span></figcaption>
+        </figure>
+        <figure class="case-fig">
+          <picture><source media="(max-width:720px)" data-srcset="/assets/cases/glinda-16-mobile.jpg" width="1080" height="1350" /><img data-src="/assets/cases/glinda-16-desktop.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Four onboarding screens" /></picture>
+          <figcaption><b>16</b><span><strong>第一分钟就建立信任。</strong> 账户、邮箱验证码、身份核验与双重验证设置。</span></figcaption>
+        </figure>
+        <figure class="case-fig">
+          <picture><source media="(max-width:720px)" data-srcset="/assets/cases/glinda-17-mobile.jpg" width="1080" height="1350" /><img data-src="/assets/cases/glinda-17-desktop.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Calculation of the spending limit next to two app screens" /></picture>
+          <figcaption><b>17</b><span><strong>一个可消费的金额。</strong> 抵押品、贷款价值比与相关义务共同构成消费额度。数值为示例。</span></figcaption>
+        </figure>
+        <figure class="case-fig">
+          <picture><source media="(max-width:720px)" data-srcset="/assets/cases/glinda-18-mobile.jpg" width="1080" height="1350" /><img data-src="/assets/cases/glinda-18-desktop.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Three screens: deposit, pay with QR, withdraw" /></picture>
+          <figcaption><b>18</b><span><strong>资金进，资金出。</strong> 充值、扫码支付与提现。</span></figcaption>
+        </figure>
+        <figure class="case-fig">
+          <picture><source media="(max-width:720px)" data-srcset="/assets/cases/glinda-19-mobile.jpg" width="1080" height="1350" /><img data-src="/assets/cases/glinda-19-desktop.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Card, event ticket and QR screen" /></picture>
+          <figcaption><b>19</b><span><strong>卡片成为一把钥匙。</strong> 同一消费额度可购买带二维码的门票、桌位和座位。</span></figcaption>
+        </figure>
+        <figure class="case-fig">
+          <picture><source media="(max-width:720px)" data-srcset="/assets/cases/glinda-20-mobile.jpg" width="1080" height="1350" /><img data-src="/assets/cases/glinda-20-desktop.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Three receipts: hold, win and loss" /></picture>
+          <figcaption><b>20</b><span><strong>资金等待结果。</strong> 参赛费将被锁定至活动结束，随后按赢或输结算。数值为示例。</span></figcaption>
+        </figure>
+        <figure class="case-fig">
+          <picture><source media="(max-width:720px)" data-srcset="/assets/cases/glinda-21-mobile.jpg" width="1080" height="1350" /><img data-src="/assets/cases/glinda-21-desktop.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Six proposed target KPIs" /></picture>
+          <figcaption><b>21</b><span><strong>我会衡量什么。</strong> 为发布提出的建议目标。它们是目标，并非实测结果。</span></figcaption>
+        </figure>
+        <figure class="case-fig">
+          <picture><source media="(max-width:720px)" data-srcset="/assets/cases/glinda-22-mobile.jpg" width="1080" height="1350" /><img data-src="/assets/cases/glinda-22-desktop.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Design system components and states" /></picture>
+          <figcaption><b>22</b><span><strong>一套组件，适用于每个界面。</strong> 按钮、输入框、票券、状态标签、活动列表行与导航。</span></figcaption>
+        </figure>
+        <figure class="case-fig">
+          <picture><source media="(max-width:720px)" data-srcset="/assets/cases/glinda-23-mobile.jpg" width="1080" height="1350" /><img data-src="/assets/cases/glinda-23-desktop.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Events and tickets screens in dark and light" /></picture>
+          <figcaption><b>23</b><span><strong>夜晚祖母绿，白天象牙白。</strong> 深色与浅色主题采用相同的结构和组件。</span></figcaption>
+        </figure>
+        <figure class="case-fig">
+          <picture><source media="(max-width:720px)" data-srcset="/assets/cases/glinda-24-mobile.jpg" width="1080" height="1350" /><img data-src="/assets/cases/glinda-24-desktop.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="App icon shown large, in iOS and Android shapes, in four sizes and on a home screen" /></picture>
+          <figcaption><b>24</b><span><strong>一个标志，适配所有尺寸。</strong> 应用图标：主视觉、iOS 与 Android 形状、小尺寸版本及主屏幕效果。</span></figcaption>
+        </figure>
+        <figure class="case-fig">
+          <picture><source media="(max-width:720px)" data-srcset="/assets/cases/glinda-25-mobile.jpg" width="1080" height="1350" /><img data-src="/assets/cases/glinda-25-desktop.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="App Store and Google Play page layouts with the icon and six store screenshots" /></picture>
+          <figcaption><b>25</b><span><strong>App Store and Google Play.</strong> 应用商店截图，置于为本案例制作的两种商店页面布局中。</span></figcaption>
+        </figure>
+                <div class="case-end" aria-label="联系方式与银行案例">
+          <p class="ce-label">&gt; ✈ 合作 / 工作 — 简历与联系方式</p>
+          <div class="ce-links">
+            <a class="chip" href="/assets/NesterovVolodymyr-CV.pdf" download>CV PDF ↓</a>
+            <a class="chip" href="mailto:mr.cubixxx@gmail.com">mr.cubixxx@gmail.com</a>
+            <a class="chip" href="https://www.linkedin.com/in/vladimir-nesterov" target="_blank" rel="noopener">LINKEDIN ↗</a>
+          </div>
+          <p class="ce-bank-label">BANKING FIRST — 快速链接</p>
+          <div class="ce-links ce-bank">
+            <a class="chip" href="/zh/case/vetrina/">/01 LA VETRINA ↗</a>
+            <a class="chip" href="/zh/case/agos/">/02 YOUAPP LOANS ↗</a>
+            <a class="chip" href="/zh/case/wally/">/04 WALLY ↗</a>
+          </div>
+        </div>
+
+        <a class="case-back" href="/zh/case/agos/">← PREVIOUS — YouApp loans — Banco BPM case</a>
+<a class="case-next" href="/zh/case/wally/">
+          <span class="lbl">下一个案例 →</span>
+          <span class="ttl">Wally.</span>
+          <span class="sub">零花钱应用 · UNICREDIT APPATHON · 标志、应用设计、UX · 2015</span>
+        </a>
+        <div class="case-foot-links">
+          <a class="chip" href="/zh/#work">← 作品索引</a>
+          <a class="chip" href="mailto:mr.cubixxx@gmail.com?subject=Project%20for%20Mr.Cubix">启动项目 ↗</a>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      /* static case page: section is already open; type the heading,
+         reveal figures on scroll (same feel as the old hash router) */
+      (function(){
+        var sec = document.querySelector(".case-view.on");
+        if (!sec) return;
+        var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var figs = sec.querySelectorAll(".case-fig");
+        if (!reduced && "IntersectionObserver" in window){
+          var io = new IntersectionObserver(function(entries){
+            entries.forEach(function(en){
+              if (en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); }
+            });
+          }, { rootMargin: "0px 0px -8% 0px" });
+          Array.prototype.forEach.call(figs, function(f){ io.observe(f); });
+        } else {
+          Array.prototype.forEach.call(figs, function(f){ f.classList.add("in"); });
+        }
+        var h1 = sec.querySelector("h1[data-type]");
+        if (!h1) return;
+        var span = h1.querySelector(".case-type");
+        var full = h1.getAttribute("data-type");
+        if (!span || reduced){ if (span) span.textContent = full; return; }
+        span.textContent = "";
+        var cursor = document.createElement("span");
+        cursor.className = "block-cursor";
+        cursor.setAttribute("aria-hidden", "true");
+        span.appendChild(cursor);
+        var i = 0;
+        var timer = setInterval(function(){
+          i++;
+          span.textContent = full.slice(0, i);
+          span.appendChild(cursor);
+          if (i >= full.length) clearInterval(timer);
+        }, 62);
+      })();
+    </script>
+    <script>
+      /* case screens load lazily: data-src/data-srcset swap in when a
+         figure nears the viewport (case views are display:none until
+         opened, so nothing downloads on the home page). */
+      (function(){
+        function load(fig){
+          var mobile = window.matchMedia("(max-width:720px)").matches;
+          var hasSrcset = !!fig.querySelector("[data-srcset]");
+          fig.querySelectorAll("[data-srcset]").forEach(function(el){
+            var p = el.getAttribute("data-srcset"); el.removeAttribute("data-srcset");
+            if (mobile) window.__b64url(p + ".b64", "image/jpeg").then(function(u){ el.srcset = u; }).catch(function(){});
+          });
+          fig.querySelectorAll("img[data-src]").forEach(function(el){
+            var p = el.getAttribute("data-src"); el.removeAttribute("data-src");
+            if (!mobile || !hasSrcset) window.__b64url(p + ".b64", "image/jpeg").then(function(u){ el.src = u; }).catch(function(){});
+          });
+        }
+        var figs = document.querySelectorAll(".case-fig, .arch-item");
+        if ("IntersectionObserver" in window){
+          var io = new IntersectionObserver(function(entries){
+            entries.forEach(function(en){
+              if (en.isIntersecting){ load(en.target); io.unobserve(en.target); }
+            });
+          }, { rootMargin: "800px 0px" });
+          figs.forEach(function(f){ io.observe(f); });
+        } else { figs.forEach(load); }
+      })();
+    </script>
+
+  
+
+    <script>
+      /* ---------- i18n runtime ----------
+         Dictionaries (/assets/i18n/<lang>.js) map the exact English
+         string to its translation. Originals are kept in WeakMaps, so
+         switching back to English restores the source text exactly.
+         Text inside case images stays as designed. */
+      (function(){
+        var SUPPORTED = ["en","it","ru","es","fr","de","zh"];
+        var dict = window.__I18N || {};
+        if (window.__lang && window.__lang !== "en") window.__I18N_CACHE[window.__lang] = dict;
+        window.__t = function(s){
+          var key = String(s).replace(/\s+/g, " ").trim();
+          return Object.prototype.hasOwnProperty.call(dict, key) ? dict[key] : s;
+        };
+        var nodeOrig = new WeakMap(), attrOrig = new WeakMap();
+        var ATTRS = ["aria-label","title","data-title","data-type","placeholder"];
+        function skipped(el){
+          return !el || el.closest("script,style,[data-i18n-skip],#langSelect,.wordmark,#gutter,#preloader,.tc");
+        }
+        function apply(){
+          var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+          var node;
+          while ((node = walker.nextNode())) {
+            if (skipped(node.parentElement)) continue;
+            if (!nodeOrig.has(node)) nodeOrig.set(node, node.nodeValue);
+            var orig = nodeOrig.get(node);
+            var key = orig.replace(/\s+/g, " ").trim();
+            if (!key) continue;
+            if (Object.prototype.hasOwnProperty.call(dict, key)) {
+              var lead = /^\s/.test(orig) ? " " : "", tail = /\s$/.test(orig) ? " " : "";
+              node.nodeValue = lead + dict[key] + tail;
+            } else if (node.nodeValue !== orig) {
+              node.nodeValue = orig;
+            }
+          }
+          document.querySelectorAll("[aria-label],[title],[data-title],[data-type],[placeholder]").forEach(function(el){
+            if (skipped(el)) return;
+            if (!attrOrig.has(el)) attrOrig.set(el, {});
+            var store = attrOrig.get(el);
+            ATTRS.forEach(function(a){
+              if (!el.hasAttribute(a)) return;
+              if (!(a in store)) store[a] = el.getAttribute(a);
+              var key = store[a].replace(/\s+/g, " ").trim();
+              el.setAttribute(a, Object.prototype.hasOwnProperty.call(dict, key) ? dict[key] : store[a]);
+            });
+          });
+          document.querySelectorAll('meta[name="description"],meta[property="og:description"],meta[property="og:title"],meta[property="og:image:alt"],meta[name="twitter:title"],meta[name="twitter:description"]').forEach(function(el){
+            if (!attrOrig.has(el)) attrOrig.set(el, {});
+            var store = attrOrig.get(el);
+            if (!("content" in store)) store.content = el.getAttribute("content");
+            var key = store.content.replace(/\s+/g, " ").trim();
+            el.setAttribute("content", Object.prototype.hasOwnProperty.call(dict, key) ? dict[key] : store.content);
+          });
+          /* an open case heading was typed by the router; retype it whole */
+          var open = document.querySelector(".case-view.on h1[data-type]");
+          if (open) {
+            var span = open.querySelector(".case-type");
+            if (span) span.textContent = open.getAttribute("data-type");
+          }
+          var themeBtn = document.getElementById("themeToggle");
+          if (themeBtn) {
+            var dark = document.documentElement.getAttribute("data-theme") === "dark";
+            themeBtn.querySelector(".tt-label").textContent = window.__t(dark ? "LIGHT" : "DARK");
+            themeBtn.setAttribute("aria-label", window.__t(dark ? "Switch to light theme" : "Switch to dark theme"));
+          }
+          if (document.title && document.title !== apply._titleOut) apply._titleOrig = document.title;
+          if (apply._titleOrig) { document.title = window.__t(apply._titleOrig); apply._titleOut = document.title; }
+        }
+        function setLang(lang, pushUrl){
+          if (SUPPORTED.indexOf(lang) < 0) lang = "en";
+          window.__lang = lang;
+          document.documentElement.lang = lang === "zh" ? "zh-CN" : lang;
+          document.documentElement.setAttribute("data-lang", lang);
+          try { localStorage.setItem("mr-cubix-lang", lang); } catch(e){}
+          if (pushUrl) {
+            try {
+              var url = new URL(window.location.href);
+              url.searchParams.set("lang", lang);
+              window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+            } catch(e){}
+          }
+          var sel = document.getElementById("langSelect");
+          if (sel) sel.value = lang;
+          if (lang === "en") { dict = {}; apply(); return; }
+          if (window.__I18N_CACHE[lang]) { dict = window.__I18N_CACHE[lang]; apply(); return; }
+          var s = document.createElement("script");
+          s.src = "/assets/i18n/" + lang + ".js";
+          s.onload = function(){
+            dict = window.__I18N || {};
+            window.__I18N_CACHE[lang] = dict;
+            apply();
+          };
+          s.onerror = function(){ dict = {}; apply(); };
+          document.head.appendChild(s);
+        }
+        window.__setLang = setLang;
+        var sel = document.getElementById("langSelect");
+        if (sel) {
+          sel.value = window.__lang || "en";
+          sel.addEventListener("change", function(){
+            try { localStorage.setItem("mr-cubix-lang", sel.value); } catch(e){}
+            if (/(^|\.)mr-cubix\.com$/.test(window.location.hostname)) {
+              /* keep the current page (home, case, work), swap language */
+              var suffix = window.location.pathname
+                .replace(/^\/(it|ru|es|fr|de|zh)(?=\/|$)/, "") || "/";
+              var hash = /^#\//.test(window.location.hash) ? "" : window.location.hash;
+              window.location.href =
+                (sel.value === "en" ? "" : "/" + sel.value) + suffix + hash;
+            } else {
+              var url = new URL(window.location.href);
+              url.searchParams.set("lang", sel.value);
+              window.location.href = url.pathname + url.search + url.hash;
+            }
+          });
+        }
+        apply();
+      })();
+    </script>
+
+  </body>
+</html>

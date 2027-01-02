@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" id="themeColor" content="#f4f1ea" />
+    <link rel="icon" href="data:," />
+    <title>四条通道 — Fastweb 自助终端案例 · Mr Cubix</title>
+    <meta name="description" content="一台触屏自助终端，无需柜台人员即可销售 SIM 卡或家庭宽带。四条客户路径如同赛道的四条通道贯穿整个案例。" />
+    <meta name="author" content="Vladimir Nesterov" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://www.mr-cubix.com/zh/case/fastbox/" />
+    <link rel="alternate" hreflang="en" href="https://www.mr-cubix.com/case/fastbox/" />
+    <link rel="alternate" hreflang="it" href="https://www.mr-cubix.com/it/case/fastbox/" />
+    <link rel="alternate" hreflang="ru" href="https://www.mr-cubix.com/ru/case/fastbox/" />
+    <link rel="alternate" hreflang="es" href="https://www.mr-cubix.com/es/case/fastbox/" />
+    <link rel="alternate" hreflang="fr" href="https://www.mr-cubix.com/fr/case/fastbox/" />
+    <link rel="alternate" hreflang="de" href="https://www.mr-cubix.com/de/case/fastbox/" />
+    <link rel="alternate" hreflang="zh" href="https://www.mr-cubix.com/zh/case/fastbox/" />
+    <link rel="alternate" hreflang="x-default" href="https://www.mr-cubix.com/case/fastbox/" />
+    <script>
+      /* i18n: static language page — language is fixed by the URL
+         (SEO); body text was translated at build time, only the
+         runtime strings ship inline. The switcher navigates between
+         language URLs, keeping the current case/page. */
+      (function(){
+        var lang = "zh";
+        window.__lang = lang;
+        window.__I18N = {"/01 LA VETRINA ↗": "/01 LA VETRINA ↗", "/02 YOUAPP LOANS ↗": "/02 YOUAPP LOANS ↗", "/03 GLINDA PAY ↗": "/03 GLINDA PAY ↗", "/04 WALLY ↗": "/04 WALLY ↗", "01 · PROBLEM": "01 · 问题", "02 · USERS & SCENARIOS": "02 · 用户与场景", "03 · MY ROLE": "03 · 我的角色", "04 · IA & FLOWS": "04 · 信息架构与流程", "05 · KEY DECISIONS": "05 · 关键决策", "06 · OUTCOME": "06 · 成果", "178 linked screens": "178 个相互链接的界面", "> CASE /14 — SELF-SERVICE KIOSK · FASTWEB": "> 案例 /14 — 自助服务终端 · FASTWEB", "> GYRO BLOCKED - RETRY": "> 陀螺仪被阻止 - 重试", "> GYRO DENIED - RETRY": "> 陀螺仪被拒绝 - 重试", "> PRODUCT RATIONALE — PROBLEM / ROLE / DECISIONS": "> 产品逻辑——问题 / 角色 / 决策", "> REQUESTING...": "> 请求中...", "> ✈ FOR COLLABORATION / WORK — CV & CONTACT": "> ✈ 合作 / 工作 — 简历与联系方式", "A false start.": "一次失败的开始。", "A shop without staff": "一家无工作人员的商店", "A touchscreen kiosk that sells a SIM card or a home connection with nobody behind the counter. Four customer routes run through the case as four lanes of one track.": "一台触屏自助终端，无需柜台人员即可销售 SIM 卡或家庭宽带。四条客户路径如同赛道的四条通道贯穿整个案例。", "ABOUT": "关于", "An offer, a contract, an identity check and a payment on one touchscreen, with no shop assistant to ask.": "优惠、合同、身份核验和付款都在触屏上完成，没有店员可供咨询。", "BANKING FIRST — QUICK LINKS": "BANKING FIRST — 快速链接", "Buttons, choices, fields and navigation with their states. Names are kept as in the source file.": "按钮、选项、输入框和导航及其状态。名称与源文件中保持一致。", "CLIENT": "客户", "CONTACT": "联系", "CV PDF ↓": "CV PDF ↓", "Colours, type and icons from the source file. Interstate is shown in Overpass.": "源文件中的色彩、字体和图标。Interstate 以 Overpass 呈现。", "Components.": "组件。", "Contact and banking cases": "联系方式与银行案例", "Could not send. Please write to mr.cubixxx@gmail.com instead.": "发送失败。请写信到 mr.cubixxx@gmail.com。", "Cub(IQ)s": "Cub(IQ)s", "DARK": "深色", "Dates and unit numbers come from MondoMobileWeb and a Fastweb press release of 8 July 2020. I cannot confirm how much of this design shipped.": "日期和设备数量来自 MondoMobileWeb 以及 Fastweb 2020年7月8日的新闻稿。我无法确认该设计实际落地的程度。", "Drawn from the real positions and links in the source file. Long links back to the start are hidden.": "根据源文件中的真实位置和链接绘制。返回起点的长链接已隐藏。", "Each action at the card terminal is illustrated: insert the card, enter the PIN, wait.": "在刷卡终端的每个动作都有图示：插入卡片、输入 PIN、等待。", "Every eye.": "每一双眼睛。", "Every route opens from the same start screen, and the final navigation has five numbered steps.": "每条路径都从同一起始界面打开，最终导航包含五个编号步骤。", "Fastweb": "Fastweb", "Fastweb kiosk case study": "Fastweb 自助终端案例研究", "Fastweb kiosks are known publicly as FASTbox. How much of this design shipped is not confirmed.": "Fastweb 自助终端对外称为 FASTbox。该设计实际落地的程度未经证实。", "Foundations.": "基础。", "Four lanes — Fastweb kiosk case · Mr Cubix": "四条通道 — Fastweb 自助终端案例 · Mr Cubix", "Four lanes, one kiosk.": "四条通道，一台终端。", "Four lanes.": "四条通道。", "Four routes": "四条路径", "HOME": "首页", "Hands and terminal.": "手与终端。", "It takes the operator, the contract type and the serial code of the old SIM. Android and iPhone owners get separate help.": "需要运营商、合同类型和旧 SIM 的序列码。Android 和 iPhone 用户会获得分别的帮助。", "Keeping your number.": "保留原号码。", "Kiosk touchscreen, 1080×1920": "自助终端触屏，1080×1920", "Know what to bring.": "了解需携带什么。", "LIGHT": "浅色", "LINKEDIN ↗": "LINKEDIN ↗", "La Vetrina.": "La Vetrina.", "Language": "语言", "MARKETPLACE INSIDE YOUAPP · BANCO BPM · UX DESIGN · 2024": "YOUAPP 内的市场 · BANCO BPM · UX 设计 · 2024", "MULTIDISCIPLINARY": "跨学科", "Mr Cubix cube with a pixel face — Design with a face": "带像素面孔的 Mr Cubix 立方体 — 有面孔的设计", "Mr Cubix — Vladimir Nesterov, UX Design Lead": "Mr Cubix — Vladimir Nesterov，UX 设计负责人", "My role.": "我的角色。", "NEXT CASE →": "下一个案例 →", "Named tabs gave way to a home button and five numbered steps. The step names under the numbers are added for this case.": "带名称的标签页被主页按钮和五个编号步骤取代。数字下方的步骤名称为本案例添加。", "New SIM, home plus SIM, home only, and existing customer.": "新 SIM、家庭宽带加 SIM、仅家庭宽带，以及现有客户。", "No usage metrics are available. Brand, logo and athlete photos by Fastweb. The track and the kiosk body are drawn for this case.": "暂无使用指标。品牌、标志和运动员照片由 Fastweb 提供。赛道和终端机身为本案例绘制。", "Nobody behind the counter.": "柜台后空无一人。", "Offer, contract, identity check and payment have to work on one touchscreen.": "优惠、合同、身份核验和付款都必须在一台触屏设备上完成。", "One panel, one question, one big button. The documents to bring are listed up front.": "一个面板、一个问题、一个大按钮。需携带的证件已提前列明。", "One question per screen": "每个界面一个问题", "One start, five steps": "一个起点，五个步骤", "PLATFORM": "平台", "Portfolio of Vladimir Nesterov (mr=]Cub(IQ)s), UX Design Lead in Milan with a multidisciplinary approach: UX/UI, 3D and motion design for banking, fintech and digital products.": "Vladimir Nesterov（mr=]Cub(IQ)s）的作品集，米兰 UX 设计负责人，秉持跨学科方法：为银行、金融科技和数字产品提供 UX/UI、3D 与动效设计。", "Primary": "主导航", "REPLAY THE LOOP ↑": "重播循环 ↑", "ROLE": "角色", "SIM in hand.": "SIM 卡在手。", "START A PROJECT ↗": "启动项目 ↗", "Send message ↗": "发送留言 ↗", "Sending…": "发送中…", "Speed at a glance.": "速度一目了然。", "Start ahead.": "领先起步。", "Switch to dark theme": "切换到深色主题", "Switch to light theme": "切换到浅色主题", "Thank you — message sent. I reply by email.": "谢谢 — 留言已发送。我会通过邮箱回复。", "The customer picks the upper or lower camera. The document is a drawn sample; the scheme with two people is made for this case.": "客户选择上方或下方摄像头。证件为绘制的样本；双人示意图为本案例制作。", "The customer types an address and sees the speed as a gauge. Technical terms open on demand.": "客户输入地址后，以仪表形式查看速度。技术术语可按需展开。", "The kiosk became FASTbox.": "该终端后来成为 FASTbox。", "The kiosk body is reconstructed for this case. Athlete photo: Fastweb brand material.": "终端机身为本案例重建。运动员照片：Fastweb 品牌素材。", "The kiosk finds the account by tax code and shows the saved data. Explored in an earlier iteration.": "终端通过税号找到账户并显示已保存的数据。此功能在较早迭代中探索过。", "The message explains what happened and offers one button to try again.": "该消息说明发生了什么，并提供一个按钮以便重试。", "The real map.": "真实地图。", "The start screen with eight simulations of colour-vision deficiency, taken from the source file.": "起始界面包含八种色觉缺陷模拟，取自源文件。", "Three menus became one.": "三个菜单合而为一。", "Three routes are in the final version. The route for existing customers comes from an earlier iteration.": "最终版本包含三条路径。现有客户路径来自较早的迭代。", "Three things I would check today: the smallest labels, languages beyond Italian, and the time each route takes on a live kiosk.": "如今我会检查三件事：最小的标签、意大利语之外的语言，以及每条路径在真实终端上所需的时间。", "Two cameras.": "两个摄像头。", "Two offers, two buttons. The next screen lists the ID, the tax code and a card or IBAN.": "两个优惠，两个按钮。下一界面列出身份证件、税号以及银行卡或 IBAN。", "UX and interface": "UX 与界面", "UX · interface · icons · prototype": "UX · 界面 · 图标 · 原型", "UX, interface, icons and a clickable prototype.": "UX、界面、图标和可点击原型。", "UX, interface, icons and prototype. The counts come from the source file.": "UX、界面、图标和原型。相关数量来自源文件。", "WORK": "作品", "YEAR": "年份", "mr": "mr", "← BACK TO WORK INDEX": "← 返回作品索引", "← WORK INDEX": "← 作品索引"};
+        window.__I18N_CACHE = {};
+        window.__I18N_CACHE[lang] = window.__I18N;
+        try { localStorage.setItem("mr-cubix-lang", lang); } catch(e){}
+        document.documentElement.lang = lang === "zh" ? "zh-CN" : lang;
+        document.documentElement.setAttribute("data-lang", lang);
+        window.__t = function(s){
+          var dict = window.__I18N || {};
+          var key = String(s).replace(/\s+/g, " ").trim();
+          return Object.prototype.hasOwnProperty.call(dict, key) ? dict[key] : s;
+        };
+      })();
+    </script>
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:locale:alternate" content="it_IT" />
+    <meta property="og:locale:alternate" content="ru_RU" />
+    <meta property="og:locale:alternate" content="es_ES" />
+    <meta property="og:locale:alternate" content="fr_FR" />
+    <meta property="og:locale:alternate" content="de_DE" />
+    <meta property="og:site_name" content="Mr Cubix" />
+    <meta property="og:title" content="四条通道 — Fastweb 自助终端案例 · Mr Cubix" />
+    <meta property="og:description" content="一台触屏自助终端，无需柜台人员即可销售 SIM 卡或家庭宽带。四条客户路径如同赛道的四条通道贯穿整个案例。" />
+    <meta property="og:url" content="https://www.mr-cubix.com/zh/case/fastbox/" />
+    <meta property="og:image" content="https://www.mr-cubix.com/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="带像素面孔的 Mr Cubix 立方体 — 有面孔的设计" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="四条通道 — Fastweb 自助终端案例 · Mr Cubix" />
+    <meta name="twitter:description" content="一台触屏自助终端，无需柜台人员即可销售 SIM 卡或家庭宽带。四条客户路径如同赛道的四条通道贯穿整个案例。" />
+    <meta name="twitter:image" content="https://www.mr-cubix.com/og-image.png" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Vladimir Nesterov",
+      "alternateName": "mr=]Cub(IQ)s",
+      "jobTitle": "UX Design Lead",
+      "url": "https://www.mr-cubix.com/zh/case/fastbox/",
+      "inLanguage": "zh-CN",
+      "inLanguage": "en",
+      "address": { "@type": "PostalAddress", "addressLocality": "Milan", "addressCountry": "IT" },
+      "knowsAbout": ["UX/UI design", "3D design", "Motion design", "Design systems", "Banking", "Fintech"],
+      "sameAs": [
+        "https://www.linkedin.com/in/vladimir-nesterov",
+        "https://behance.net/mrcubixxx946f"
+      ]
+    }
+    </script>
+    <script defer src="https://cloud.umami.is/script.js" data-website-id="c4023be0-b5df-4c1e-87eb-04abeea75a46"></script>
+    <script>
+      /* Published via GitHub MCP, which cannot write binary files:
+         cube.glb and case images ship as .b64 text and decode here.
+         Clean binaries need a manual push (see README.md). */
+      window.__b64url = function(p, mime){
+        return fetch(p, { credentials: "omit", mode: "cors" }).then(function(r){
+          if (!r.ok) throw new Error(p + " " + r.status);
+          return r.text();
+        }).then(function(t){
+          var bin = atob(t.replace(/\s+/g, ""));
+          var bytes = new Uint8Array(bin.length);
+          for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+          return URL.createObjectURL(new Blob([bytes], {type: mime}));
+        });
+      };
+      document.addEventListener("DOMContentLoaded", function(){
+        var cvLinks = document.querySelectorAll('a[href="/assets/NesterovVolodymyr-CV.pdf"]');
+        if (!cvLinks.length) return;
+        var cvPromise = null;
+        function loadCV(){
+          if (!cvPromise) cvPromise = window.__b64url("/assets/NesterovVolodymyr-CV.pdf.b64", "application/pdf").then(function(u){
+            cvLinks.forEach(function(a){ a.href = u; a.setAttribute("download", "NesterovVolodymyr-CV.pdf"); });
+            return u;
+          });
+          return cvPromise;
+        }
+        cvLinks.forEach(function(a){
+          a.addEventListener("pointerenter", loadCV);
+          a.addEventListener("focus", loadCV);
+          a.addEventListener("click", function(e){
+            if (a.href.indexOf("blob:") === 0) return;
+            e.preventDefault();
+            loadCV().then(function(u){
+              var tmp = document.createElement("a");
+              tmp.href = u; tmp.download = "NesterovVolodymyr-CV.pdf";
+              document.body.appendChild(tmp); tmp.click(); tmp.remove();
+            }).catch(function(){});
+          });
+        });
+      });
+
+      /* fonts as separate .b64 files via FontFace (see publish-grey.py):
+         latin now, latin-ext when idle; swap keeps text visible */
+      (function(){
+        var faces = [{"f": "Archivo", "w": "500 900", "u": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF", "src": "/assets/fonts/archivo-latin-ext.woff2.b64", "ext": true}, {"f": "Archivo", "w": "500 900", "u": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD", "src": "/assets/fonts/archivo-latin.woff2.b64", "ext": false}, {"f": "JetBrains Mono", "w": "400 700", "u": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF", "src": "/assets/fonts/jetbrains-mono-latin-ext.woff2.b64", "ext": true}, {"f": "JetBrains Mono", "w": "400 700", "u": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD", "src": "/assets/fonts/jetbrains-mono-latin.woff2.b64", "ext": false}];
+        function load(face){
+          return window.__b64url(face.src, "font/woff2").then(function(u){
+            var ff = new FontFace(face.f, "url(" + u + ") format('woff2')",
+              { weight: face.w, style: "normal", unicodeRange: face.u, display: "swap" });
+            return ff.load().then(function(loaded){ document.fonts.add(loaded); });
+          }).catch(function(){});
+        }
+        window.__fontsReady = Promise.all(
+          faces.filter(function(face){ return !face.ext; }).map(load));
+        function loadExt(){ faces.forEach(function(face){ if (face.ext) load(face); }); }
+        if (window.requestIdleCallback) requestIdleCallback(loadExt, { timeout: 2500 });
+        else setTimeout(loadExt, 1500);
+      })();
+    </script>
+    <script>
+      /* theme: light paper is the brand default; a stored choice wins.
+         Runs before the stylesheet paints, so no flash of wrong theme. */
+      (function(){
+        var theme = "light";
+        try { if (localStorage.getItem("mr-cubix-theme") === "dark") theme = "dark"; } catch(e){}
+        document.documentElement.setAttribute("data-theme", theme);
+        var meta = document.getElementById("themeColor");
+        if (meta) meta.setAttribute("content", theme === "dark" ? "#191918" : "#f4f1ea");
+      })();
+    </script>
+    <!-- fonts self-hosted in /assets/fonts (Archivo + JetBrains Mono, SIL OFL 1.1) -->
+    <link rel="stylesheet" href="/assets/site.css" />
+    <link rel="prev" href="https://www.mr-cubix.com/zh/case/atm/" />
+    <script type="application/ld+json">
+      {"@context": "https://schema.org", "@type": "CreativeWork", "name": "四条通道 — Fastweb 自助终端案例", "description": "一台触屏自助终端，无需柜台人员即可销售 SIM 卡或家庭宽带。四条客户路径如同赛道的四条通道贯穿整个案例。", "url": "https://www.mr-cubix.com/zh/case/fastbox/", "inLanguage": "zh-CN", "author": {"@type": "Person", "name": "Vladimir Nesterov", "url": "https://www.mr-cubix.com/"}}
+    </script>
+  </head>
+  <body id="top" class="case-open">
+    <div class="gutter" id="gutter" aria-hidden="true"></div>
+
+    <header>
+      <a class="wordmark" href="/zh/#top">mr<b>=]</b>Cub(IQ)s</a>
+      <nav aria-label="主导航">
+        <a href="/zh/#top">首页</a>
+        <a href="/zh/#work">作品</a>
+        <a href="/zh/#about">关于</a>
+        <a href="/zh/multidisciplinary/">跨学科</a>
+      </nav>
+      <label class="lang-wrap"><span class="visually-hidden">语言</span><select class="lang-select" id="langSelect" aria-label="语言">
+        <option value="en">EN</option>
+        <option value="it">IT</option>
+        <option value="ru">RU</option>
+        <option value="es">ES</option>
+        <option value="fr">FR</option>
+        <option value="de">DE</option>
+        <option value="zh">中文</option>
+      </select></label>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="切换到深色主题"><span class="tt-label">深色</span><span class="tt-dot" aria-hidden="true">○</span></button>
+      <a class="contact-btn" href="/zh/#contact">联系</a>
+    </header>
+    <script>
+      /* theme toggle: label names the theme you switch TO; choice is
+         stored, rain canvas repaints via the themechange event */
+      (function(){
+        var btn = document.getElementById("themeToggle");
+        if (!btn) return;
+        function paint(theme){
+          btn.querySelector(".tt-label").textContent = window.__t ? window.__t(theme === "dark" ? "LIGHT" : "DARK") : (theme === "dark" ? "LIGHT" : "DARK");
+          btn.querySelector(".tt-dot").textContent = theme === "dark" ? "\u25cf" : "\u25cb";
+          btn.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
+          btn.setAttribute("aria-label", window.__t ? window.__t(theme === "dark" ? "Switch to light theme" : "Switch to dark theme") : (theme === "dark" ? "Switch to light theme" : "Switch to dark theme"));
+        }
+        paint(document.documentElement.getAttribute("data-theme") || "light");
+        btn.addEventListener("click", function(){
+          var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+          document.documentElement.setAttribute("data-theme", next);
+          try { localStorage.setItem("mr-cubix-theme", next); } catch(e){}
+          var meta = document.getElementById("themeColor");
+          if (meta) meta.setAttribute("content", next === "dark" ? "#191918" : "#f4f1ea");
+          paint(next);
+          window.dispatchEvent(new CustomEvent("themechange", { detail: next }));
+        });
+      })();
+    </script>
+
+    <main>
+      <section class="case-view on" id="case-fastbox" aria-label="Fastweb 自助终端案例研究">
+        <a class="case-back" href="/zh/#work">← 返回作品索引</a>
+        <p class="case-eyebrow">&gt; 案例 /14 — 自助服务终端 · FASTWEB</p>
+        <h1 tabindex="-1" data-type="四条通道。"><span class="case-type" aria-hidden="true">四条通道。</span><span class="visually-hidden">四条通道。</span></h1>
+        <p class="case-lead">一台触屏自助终端，无需柜台人员即可销售 SIM 卡或家庭宽带。四条客户路径如同赛道的四条通道贯穿整个案例。</p>
+        <dl class="case-meta">
+          <div><dt>客户</dt><dd>Fastweb</dd></div>
+          <div><dt>角色</dt><dd>UX · 界面 · 图标 · 原型</dd></div>
+          <div><dt>年份</dt><dd>2019</dd></div>
+          <div><dt>平台</dt><dd>自助终端触屏，1080×1920</dd></div>
+        </dl>
+        <figure class="case-fig natural case-hero">
+          <picture><source media="(max-width:720px)" data-srcset="/assets/cases/fastbox-01-mobile.jpg" width="1080" height="1350" /><img data-src="/assets/cases/fastbox-01-desktop.jpg" width="1600" height="900" fetchpriority="high" decoding="async" alt="Cover: a sprinter on a yellow four-lane track runs towards a self-service kiosk" /></picture>
+          <figcaption><b>01</b><span><strong>四条通道，一台终端。</strong> 终端机身为本案例重建。运动员照片：Fastweb 品牌素材。</span></figcaption>
+        </figure>
+        <div class="case-rationale">
+          <h2>&gt; 产品逻辑——问题 / 角色 / 决策</h2>
+          <div class="rat-grid">
+            <article><h3><span>01 · 问题</span>一家无工作人员的商店</h3><p>优惠、合同、身份核验和付款都必须在一台触屏设备上完成。</p></article>
+            <article><h3><span>02 · 用户与场景</span>四条路径</h3><p>新 SIM、家庭宽带加 SIM、仅家庭宽带，以及现有客户。</p></article>
+            <article><h3><span>03 · 我的角色</span>UX 与界面</h3><p>UX、界面、图标和可点击原型。</p></article>
+            <article><h3><span>04 · 信息架构与流程</span>一个起点，五个步骤</h3><p>每条路径都从同一起始界面打开，最终导航包含五个编号步骤。</p></article>
+            <article><h3><span>05 · 关键决策</span>每个界面一个问题</h3><p>一个面板、一个问题、一个大按钮。需携带的证件已提前列明。</p></article>
+            <article><h3><span>06 · 成果</span>178 个相互链接的界面</h3><p>Fastweb 自助终端对外称为 FASTbox。该设计实际落地的程度未经证实。</p></article>
+          </div>
+          <p class="kpi-note">暂无使用指标。品牌、标志和运动员照片由 Fastweb 提供。赛道和终端机身为本案例绘制。</p>
+        </div>
+        <figure class="case-fig">
+          <picture><source media="(max-width:720px)" data-srcset="/assets/cases/fastbox-02-mobile.jpg" width="1080" height="1350" /><img data-src="/assets/cases/fastbox-02-desktop.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Four hurdles, Offer, Contract, Identity and Payment, leading to the kiosk" /></picture>
+          <figcaption><b>02</b><span><strong>柜台后空无一人。</strong> 优惠、合同、身份核验和付款都在触屏上完成，没有店员可供咨询。</span></figcaption>
+        </figure>
+        <figure class="case-fig">
+          <picture><source media="(max-width:720px)" data-srcset="/assets/cases/fastbox-03-mobile.jpg" width="1080" height="1350" /><img data-src="/assets/cases/fastbox-03-desktop.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="178 screens, 600+ links, 140 components, 8 colour-vision checks" /></picture>
+          <figcaption><b>03</b><span><strong>我的角色。</strong> UX、界面、图标和原型。相关数量来自源文件。</span></figcaption>
+        </figure>
+        <figure class="case-fig">
+          <picture><source media="(max-width:720px)" data-srcset="/assets/cases/fastbox-04-mobile.jpg" width="1080" height="1350" /><img data-src="/assets/cases/fastbox-04-desktop.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Timeline: first kiosk in November 2018, this prototype in 2019, home plans added in July 2020" /></picture>
+          <figcaption><b>04</b><span><strong>该终端后来成为 FASTbox。</strong> 日期和设备数量来自 MondoMobileWeb 以及 Fastweb 2020年7月8日的新闻稿。我无法确认该设计实际落地的程度。</span></figcaption>
+        </figure>
+        <figure class="case-fig">
+          <picture><source media="(max-width:720px)" data-srcset="/assets/cases/fastbox-05-mobile.jpg" width="1080" height="1350" /><img data-src="/assets/cases/fastbox-05-desktop.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="User flow drawn as four running lanes with hurdles for each stage" /></picture>
+          <figcaption><b>05</b><span><strong>四条通道。</strong> 最终版本包含三条路径。现有客户路径来自较早的迭代。</span></figcaption>
+        </figure>
+        <figure class="case-fig">
+          <picture><source media="(max-width:720px)" data-srcset="/assets/cases/fastbox-06-mobile.jpg" width="1080" height="1350" /><img data-src="/assets/cases/fastbox-06-desktop.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Map of the prototype: 178 small tiles connected with lines" /></picture>
+          <figcaption><b>06</b><span><strong>真实地图。</strong> 根据源文件中的真实位置和链接绘制。返回起点的长链接已隐藏。</span></figcaption>
+        </figure>
+        <figure class="case-fig">
+          <picture><source media="(max-width:720px)" data-srcset="/assets/cases/fastbox-07-mobile.jpg" width="1080" height="1350" /><img data-src="/assets/cases/fastbox-07-desktop.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Start screen and mobile offer screen with the list of documents highlighted" /></picture>
+          <figcaption><b>07</b><span><strong>了解需携带什么。</strong> 两个优惠，两个按钮。下一界面列出身份证件、税号以及银行卡或 IBAN。</span></figcaption>
+        </figure>
+        <figure class="case-fig">
+          <picture><source media="(max-width:720px)" data-srcset="/assets/cases/fastbox-08-mobile.jpg" width="1080" height="1350" /><img data-src="/assets/cases/fastbox-08-desktop.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Address form and coverage result with a speed gauge" /></picture>
+          <figcaption><b>08</b><span><strong>速度一目了然。</strong> 客户输入地址后，以仪表形式查看速度。技术术语可按需展开。</span></figcaption>
+        </figure>
+        <figure class="case-fig">
+          <picture><source media="(max-width:720px)" data-srcset="/assets/cases/fastbox-09-mobile.jpg" width="1080" height="1350" /><img data-src="/assets/cases/fastbox-09-desktop.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Four screens: operator, contract, SIM code and help" /></picture>
+          <figcaption><b>09</b><span><strong>保留原号码。</strong> 需要运营商、合同类型和旧 SIM 的序列码。Android 和 iPhone 用户会获得分别的帮助。</span></figcaption>
+        </figure>
+        <figure class="case-fig">
+          <picture><source media="(max-width:720px)" data-srcset="/assets/cases/fastbox-10-mobile.jpg" width="1080" height="1350" /><img data-src="/assets/cases/fastbox-10-desktop.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Two people of different heights in front of a kiosk with two cameras, plus face and document screens" /></picture>
+          <figcaption><b>10</b><span><strong>两个摄像头。</strong> 客户选择上方或下方摄像头。证件为绘制的样本；双人示意图为本案例制作。</span></figcaption>
+        </figure>
+        <figure class="case-fig">
+          <picture><source media="(max-width:720px)" data-srcset="/assets/cases/fastbox-11-mobile.jpg" width="1080" height="1350" /><img data-src="/assets/cases/fastbox-11-desktop.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Three payment screens: card, PIN, approval" /></picture>
+          <figcaption><b>11</b><span><strong>手与终端。</strong> 在刷卡终端的每个动作都有图示：插入卡片、输入 PIN、等待。</span></figcaption>
+        </figure>
+        <figure class="case-fig">
+          <picture><source media="(max-width:720px)" data-srcset="/assets/cases/fastbox-12-mobile.jpg" width="1080" height="1350" /><img data-src="/assets/cases/fastbox-12-desktop.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Two error screens and a loop back to the track" /></picture>
+          <figcaption><b>12</b><span><strong>一次失败的开始。</strong> 该消息说明发生了什么，并提供一个按钮以便重试。</span></figcaption>
+        </figure>
+        <figure class="case-fig">
+          <picture><source media="(max-width:720px)" data-srcset="/assets/cases/fastbox-13-mobile.jpg" width="1080" height="1350" /><img data-src="/assets/cases/fastbox-13-desktop.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Three tab bars merging into one numbered bar" /></picture>
+          <figcaption><b>13</b><span><strong>三个菜单合而为一。</strong> 带名称的标签页被主页按钮和五个编号步骤取代。数字下方的步骤名称为本案例添加。</span></figcaption>
+        </figure>
+        <figure class="case-fig">
+          <picture><source media="(max-width:720px)" data-srcset="/assets/cases/fastbox-14-mobile.jpg" width="1080" height="1350" /><img data-src="/assets/cases/fastbox-14-desktop.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Staggered start lines and two screens for existing customers" /></picture>
+          <figcaption><b>14</b><span><strong>领先起步。</strong> 终端通过税号找到账户并显示已保存的数据。此功能在较早迭代中探索过。</span></figcaption>
+        </figure>
+        <figure class="case-fig">
+          <picture><source media="(max-width:720px)" data-srcset="/assets/cases/fastbox-15-mobile.jpg" width="1080" height="1350" /><img data-src="/assets/cases/fastbox-15-desktop.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Colour swatches, type samples and eighteen icons" /></picture>
+          <figcaption><b>15</b><span><strong>基础。</strong> 源文件中的色彩、字体和图标。Interstate 以 Overpass 呈现。</span></figcaption>
+        </figure>
+        <figure class="case-fig">
+          <picture><source media="(max-width:720px)" data-srcset="/assets/cases/fastbox-16-mobile.jpg" width="1080" height="1350" /><img data-src="/assets/cases/fastbox-16-desktop.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Buttons, option cards, form field, checkboxes and bottom navigation" /></picture>
+          <figcaption><b>16</b><span><strong>组件。</strong> 按钮、选项、输入框和导航及其状态。名称与源文件中保持一致。</span></figcaption>
+        </figure>
+        <figure class="case-fig">
+          <picture><source media="(max-width:720px)" data-srcset="/assets/cases/fastbox-17-mobile.jpg" width="1080" height="1350" /><img data-src="/assets/cases/fastbox-17-desktop.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Start screen next to eight colour-vision simulations" /></picture>
+          <figcaption><b>17</b><span><strong>每一双眼睛。</strong> 起始界面包含八种色觉缺陷模拟，取自源文件。</span></figcaption>
+        </figure>
+        <figure class="case-fig">
+          <picture><source media="(max-width:720px)" data-srcset="/assets/cases/fastbox-18-mobile.jpg" width="1080" height="1350" /><img data-src="/assets/cases/fastbox-18-desktop.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="SIM card coming out of the kiosk next to a chequered finish line" /></picture>
+          <figcaption><b>18</b><span><strong>SIM 卡在手。</strong> 如今我会检查三件事：最小的标签、意大利语之外的语言，以及每条路径在真实终端上所需的时间。</span></figcaption>
+        </figure>
+        <div class="case-end" aria-label="联系方式与银行案例">
+          <p class="ce-label">&gt; ✈ 合作 / 工作 — 简历与联系方式</p>
+          <div class="ce-links">
+            <a class="chip" href="/assets/NesterovVolodymyr-CV.pdf" download>CV PDF ↓</a>
+            <a class="chip" href="mailto:mr.cubixxx@gmail.com">mr.cubixxx@gmail.com</a>
+            <a class="chip" href="https://www.linkedin.com/in/vladimir-nesterov" target="_blank" rel="noopener">LINKEDIN ↗</a>
+          </div>
+          <p class="ce-bank-label">BANKING FIRST — 快速链接</p>
+          <div class="ce-links ce-bank">
+            <a class="chip" href="/zh/case/vetrina/">/01 LA VETRINA ↗</a>
+            <a class="chip" href="/zh/case/agos/">/02 YOUAPP LOANS ↗</a>
+            <a class="chip" href="/zh/case/glinda/">/03 GLINDA PAY ↗</a>
+            <a class="chip" href="/zh/case/wally/">/04 WALLY ↗</a>
+          </div>
+        </div>
+        <a class="case-back" href="/zh/case/atm/">← PREVIOUS — ATM withdrawal — Banco BPM concept</a>
+        <a class="case-next" href="/zh/case/vetrina/">
+          <span class="lbl">下一个案例 →</span>
+          <span class="ttl">La Vetrina.</span>
+          <span class="sub">YOUAPP 内的市场 · BANCO BPM · UX 设计 · 2024</span>
+        </a>
+        <div class="case-foot-links">
+          <a class="chip" href="/zh/#work">← 作品索引</a>
+          <a class="chip" href="mailto:mr.cubixxx@gmail.com?subject=Project%20for%20Mr.Cubix">启动项目 ↗</a>
+          <a class="chip" href="/zh/#top">重播循环 ↑</a>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      /* static case page: section is already open; type the heading,
+         reveal figures on scroll (same feel as the old hash router) */
+      (function(){
+        var sec = document.querySelector(".case-view.on");
+        if (!sec) return;
+        var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var figs = sec.querySelectorAll(".case-fig");
+        if (!reduced && "IntersectionObserver" in window){
+          var io = new IntersectionObserver(function(entries){
+            entries.forEach(function(en){
+              if (en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); }
+            });
+          }, { rootMargin: "0px 0px -8% 0px" });
+          Array.prototype.forEach.call(figs, function(f){ io.observe(f); });
+        } else {
+          Array.prototype.forEach.call(figs, function(f){ f.classList.add("in"); });
+        }
+        var h1 = sec.querySelector("h1[data-type]");
+        if (!h1) return;
+        var span = h1.querySelector(".case-type");
+        var full = h1.getAttribute("data-type");
+        if (!span || reduced){ if (span) span.textContent = full; return; }
+        span.textContent = "";
+        var cursor = document.createElement("span");
+        cursor.className = "block-cursor";
+        cursor.setAttribute("aria-hidden", "true");
+        span.appendChild(cursor);
+        var i = 0;
+        var timer = setInterval(function(){
+          i++;
+          span.textContent = full.slice(0, i);
+          span.appendChild(cursor);
+          if (i >= full.length) clearInterval(timer);
+        }, 62);
+      })();
+    </script>
+    <script>
+      /* case screens load lazily: data-src/data-srcset swap in when a
+         figure nears the viewport (case views are display:none until
+         opened, so nothing downloads on the home page). */
+      (function(){
+        function load(fig){
+          var mobile = window.matchMedia("(max-width:720px)").matches;
+          var hasSrcset = !!fig.querySelector("[data-srcset]");
+          fig.querySelectorAll("[data-srcset]").forEach(function(el){
+            var p = el.getAttribute("data-srcset"); el.removeAttribute("data-srcset");
+            if (mobile) window.__b64url(p + ".b64", "image/jpeg").then(function(u){ el.srcset = u; }).catch(function(){});
+          });
+          fig.querySelectorAll("img[data-src]").forEach(function(el){
+            var p = el.getAttribute("data-src"); el.removeAttribute("data-src");
+            if (!mobile || !hasSrcset) window.__b64url(p + ".b64", "image/jpeg").then(function(u){ el.src = u; }).catch(function(){});
+          });
+        }
+        var figs = document.querySelectorAll(".case-fig, .arch-item");
+        if ("IntersectionObserver" in window){
+          var io = new IntersectionObserver(function(entries){
+            entries.forEach(function(en){
+              if (en.isIntersecting){ load(en.target); io.unobserve(en.target); }
+            });
+          }, { rootMargin: "800px 0px" });
+          figs.forEach(function(f){ io.observe(f); });
+        } else { figs.forEach(load); }
+      })();
+    </script>
+
+  
+
+    <script>
+      /* ---------- i18n runtime ----------
+         Dictionaries (/assets/i18n/<lang>.js) map the exact English
+         string to its translation. Originals are kept in WeakMaps, so
+         switching back to English restores the source text exactly.
+         Text inside case images stays as designed. */
+      (function(){
+        var SUPPORTED = ["en","it","ru","es","fr","de","zh"];
+        var dict = window.__I18N || {};
+        if (window.__lang && window.__lang !== "en") window.__I18N_CACHE[window.__lang] = dict;
+        window.__t = function(s){
+          var key = String(s).replace(/\s+/g, " ").trim();
+          return Object.prototype.hasOwnProperty.call(dict, key) ? dict[key] : s;
+        };
+        var nodeOrig = new WeakMap(), attrOrig = new WeakMap();
+        var ATTRS = ["aria-label","title","data-title","data-type","placeholder"];
+        function skipped(el){
+          return !el || el.closest("script,style,[data-i18n-skip],#langSelect,.wordmark,#gutter,#preloader,.tc");
+        }
+        function apply(){
+          var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+          var node;
+          while ((node = walker.nextNode())) {
+            if (skipped(node.parentElement)) continue;
+            if (!nodeOrig.has(node)) nodeOrig.set(node, node.nodeValue);
+            var orig = nodeOrig.get(node);
+            var key = orig.replace(/\s+/g, " ").trim();
+            if (!key) continue;
+            if (Object.prototype.hasOwnProperty.call(dict, key)) {
+              var lead = /^\s/.test(orig) ? " " : "", tail = /\s$/.test(orig) ? " " : "";
+              node.nodeValue = lead + dict[key] + tail;
+            } else if (node.nodeValue !== orig) {
+              node.nodeValue = orig;
+            }
+          }
+          document.querySelectorAll("[aria-label],[title],[data-title],[data-type],[placeholder]").forEach(function(el){
+            if (skipped(el)) return;
+            if (!attrOrig.has(el)) attrOrig.set(el, {});
+            var store = attrOrig.get(el);
+            ATTRS.forEach(function(a){
+              if (!el.hasAttribute(a)) return;
+              if (!(a in store)) store[a] = el.getAttribute(a);
+              var key = store[a].replace(/\s+/g, " ").trim();
+              el.setAttribute(a, Object.prototype.hasOwnProperty.call(dict, key) ? dict[key] : store[a]);
+            });
+          });
+          document.querySelectorAll('meta[name="description"],meta[property="og:description"],meta[property="og:title"],meta[property="og:image:alt"],meta[name="twitter:title"],meta[name="twitter:description"]').forEach(function(el){
+            if (!attrOrig.has(el)) attrOrig.set(el, {});
+            var store = attrOrig.get(el);
+            if (!("content" in store)) store.content = el.getAttribute("content");
+            var key = store.content.replace(/\s+/g, " ").trim();
+            el.setAttribute("content", Object.prototype.hasOwnProperty.call(dict, key) ? dict[key] : store.content);
+          });
+          /* an open case heading was typed by the router; retype it whole */
+          var open = document.querySelector(".case-view.on h1[data-type]");
+          if (open) {
+            var span = open.querySelector(".case-type");
+            if (span) span.textContent = open.getAttribute("data-type");
+          }
+          var themeBtn = document.getElementById("themeToggle");
+          if (themeBtn) {
+            var dark = document.documentElement.getAttribute("data-theme") === "dark";
+            themeBtn.querySelector(".tt-label").textContent = window.__t(dark ? "LIGHT" : "DARK");
+            themeBtn.setAttribute("aria-label", window.__t(dark ? "Switch to light theme" : "Switch to dark theme"));
+          }
+          if (document.title && document.title !== apply._titleOut) apply._titleOrig = document.title;
+          if (apply._titleOrig) { document.title = window.__t(apply._titleOrig); apply._titleOut = document.title; }
+        }
+        function setLang(lang, pushUrl){
+          if (SUPPORTED.indexOf(lang) < 0) lang = "en";
+          window.__lang = lang;
+          document.documentElement.lang = lang === "zh" ? "zh-CN" : lang;
+          document.documentElement.setAttribute("data-lang", lang);
+          try { localStorage.setItem("mr-cubix-lang", lang); } catch(e){}
+          if (pushUrl) {
+            try {
+              var url = new URL(window.location.href);
+              url.searchParams.set("lang", lang);
+              window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+            } catch(e){}
+          }
+          var sel = document.getElementById("langSelect");
+          if (sel) sel.value = lang;
+          if (lang === "en") { dict = {}; apply(); return; }
+          if (window.__I18N_CACHE[lang]) { dict = window.__I18N_CACHE[lang]; apply(); return; }
+          var s = document.createElement("script");
+          s.src = "/assets/i18n/" + lang + ".js";
+          s.onload = function(){
+            dict = window.__I18N || {};
+            window.__I18N_CACHE[lang] = dict;
+            apply();
+          };
+          s.onerror = function(){ dict = {}; apply(); };
+          document.head.appendChild(s);
+        }
+        window.__setLang = setLang;
+        var sel = document.getElementById("langSelect");
+        if (sel) {
+          sel.value = window.__lang || "en";
+          sel.addEventListener("change", function(){
+            try { localStorage.setItem("mr-cubix-lang", sel.value); } catch(e){}
+            if (/(^|\.)mr-cubix\.com$/.test(window.location.hostname)) {
+              /* keep the current page (home, case, work), swap language */
+              var suffix = window.location.pathname
+                .replace(/^\/(it|ru|es|fr|de|zh)(?=\/|$)/, "") || "/";
+              var hash = /^#\//.test(window.location.hash) ? "" : window.location.hash;
+              window.location.href =
+                (sel.value === "en" ? "" : "/" + sel.value) + suffix + hash;
+            } else {
+              var url = new URL(window.location.href);
+              url.searchParams.set("lang", sel.value);
+              window.location.href = url.pathname + url.search + url.hash;
+            }
+          });
+        }
+        apply();
+      })();
+    </script>
+
+  </body>
+</html>
