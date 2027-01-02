@@ -987,11 +987,14 @@
       }
 
       /* ---------- language switcher (IDE chip in the header) ---------- */
-      .lang-wrap{display:inline-flex;align-items:center}
+      .lang-wrap{display:inline-flex;align-items:center;position:relative}
+      .lang-wrap::after{content:"▾";position:absolute;right:8px;top:50%;transform:translateY(-50%);
+        font-size:9px;line-height:1;color:var(--muted);pointer-events:none}
       .lang-select{
         font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;font-weight:700;letter-spacing:.1em;
         color:var(--muted);background:rgb(var(--bg-rgb)/.62);border:1px solid var(--line);
-        padding:10px 6px;min-height:38px;cursor:pointer;backdrop-filter:blur(4px);
+        appearance:none;-webkit-appearance:none;width:58px;min-width:0;
+        padding:10px 22px 10px 10px;min-height:38px;cursor:pointer;backdrop-filter:blur(4px);
         transition:color .2s cubic-bezier(.22,1,.36,1),border-color .2s cubic-bezier(.22,1,.36,1);
       }
       @media (hover:hover) and (pointer:fine){
@@ -1001,7 +1004,7 @@
         header{gap:6px;padding:0 8px}
         .wordmark{font-size:14px}
         .lang-wrap{margin-left:auto}
-        .lang-select{padding:10px 2px;min-height:40px;width:52px}
+        .lang-select{padding:10px 21px 10px 9px;min-height:40px;width:56px}
         .theme-toggle{margin-left:0 !important;padding:10px 8px;gap:5px}
         .contact-btn{padding:10px 9px;letter-spacing:.08em}
       }
