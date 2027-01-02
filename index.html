@@ -664,12 +664,10 @@
           <p class="eyebrow">&gt; CONTACT FORM</p>
           <h2>Tell me about the project.</h2>
           <p class="cform-intro">Write with the task and timeline. Lead roles and selected product projects — remote / hybrid, Milan.</p>
-          <form class="cform" id="contactForm" action="https://formsubmit.co/mr.cubixxx@gmail.com" method="POST">
+          <form class="cform" id="contactForm" action="https://sendm8.com/f/b0dcyhzt4v" method="POST">
             <input type="hidden" name="_subject" value="New project enquiry — mr-cubix.com" />
-            <input type="hidden" name="_template" value="table" />
-            <input type="hidden" name="_captcha" value="false" />
-            <input type="hidden" name="_url" value="https://www.mr-cubix.com/#contact" />
-            <input class="cf-honey" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <input type="hidden" name="_next" value="https://www.mr-cubix.com/#contact" />
+            <input class="cf-honey" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" />
             <div class="cf-field">
               <label for="cfName">Name</label>
               <input id="cfName" name="name" type="text" autocomplete="name" placeholder="Your name" required />
@@ -1935,7 +1933,7 @@
     </script>
 
     <script>
-      /* contact form: FormSubmit AJAX, Umami funnel events only
+      /* contact form: sendm8 AJAX (free, no account; FormSubmit domain offline), Umami funnel events only
          (no names, emails or message text in analytics) */
       (function(){
         var form = document.getElementById("contactForm");
@@ -1973,23 +1971,22 @@
         form.addEventListener("submit", function(e){
           e.preventDefault();
           if (!form.checkValidity()) { form.reportValidity(); return; }
-          var honey = form.querySelector('[name="_honey"]');
+          var honey = form.querySelector('[name="_gotcha"]');
           if (honey && honey.value) return;
           track("contact_form_submit");
           btn.disabled = true;
           var btnKey = "Send message ↗";
           btn.textContent = t("Sending…");
           setStatus("", "");
-          var data = {};
-          new FormData(form).forEach(function(v, k){ data[k] = v; });
-          data.language = window.__lang || "en";
-          fetch("https://formsubmit.co/ajax/mr.cubixxx@gmail.com", {
+          var data = new FormData(form);
+          data.append("language", window.__lang || "en");
+          fetch(form.action, {
             method: "POST",
-            headers: { "Content-Type": "application/json", "Accept": "application/json" },
-            body: JSON.stringify(data)
+            headers: { "Accept": "application/json" },
+            body: data
           }).then(function(r){
             return r.json().catch(function(){ return {}; }).then(function(j){
-              if (!r.ok || String(j.success) !== "true") throw new Error("send failed");
+              if (!r.ok || j.ok !== true) throw new Error("send failed");
             });
           }).then(function(){
             track("contact_form_success");

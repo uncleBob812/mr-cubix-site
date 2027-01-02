@@ -31,6 +31,12 @@
         window.__I18N_CACHE = {};
         window.__I18N_CACHE[lang] = window.__I18N;
         try { localStorage.setItem("mr-cubix-lang", lang); } catch(e){}
+        /* legacy hash links (#/case/atm) -> static page, same language */
+        var hashRoute = (window.location.hash.match(/^#\/((?:case|work)\/[a-z0-9-]+|multidisciplinary)$/) || [])[1];
+        if (hashRoute && /(^|\.)mr-cubix\.com$/.test(window.location.hostname)) {
+          window.location.replace("/" + lang + "/" + hashRoute + "/");
+          return;
+        }
         document.documentElement.lang = lang === "zh" ? "zh-CN" : lang;
         document.documentElement.setAttribute("data-lang", lang);
         window.__t = function(s){
@@ -610,12 +616,10 @@
           <p class="eyebrow">&gt; 联系表单</p>
           <h2>介绍一下您的项目。</h2>
           <p class="cform-intro">请写明任务与时间安排。负责人职位与精选产品项目 — 远程 / 混合，米兰。</p>
-          <form class="cform" id="contactForm" action="https://formsubmit.co/mr.cubixxx@gmail.com" method="POST">
+          <form class="cform" id="contactForm" action="https://sendm8.com/f/b0dcyhzt4v" method="POST">
             <input type="hidden" name="_subject" value="New project enquiry — mr-cubix.com" />
-            <input type="hidden" name="_template" value="table" />
-            <input type="hidden" name="_captcha" value="false" />
-            <input type="hidden" name="_url" value="https://www.mr-cubix.com/#contact" />
-            <input class="cf-honey" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <input type="hidden" name="_next" value="https://www.mr-cubix.com/#contact" />
+            <input class="cf-honey" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" />
             <div class="cf-field">
               <label for="cfName">姓名</label>
               <input id="cfName" name="name" type="text" autocomplete="name" placeholder="您的姓名" required />
@@ -1881,7 +1885,7 @@
     </script>
 
     <script>
-      /* contact form: FormSubmit AJAX, Umami funnel events only
+      /* contact form: sendm8 AJAX (free, no account; FormSubmit domain offline), Umami funnel events only
          (no names, emails or message text in analytics) */
       (function(){
         var form = document.getElementById("contactForm");
@@ -1919,23 +1923,22 @@
         form.addEventListener("submit", function(e){
           e.preventDefault();
           if (!form.checkValidity()) { form.reportValidity(); return; }
-          var honey = form.querySelector('[name="_honey"]');
+          var honey = form.querySelector('[name="_gotcha"]');
           if (honey && honey.value) return;
           track("contact_form_submit");
           btn.disabled = true;
           var btnKey = "Send message ↗";
           btn.textContent = t("Sending…");
           setStatus("", "");
-          var data = {};
-          new FormData(form).forEach(function(v, k){ data[k] = v; });
-          data.language = window.__lang || "en";
-          fetch("https://formsubmit.co/ajax/mr.cubixxx@gmail.com", {
+          var data = new FormData(form);
+          data.append("language", window.__lang || "en");
+          fetch(form.action, {
             method: "POST",
-            headers: { "Content-Type": "application/json", "Accept": "application/json" },
-            body: JSON.stringify(data)
+            headers: { "Accept": "application/json" },
+            body: data
           }).then(function(r){
             return r.json().catch(function(){ return {}; }).then(function(j){
-              if (!r.ok || String(j.success) !== "true") throw new Error("send failed");
+              if (!r.ok || j.ok !== true) throw new Error("send failed");
             });
           }).then(function(){
             track("contact_form_success");
