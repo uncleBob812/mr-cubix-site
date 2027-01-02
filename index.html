@@ -11,23 +11,33 @@
     <meta name="author" content="Vladimir Nesterov" />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://www.mr-cubix.com/" />
-    <link rel="alternate" hreflang="en" href="https://www.mr-cubix.com/?lang=en" />
-    <link rel="alternate" hreflang="it" href="https://www.mr-cubix.com/?lang=it" />
-    <link rel="alternate" hreflang="ru" href="https://www.mr-cubix.com/?lang=ru" />
-    <link rel="alternate" hreflang="es" href="https://www.mr-cubix.com/?lang=es" />
-    <link rel="alternate" hreflang="fr" href="https://www.mr-cubix.com/?lang=fr" />
-    <link rel="alternate" hreflang="de" href="https://www.mr-cubix.com/?lang=de" />
-    <link rel="alternate" hreflang="zh" href="https://www.mr-cubix.com/?lang=zh" />
+    <link rel="alternate" hreflang="en" href="https://www.mr-cubix.com/" />
+    <link rel="alternate" hreflang="it" href="https://www.mr-cubix.com/it/" />
+    <link rel="alternate" hreflang="ru" href="https://www.mr-cubix.com/ru/" />
+    <link rel="alternate" hreflang="es" href="https://www.mr-cubix.com/es/" />
+    <link rel="alternate" hreflang="fr" href="https://www.mr-cubix.com/fr/" />
+    <link rel="alternate" hreflang="de" href="https://www.mr-cubix.com/de/" />
+    <link rel="alternate" hreflang="zh" href="https://www.mr-cubix.com/zh/" />
     <link rel="alternate" hreflang="x-default" href="https://www.mr-cubix.com/" />
     <script>
-      /* i18n: ?lang= wins, then the stored choice, then the browser
-         language (navigator.languages), English fallback. The matching
-         dictionary loads blocking so text is translated before paint. */
+      /* i18n: each language has its own URL (/it/ /ru/ ...), English at
+         the root — static pages with localized meta for search engines.
+         Autodetect runs on the root only: stored choice, then browser
+         language (navigator.languages), English fallback; a non-English
+         result redirects to that language URL, hash preserved. Legacy
+         ?lang= links redirect to the language URL too. Redirects only
+         on mr-cubix.com so local previews keep working in place. The
+         matching dictionary loads blocking, translated before paint. */
       (function(){
         var SUPPORTED = ["en","it","ru","es","fr","de","zh"];
         function norm(v){ return v ? String(v).toLowerCase().split("-")[0] : ""; }
-        var lang = "";
-        try { lang = norm(new URLSearchParams(window.location.search).get("lang")); } catch(e){}
+        function langPath(l){ return l === "en" ? "/" : "/" + l + "/"; }
+        var onSite = /(^|\.)mr-cubix\.com$/.test(window.location.hostname);
+        var pathLang = norm((window.location.pathname.match(/^\/(it|ru|es|fr|de|zh)(\/|$)/) || [])[1]);
+        var queryLang = "";
+        try { queryLang = norm(new URLSearchParams(window.location.search).get("lang")); } catch(e){}
+        var lang = pathLang;
+        if (SUPPORTED.indexOf(lang) < 0) lang = queryLang;
         if (SUPPORTED.indexOf(lang) < 0) {
           try { lang = norm(localStorage.getItem("mr-cubix-lang")); } catch(e){ lang = ""; }
         }
@@ -38,6 +48,13 @@
             var c = norm(prefs[i]);
             if (SUPPORTED.indexOf(c) >= 0) { lang = c; break; }
           }
+        }
+        if (onSite && !pathLang &&
+            (window.location.pathname === "/" || window.location.pathname === "/index.html") &&
+            (lang !== "en" || queryLang)) {
+          try { localStorage.setItem("mr-cubix-lang", lang); } catch(e){}
+          window.location.replace(langPath(lang) + window.location.hash);
+          return;
         }
         window.__lang = lang;
         window.__I18N_CACHE = {};
@@ -56,6 +73,13 @@
       })();
     </script>
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="it_IT" />
+    <meta property="og:locale:alternate" content="ru_RU" />
+    <meta property="og:locale:alternate" content="es_ES" />
+    <meta property="og:locale:alternate" content="fr_FR" />
+    <meta property="og:locale:alternate" content="de_DE" />
+    <meta property="og:locale:alternate" content="zh_CN" />
     <meta property="og:site_name" content="Mr Cubix" />
     <meta property="og:title" content="Mr Cubix — Vladimir Nesterov, UX Design Lead" />
     <meta property="og:description" content="Portfolio of Vladimir Nesterov (mr=]Cub(IQ)s), UX Design Lead in Milan with a multidisciplinary approach: UX/UI, 3D and motion design for banking, fintech and digital products." />
@@ -76,6 +100,7 @@
       "alternateName": "mr=]Cub(IQ)s",
       "jobTitle": "UX Design Lead",
       "url": "https://www.mr-cubix.com/",
+      "inLanguage": "en",
       "address": { "@type": "PostalAddress", "addressLocality": "Milan", "addressCountry": "IT" },
       "knowsAbout": ["UX/UI design", "3D design", "Motion design", "Design systems", "Banking", "Fintech"],
       "sameAs": [
@@ -5076,9 +5101,14 @@
           sel.value = window.__lang || "en";
           sel.addEventListener("change", function(){
             try { localStorage.setItem("mr-cubix-lang", sel.value); } catch(e){}
-            var url = new URL(window.location.href);
-            url.searchParams.set("lang", sel.value);
-            window.location.href = url.pathname + url.search + url.hash;
+            if (/(^|\.)mr-cubix\.com$/.test(window.location.hostname)) {
+              window.location.href =
+                (sel.value === "en" ? "/" : "/" + sel.value + "/") + window.location.hash;
+            } else {
+              var url = new URL(window.location.href);
+              url.searchParams.set("lang", sel.value);
+              window.location.href = url.pathname + url.search + url.hash;
+            }
           });
         }
         apply();
